@@ -1,0 +1,50 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/*
+ * FREAX GPU hardware detection and internal driver interfaces.
+ *
+ * Active Freax kernel GPU display drivers: vmware_svga.c (SVGA-II/VMSVGA),
+ * virtio_gpu.c (VirtIO GPU control plane), with full backends in
+ * drivers/gpu/freax-gpu/.
+ */
+#ifndef FREAX_DRIVERS_GPU_INTERNAL_H
+#define FREAX_DRIVERS_GPU_INTERNAL_H
+
+#include <freax/types.h>
+#include <freax/pci.h>
+
+#define GPU_MAX_DEVICES 8
+
+struct gpu_device {
+    struct pci_dev pci;
+    const char *driver;
+    const char *status;
+    const char *error;
+    bool known_id;
+    bool has_display;
+    u32 display_width;
+    u32 display_height;
+    u32 display_enabled;
+    u32 scanouts;
+    u32 svga_pitch;
+    u32 svga_fb_offset;
+    u32 svga_vram_bytes;
+    u32 svga_fifo_bytes;
+    u32 svga_fifo_caps;
+    bool svga_wc;
+    bool bar_io[6];
+    u64 bar_addr[6];
+};
+
+extern struct gpu_device gpu_devices[GPU_MAX_DEVICES];
+extern u32 gpu_device_count;
+
+/* FREAX GPU display-device family selection. */
+const char *gpu_driver_family(const struct pci_dev *pci, bool *known_id);
+
+/* Modern VirtIO PCI control-queue probe for a virtio-gpu display device. */
+int gpu_virtio_probe(struct gpu_device *gpu);
+
+/* VMware SVGA-II / VirtualBox VMSVGA framebuffer and FIFO driver. */
+int gpu_svga_probe(struct gpu_device *gpu);
+
+#endif

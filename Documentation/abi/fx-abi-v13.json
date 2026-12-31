@@ -1,0 +1,1264 @@
+{
+  "abi": {
+    "major": 1,
+    "minor": 13
+  },
+  "constants": {
+    "FREAX_ABI_MAJOR": 1,
+    "FREAX_ABI_MINOR": 13,
+    "FREAX_CAP_SYS_MODULE": 1,
+    "FREAX_CLOCK_MONOTONIC": 0,
+    "FREAX_CLOCK_REALTIME": 1,
+    "FREAX_EPOLLERR": 8,
+    "FREAX_EPOLLHUP": 16,
+    "FREAX_EPOLLIN": 1,
+    "FREAX_EPOLLOUT": 4,
+    "FREAX_EPOLL_ADD": 1,
+    "FREAX_EPOLL_DEL": 2,
+    "FREAX_EPOLL_MOD": 3,
+    "FREAX_MADV_DONTNEED": 4,
+    "FREAX_MAP_ANONYMOUS": 32,
+    "FREAX_MAP_FIXED": 16,
+    "FREAX_MAP_PRIVATE": 2,
+    "FREAX_MAP_SHARED": 1,
+    "FREAX_NF_ACCEPT": 0,
+    "FREAX_NF_ANY": 0,
+    "FREAX_NF_DROP": 1,
+    "FREAX_PROT_EXEC": 4,
+    "FREAX_PROT_NONE": 0,
+    "FREAX_PROT_READ": 1,
+    "FREAX_PROT_WRITE": 2,
+    "FREAX_SIGCHLD": 17,
+    "FREAX_SIGKILL": 9,
+    "FREAX_SIGSEGV": 11,
+    "FREAX_SOCKET_BASE": 4096,
+    "FREAX_SOCK_DGRAM": 2,
+    "FREAX_SOCK_STREAM": 1,
+    "FREAX_SYS_BRK": 513,
+    "FREAX_SYS_CLOCK": 1538,
+    "FREAX_SYS_CLONE": 790,
+    "FREAX_SYS_EVENTFD": 1049,
+    "FREAX_SYS_EXECVE": 771,
+    "FREAX_SYS_EXIT": 769,
+    "FREAX_SYS_FCNTL": 1061,
+    "FREAX_SYS_FORK": 770,
+    "FREAX_SYS_FTRUNCATE": 1054,
+    "FREAX_SYS_FUTEX": 791,
+    "FREAX_SYS_GETPGID": 794,
+    "FREAX_SYS_GETPID": 773,
+    "FREAX_SYS_GETPPID": 774,
+    "FREAX_SYS_GETSID": 796,
+    "FREAX_SYS_GETTID": 778,
+    "FREAX_SYS_KILL": 775,
+    "FREAX_SYS_MMAP": 514,
+    "FREAX_SYS_MPROTECT": 516,
+    "FREAX_SYS_MUNMAP": 515,
+    "FREAX_SYS_RANDOM": 1539,
+    "FREAX_SYS_READ": 1,
+    "FREAX_SYS_RT_SIGACTION": 798,
+    "FREAX_SYS_RT_SIGPROCMASK": 799,
+    "FREAX_SYS_RT_SIGRETURN": 800,
+    "FREAX_SYS_SEM_OPEN": 1056,
+    "FREAX_SYS_SEM_POST": 1059,
+    "FREAX_SYS_SEM_TRYWAIT": 1058,
+    "FREAX_SYS_SEM_UNLINK": 1060,
+    "FREAX_SYS_SEM_WAIT": 1057,
+    "FREAX_SYS_SETPGID": 793,
+    "FREAX_SYS_SETSID": 795,
+    "FREAX_SYS_SET_ROBUST_LIST": 792,
+    "FREAX_SYS_SET_TLS": 779,
+    "FREAX_SYS_SHM_OPEN": 1053,
+    "FREAX_SYS_SHM_UNLINK": 1055,
+    "FREAX_SYS_SIGALTSTACK": 801,
+    "FREAX_SYS_SIGNALFD": 1052,
+    "FREAX_SYS_SLEEP": 777,
+    "FREAX_SYS_SYSINFO": 1537,
+    "FREAX_SYS_TCGETPGRP": 802,
+    "FREAX_SYS_TCSETPGRP": 803,
+    "FREAX_SYS_TIMERFD_CREATE": 1050,
+    "FREAX_SYS_TIMERFD_SETTIME": 1051,
+    "FREAX_SYS_UNIX_ACCEPT": 1045,
+    "FREAX_SYS_UNIX_BIND": 1042,
+    "FREAX_SYS_UNIX_CONNECT": 1043,
+    "FREAX_SYS_UNIX_LISTEN": 1044,
+    "FREAX_SYS_UNIX_RECV": 1047,
+    "FREAX_SYS_UNIX_SEND": 1046,
+    "FREAX_SYS_UNIX_SOCKET": 1040,
+    "FREAX_SYS_UNIX_SOCKETPAIR": 1041,
+    "FREAX_SYS_UNIX_UNLINK": 1048,
+    "FREAX_SYS_WAIT4": 772,
+    "FREAX_SYS_WAITID": 797,
+    "FREAX_SYS_WRITE": 2,
+    "FREAX_SYS_YIELD": 776,
+    "FX_AF_UNIX": 1,
+    "FX_ARCH_GET_FS": 4099,
+    "FX_ARCH_SET_FS": 4098,
+    "FX_AT_FDCWD": -100,
+    "FX_AT_SYMLINK_NOFOLLOW": 256,
+    "FX_BPF_ABS": 32,
+    "FX_BPF_ADD": 0,
+    "FX_BPF_ALU": 4,
+    "FX_BPF_AND": 80,
+    "FX_BPF_B": 16,
+    "FX_BPF_IMM": 0,
+    "FX_BPF_JA": 0,
+    "FX_BPF_JEQ": 16,
+    "FX_BPF_JGE": 48,
+    "FX_BPF_JGT": 32,
+    "FX_BPF_JMP": 5,
+    "FX_BPF_K": 0,
+    "FX_BPF_LD": 0,
+    "FX_BPF_LDX": 1,
+    "FX_BPF_MISC": 7,
+    "FX_BPF_OR": 64,
+    "FX_BPF_RET": 6,
+    "FX_BPF_SUB": 16,
+    "FX_BPF_W": 0,
+    "FX_BPF_X": 8,
+    "FX_CLASS_BASE": 0,
+    "FX_CLASS_DEBUG": 3840,
+    "FX_CLASS_DEV": 1792,
+    "FX_CLASS_FS": 256,
+    "FX_CLASS_IPC": 1024,
+    "FX_CLASS_MM": 512,
+    "FX_CLASS_NET": 1280,
+    "FX_CLASS_PROC": 768,
+    "FX_CLASS_SYS": 1536,
+    "FX_CLASS_VENDOR": 2048,
+    "FX_CLONE_CHILD_CLEARTID": 4096,
+    "FX_CLONE_CHILD_SETTID": 8192,
+    "FX_CLONE_FILES": 2048,
+    "FX_CLONE_NEWNS": 2,
+    "FX_CLONE_NEWPID": 1,
+    "FX_CLONE_PARENT_SETTID": 16384,
+    "FX_CLONE_SETTLS": 512,
+    "FX_CLONE_THREAD": 1024,
+    "FX_CLONE_VM": 256,
+    "FX_EADDRINUSE": 98,
+    "FX_EAGAIN": 11,
+    "FX_ECONNREFUSED": 111,
+    "FX_EFD_NONBLOCK": 1,
+    "FX_EFD_SEMAPHORE": 2,
+    "FX_EINTR": 4,
+    "FX_ENOTCONN": 107,
+    "FX_FADV_DONTNEED": 4,
+    "FX_FADV_NOREUSE": 5,
+    "FX_FADV_NORMAL": 0,
+    "FX_FADV_RANDOM": 1,
+    "FX_FADV_SEQUENTIAL": 2,
+    "FX_FADV_WILLNEED": 3,
+    "FX_FILTER_MAX_INSNS": 64,
+    "FX_FUTEX_OWNER_DIED": 1073741824,
+    "FX_FUTEX_PRIVATE": 128,
+    "FX_FUTEX_REQUEUE": 2,
+    "FX_FUTEX_WAIT": 0,
+    "FX_FUTEX_WAIT_TIMEOUT": 3,
+    "FX_FUTEX_WAKE": 1,
+    "FX_F_GETFL": 3,
+    "FX_F_OK": 0,
+    "FX_F_SETFL": 4,
+    "FX_GRND_NONBLOCK": 1,
+    "FX_INPUT_KEY": 2,
+    "FX_INPUT_MOUSE": 1,
+    "FX_IOV_MAX": 16,
+    "FX_IPC_EVENTFD": 2,
+    "FX_IPC_SIGNALFD": 4,
+    "FX_IPC_TIMERFD": 3,
+    "FX_IPC_UNIX": 1,
+    "FX_ITIMER_REAL": 0,
+    "FX_MCL_CURRENT": 1,
+    "FX_MCL_FUTURE": 2,
+    "FX_MFD_CLOEXEC": 1,
+    "FX_O_NOFOLLOW": 131072,
+    "FX_O_NONBLOCK": 2048,
+    "FX_PERSONALITY_MASK": 255,
+    "FX_PER_LINUX": 0,
+    "FX_PER_LINUX32": 8,
+    "FX_POLLERR": 8,
+    "FX_POLLHUP": 16,
+    "FX_POLLIN": 1,
+    "FX_POLLOUT": 4,
+    "FX_PR_GET_NAME": 16,
+    "FX_PR_SET_NAME": 15,
+    "FX_P_ALL": 0,
+    "FX_P_PGID": 2,
+    "FX_P_PID": 1,
+    "FX_RLIMIT_AS": 9,
+    "FX_RLIMIT_INFINITY": 18446744073709551615,
+    "FX_RLIMIT_NOFILE": 7,
+    "FX_RLIMIT_NPROC": 6,
+    "FX_R_OK": 4,
+    "FX_SA_ONSTACK": 1,
+    "FX_SFD_NONBLOCK": 1,
+    "FX_SHM_CREAT": 1,
+    "FX_SHM_EXCL": 2,
+    "FX_SHM_PATH_MAX": 96,
+    "FX_SHUT_RD": 0,
+    "FX_SHUT_RDWR": 2,
+    "FX_SHUT_WR": 1,
+    "FX_SIGBUS": 7,
+    "FX_SIGCHLD": 17,
+    "FX_SIGHUP": 1,
+    "FX_SIGINT": 2,
+    "FX_SIGKILL": 9,
+    "FX_SIGPIPE": 13,
+    "FX_SIGTERM": 15,
+    "FX_SIGTTIN": 21,
+    "FX_SIGTTOU": 22,
+    "FX_SIGUSR1": 10,
+    "FX_SIGUSR2": 12,
+    "FX_SIG_BLOCK": 0,
+    "FX_SIG_SETMASK": 2,
+    "FX_SIG_UNBLOCK": 1,
+    "FX_SOCKETPAIR_FDS": 2,
+    "FX_SOL_SOCKET": 1,
+    "FX_SO_ERROR": 4,
+    "FX_SO_RCVTIMEO": 20,
+    "FX_SO_SNDTIMEO": 21,
+    "FX_SO_TYPE": 3,
+    "FX_SS_DISABLE": 2,
+    "FX_SS_ONSTACK": 1,
+    "FX_SYNC_FILE_RANGE_WAIT_AFTER": 4,
+    "FX_SYNC_FILE_RANGE_WAIT_BEFORE": 1,
+    "FX_SYNC_FILE_RANGE_WRITE": 2,
+    "FX_TFD_NONBLOCK": 1,
+    "FX_TIMER_ABSTIME": 1,
+    "FX_TIOCGPGRP": 21519,
+    "FX_TIOCGWINSZ": 21523,
+    "FX_TIOCSCTTY": 21518,
+    "FX_TIOCSPGRP": 21520,
+    "FX_UNIX_PATH_MAX": 108,
+    "FX_UTIME_NOW": 1073741823,
+    "FX_UTIME_OMIT": 1073741822,
+    "FX_WCONTINUED": 8,
+    "FX_WEXITED": 4,
+    "FX_WNOHANG": 1,
+    "FX_WSTOPPED": 2,
+    "FX_W_OK": 2,
+    "FX_X_OK": 1,
+    "FX_accept": 1285,
+    "FX_accept4": 1302,
+    "FX_access": 276,
+    "FX_alarm": 828,
+    "FX_arch_prctl": 823,
+    "FX_audit": 784,
+    "FX_bind": 1282,
+    "FX_brk": 513,
+    "FX_capdrop": 789,
+    "FX_capget": 788,
+    "FX_cgroup": 785,
+    "FX_chdir": 262,
+    "FX_chmod": 261,
+    "FX_chown": 264,
+    "FX_clear": 1543,
+    "FX_clock": 1538,
+    "FX_clock_getres": 810,
+    "FX_clock_nanosleep": 811,
+    "FX_clock_settime": 1552,
+    "FX_clone": 790,
+    "FX_close": 4,
+    "FX_close_range": 301,
+    "FX_connect": 1283,
+    "FX_console_gen": 1540,
+    "FX_copy_file_range": 299,
+    "FX_debug": 3841,
+    "FX_delete_module": 1542,
+    "FX_dup": 8,
+    "FX_dup2": 9,
+    "FX_dup3": 13,
+    "FX_epoll_create": 1293,
+    "FX_epoll_ctl": 1294,
+    "FX_epoll_wait": 1295,
+    "FX_eventfd": 1049,
+    "FX_eventfd2": 1063,
+    "FX_exec": 771,
+    "FX_exit": 769,
+    "FX_exit_group": 833,
+    "FX_faccessat": 294,
+    "FX_fallocate": 284,
+    "FX_fb_blit": 1795,
+    "FX_fb_info": 1794,
+    "FX_fchdir": 298,
+    "FX_fchmod": 278,
+    "FX_fchmodat": 282,
+    "FX_fchmodat2": 305,
+    "FX_fchown": 279,
+    "FX_fchownat": 283,
+    "FX_fcntl": 1061,
+    "FX_fdatasync": 271,
+    "FX_filter": 1292,
+    "FX_finit_module": 1546,
+    "FX_fork": 770,
+    "FX_fstat": 22,
+    "FX_fstatat": 268,
+    "FX_fstatfs": 289,
+    "FX_fsync": 270,
+    "FX_fsync_path": 274,
+    "FX_ftruncate": 1054,
+    "FX_futex": 791,
+    "FX_futimens": 303,
+    "FX_getcpu": 821,
+    "FX_getcwd": 263,
+    "FX_getdents64": 269,
+    "FX_getentropy": 1549,
+    "FX_getgid": 781,
+    "FX_getgroups": 842,
+    "FX_gethostname": 1551,
+    "FX_getitimer": 830,
+    "FX_getpeername": 1297,
+    "FX_getpgid": 794,
+    "FX_getpid": 773,
+    "FX_getppid": 774,
+    "FX_getrandom": 1548,
+    "FX_getresgid": 814,
+    "FX_getresuid": 813,
+    "FX_getrlimit": 805,
+    "FX_getrusage": 808,
+    "FX_getsid": 796,
+    "FX_getsockname": 1296,
+    "FX_getsockopt": 1299,
+    "FX_gettid": 778,
+    "FX_gettimeofday": 1545,
+    "FX_getuid": 780,
+    "FX_gfx_hold": 1796,
+    "FX_http_get": 1344,
+    "FX_init_module": 1541,
+    "FX_input": 1797,
+    "FX_ioctl": 6,
+    "FX_ipv6_test": 1328,
+    "FX_link": 293,
+    "FX_linkat": 296,
+    "FX_listen": 1284,
+    "FX_madvise": 520,
+    "FX_map": 514,
+    "FX_membarrier": 846,
+    "FX_memfd_create": 1547,
+    "FX_mincore": 521,
+    "FX_mkdir": 259,
+    "FX_mkdirat": 281,
+    "FX_mlock": 834,
+    "FX_mlockall": 836,
+    "FX_mmap_file": 517,
+    "FX_mount": 265,
+    "FX_mremap": 519,
+    "FX_msync": 518,
+    "FX_munlock": 835,
+    "FX_munlockall": 837,
+    "FX_nanosleep": 804,
+    "FX_netfilter": 1345,
+    "FX_netinfo": 1290,
+    "FX_open": 3,
+    "FX_openat": 267,
+    "FX_overlay_mount": 304,
+    "FX_pause": 816,
+    "FX_peek": 10,
+    "FX_personality": 827,
+    "FX_ping": 1291,
+    "FX_pipe": 1025,
+    "FX_pipe2": 1062,
+    "FX_poll": 7,
+    "FX_pollfds": 16,
+    "FX_posix_fadvise": 522,
+    "FX_ppoll": 17,
+    "FX_prctl": 807,
+    "FX_pread64": 14,
+    "FX_preadv": 20,
+    "FX_prlimit64": 824,
+    "FX_protect": 516,
+    "FX_pselect6": 19,
+    "FX_pwrite64": 15,
+    "FX_pwritev": 21,
+    "FX_random": 1539,
+    "FX_read": 1,
+    "FX_readdir": 260,
+    "FX_readlink": 291,
+    "FX_readlinkat": 292,
+    "FX_readv": 11,
+    "FX_reboot": 1027,
+    "FX_recv": 1287,
+    "FX_recvfrom": 1289,
+    "FX_recvmsg": 1301,
+    "FX_rename": 272,
+    "FX_renameat": 273,
+    "FX_renameat2": 286,
+    "FX_restrict": 787,
+    "FX_rmdir": 275,
+    "FX_rt_sigaction": 798,
+    "FX_rt_sigprocmask": 799,
+    "FX_rt_sigqueueinfo": 840,
+    "FX_rt_sigreturn": 800,
+    "FX_sched_getaffinity": 841,
+    "FX_sched_rr_get_interval": 847,
+    "FX_sched_setaffinity": 844,
+    "FX_seccomp": 832,
+    "FX_seek": 5,
+    "FX_select": 18,
+    "FX_sem_open": 1056,
+    "FX_sem_post": 1059,
+    "FX_sem_trywait": 1058,
+    "FX_sem_unlink": 1060,
+    "FX_sem_wait": 1057,
+    "FX_send": 1286,
+    "FX_sendfile": 285,
+    "FX_sendmsg": 1300,
+    "FX_sendto": 1288,
+    "FX_set_robust_list": 792,
+    "FX_set_tid_address": 822,
+    "FX_set_tls": 779,
+    "FX_setgid": 783,
+    "FX_setgroups": 843,
+    "FX_sethostname": 1550,
+    "FX_setitimer": 829,
+    "FX_setpgid": 793,
+    "FX_setregid": 826,
+    "FX_setresgid": 819,
+    "FX_setresuid": 818,
+    "FX_setreuid": 825,
+    "FX_setrlimit": 806,
+    "FX_setsid": 795,
+    "FX_setsockopt": 1298,
+    "FX_setuid": 782,
+    "FX_shm_open": 1053,
+    "FX_shm_unlink": 1055,
+    "FX_shutdown": 1026,
+    "FX_sigaltstack": 801,
+    "FX_signal": 775,
+    "FX_signalfd": 1052,
+    "FX_signalfd4": 1065,
+    "FX_sigpending": 809,
+    "FX_sigqueue": 838,
+    "FX_sigsuspend": 817,
+    "FX_sigtimedwait": 839,
+    "FX_sleep": 777,
+    "FX_socket": 1281,
+    "FX_socket_shutdown": 1303,
+    "FX_stat": 257,
+    "FX_statfs": 288,
+    "FX_symlink": 290,
+    "FX_symlinkat": 297,
+    "FX_sync": 277,
+    "FX_sync_file_range": 300,
+    "FX_syncfs": 287,
+    "FX_sysinfo": 1537,
+    "FX_tcgetpgrp": 802,
+    "FX_tcsetpgrp": 803,
+    "FX_tgkill": 812,
+    "FX_timerfd_create": 1050,
+    "FX_timerfd_gettime": 1064,
+    "FX_timerfd_settime": 1051,
+    "FX_times": 820,
+    "FX_tkill": 815,
+    "FX_truncate": 295,
+    "FX_tty_raw": 1793,
+    "FX_umount": 266,
+    "FX_uname": 1544,
+    "FX_unix_accept": 1045,
+    "FX_unix_bind": 1042,
+    "FX_unix_connect": 1043,
+    "FX_unix_listen": 1044,
+    "FX_unix_recv": 1047,
+    "FX_unix_send": 1046,
+    "FX_unix_socket": 1040,
+    "FX_unix_socketpair": 1041,
+    "FX_unix_unlink": 1048,
+    "FX_unlink": 258,
+    "FX_unlinkat": 280,
+    "FX_unmap": 515,
+    "FX_unshare": 786,
+    "FX_utimensat": 302,
+    "FX_wait": 772,
+    "FX_waitid": 797,
+    "FX_write": 2,
+    "FX_writev": 12,
+    "FX_yield": 776
+  },
+  "sources": [
+    "include/uapi/freax/filter.h",
+    "include/uapi/freax/module_signature.h",
+    "include/uapi/freax/syscall.h"
+  ],
+  "structs": {
+    "freax_dirent64": {
+      "fields": [
+        {
+          "name": "ino",
+          "offset": 0
+        },
+        {
+          "name": "off",
+          "offset": 8
+        },
+        {
+          "name": "reclen",
+          "offset": 16
+        },
+        {
+          "name": "type",
+          "offset": 18
+        },
+        {
+          "name": "pad",
+          "offset": 19
+        },
+        {
+          "name": "name",
+          "offset": 24
+        }
+      ],
+      "size": 24
+    },
+    "freax_epoll_event": {
+      "fields": [
+        {
+          "name": "events",
+          "offset": 0
+        },
+        {
+          "name": "pad",
+          "offset": 4
+        },
+        {
+          "name": "data",
+          "offset": 8
+        }
+      ],
+      "size": 16
+    },
+    "freax_fb_info": {
+      "fields": [
+        {
+          "name": "width",
+          "offset": 0
+        },
+        {
+          "name": "height",
+          "offset": 4
+        },
+        {
+          "name": "pitch",
+          "offset": 8
+        },
+        {
+          "name": "bpp",
+          "offset": 12
+        }
+      ],
+      "size": 16
+    },
+    "freax_fd_set": {
+      "fields": [
+        {
+          "name": "bits",
+          "offset": 0
+        }
+      ],
+      "size": 128
+    },
+    "freax_http_args": {
+      "fields": [
+        {
+          "name": "host",
+          "offset": 0
+        },
+        {
+          "name": "path",
+          "offset": 8
+        },
+        {
+          "name": "out",
+          "offset": 16
+        },
+        {
+          "name": "cap",
+          "offset": 24
+        },
+        {
+          "name": "out_len",
+          "offset": 32
+        },
+        {
+          "name": "status",
+          "offset": 40
+        },
+        {
+          "name": "timeout_ms",
+          "offset": 48
+        },
+        {
+          "name": "port",
+          "offset": 56
+        }
+      ],
+      "size": 64
+    },
+    "freax_input_event": {
+      "fields": [
+        {
+          "name": "type",
+          "offset": 0
+        },
+        {
+          "name": "seq",
+          "offset": 4
+        },
+        {
+          "name": "dx",
+          "offset": 8
+        },
+        {
+          "name": "dy",
+          "offset": 12
+        },
+        {
+          "name": "wheel",
+          "offset": 16
+        },
+        {
+          "name": "buttons",
+          "offset": 20
+        },
+        {
+          "name": "key",
+          "offset": 24
+        },
+        {
+          "name": "pad",
+          "offset": 28
+        }
+      ],
+      "size": 32
+    },
+    "freax_iovec": {
+      "fields": [
+        {
+          "name": "base",
+          "offset": 0
+        },
+        {
+          "name": "len",
+          "offset": 8
+        }
+      ],
+      "size": 16
+    },
+    "freax_itimerval": {
+      "fields": [
+        {
+          "name": "interval",
+          "offset": 0
+        },
+        {
+          "name": "value",
+          "offset": 16
+        }
+      ],
+      "size": 32
+    },
+    "freax_map_args": {
+      "fields": [
+        {
+          "name": "addr",
+          "offset": 0
+        },
+        {
+          "name": "length",
+          "offset": 8
+        },
+        {
+          "name": "prot",
+          "offset": 16
+        },
+        {
+          "name": "flags",
+          "offset": 24
+        }
+      ],
+      "size": 32
+    },
+    "freax_msghdr": {
+      "fields": [
+        {
+          "name": "name",
+          "offset": 0
+        },
+        {
+          "name": "namelen",
+          "offset": 8
+        },
+        {
+          "name": "pad",
+          "offset": 12
+        },
+        {
+          "name": "iov",
+          "offset": 16
+        },
+        {
+          "name": "iovlen",
+          "offset": 24
+        },
+        {
+          "name": "control",
+          "offset": 32
+        },
+        {
+          "name": "controllen",
+          "offset": 40
+        },
+        {
+          "name": "flags",
+          "offset": 48
+        },
+        {
+          "name": "pad2",
+          "offset": 52
+        }
+      ],
+      "size": 56
+    },
+    "freax_netfilter_rule": {
+      "fields": [
+        {
+          "name": "action",
+          "offset": 0
+        },
+        {
+          "name": "proto",
+          "offset": 4
+        },
+        {
+          "name": "src",
+          "offset": 8
+        },
+        {
+          "name": "dst",
+          "offset": 12
+        },
+        {
+          "name": "src_mask",
+          "offset": 16
+        },
+        {
+          "name": "dst_mask",
+          "offset": 20
+        }
+      ],
+      "size": 24
+    },
+    "freax_netinfo": {
+      "fields": [
+        {
+          "name": "name",
+          "offset": 0
+        },
+        {
+          "name": "mac",
+          "offset": 16
+        },
+        {
+          "name": "mtu",
+          "offset": 22
+        },
+        {
+          "name": "ip",
+          "offset": 24
+        },
+        {
+          "name": "mask",
+          "offset": 28
+        },
+        {
+          "name": "gateway",
+          "offset": 32
+        },
+        {
+          "name": "rx_packets",
+          "offset": 40
+        },
+        {
+          "name": "tx_packets",
+          "offset": 48
+        }
+      ],
+      "size": 56
+    },
+    "freax_pollfd": {
+      "fields": [
+        {
+          "name": "fd",
+          "offset": 0
+        },
+        {
+          "name": "events",
+          "offset": 4
+        },
+        {
+          "name": "revents",
+          "offset": 8
+        }
+      ],
+      "size": 12
+    },
+    "freax_rlimit": {
+      "fields": [
+        {
+          "name": "cur",
+          "offset": 0
+        },
+        {
+          "name": "max",
+          "offset": 8
+        }
+      ],
+      "size": 16
+    },
+    "freax_robust_list": {
+      "fields": [
+        {
+          "name": "next",
+          "offset": 0
+        },
+        {
+          "name": "futex_offset",
+          "offset": 8
+        }
+      ],
+      "size": 16
+    },
+    "freax_rusage": {
+      "fields": [
+        {
+          "name": "utime_sec",
+          "offset": 0
+        },
+        {
+          "name": "utime_usec",
+          "offset": 8
+        },
+        {
+          "name": "stime_sec",
+          "offset": 16
+        },
+        {
+          "name": "stime_usec",
+          "offset": 24
+        },
+        {
+          "name": "maxrss",
+          "offset": 32
+        },
+        {
+          "name": "minflt",
+          "offset": 40
+        },
+        {
+          "name": "majflt",
+          "offset": 48
+        },
+        {
+          "name": "nswap",
+          "offset": 56
+        },
+        {
+          "name": "inblock",
+          "offset": 64
+        },
+        {
+          "name": "oublock",
+          "offset": 72
+        },
+        {
+          "name": "msgsnd",
+          "offset": 80
+        },
+        {
+          "name": "msgrcv",
+          "offset": 88
+        },
+        {
+          "name": "nsignals",
+          "offset": 96
+        },
+        {
+          "name": "nvcsw",
+          "offset": 104
+        },
+        {
+          "name": "nivcsw",
+          "offset": 112
+        }
+      ],
+      "size": 120
+    },
+    "freax_sigaction": {
+      "fields": [
+        {
+          "name": "handler",
+          "offset": 0
+        },
+        {
+          "name": "restorer",
+          "offset": 8
+        },
+        {
+          "name": "mask",
+          "offset": 16
+        },
+        {
+          "name": "flags",
+          "offset": 24
+        }
+      ],
+      "size": 32
+    },
+    "freax_siginfo": {
+      "fields": [
+        {
+          "name": "signo",
+          "offset": 0
+        },
+        {
+          "name": "errno_value",
+          "offset": 4
+        },
+        {
+          "name": "code",
+          "offset": 8
+        },
+        {
+          "name": "pid",
+          "offset": 12
+        },
+        {
+          "name": "uid",
+          "offset": 16
+        },
+        {
+          "name": "status",
+          "offset": 20
+        }
+      ],
+      "size": 24
+    },
+    "freax_sockaddr": {
+      "fields": [
+        {
+          "name": "addr",
+          "offset": 0
+        },
+        {
+          "name": "port",
+          "offset": 4
+        },
+        {
+          "name": "pad",
+          "offset": 6
+        }
+      ],
+      "size": 8
+    },
+    "freax_sockaddr_un": {
+      "fields": [
+        {
+          "name": "family",
+          "offset": 0
+        },
+        {
+          "name": "pad",
+          "offset": 2
+        },
+        {
+          "name": "path",
+          "offset": 4
+        }
+      ],
+      "size": 108
+    },
+    "freax_stack": {
+      "fields": [
+        {
+          "name": "sp",
+          "offset": 0
+        },
+        {
+          "name": "size",
+          "offset": 8
+        },
+        {
+          "name": "flags",
+          "offset": 16
+        },
+        {
+          "name": "pad",
+          "offset": 20
+        }
+      ],
+      "size": 24
+    },
+    "freax_stat": {
+      "fields": [
+        {
+          "name": "size",
+          "offset": 0
+        },
+        {
+          "name": "type",
+          "offset": 8
+        },
+        {
+          "name": "mode",
+          "offset": 12
+        },
+        {
+          "name": "uid",
+          "offset": 16
+        },
+        {
+          "name": "gid",
+          "offset": 20
+        },
+        {
+          "name": "dev",
+          "offset": 24
+        },
+        {
+          "name": "ino",
+          "offset": 32
+        },
+        {
+          "name": "nlink",
+          "offset": 40
+        },
+        {
+          "name": "pad",
+          "offset": 44
+        },
+        {
+          "name": "atime",
+          "offset": 48
+        },
+        {
+          "name": "mtime",
+          "offset": 56
+        },
+        {
+          "name": "ctime",
+          "offset": 64
+        }
+      ],
+      "size": 72
+    },
+    "freax_statfs": {
+      "fields": [
+        {
+          "name": "type",
+          "offset": 0
+        },
+        {
+          "name": "bsize",
+          "offset": 4
+        },
+        {
+          "name": "blocks",
+          "offset": 8
+        },
+        {
+          "name": "bfree",
+          "offset": 16
+        },
+        {
+          "name": "bavail",
+          "offset": 24
+        },
+        {
+          "name": "files",
+          "offset": 32
+        },
+        {
+          "name": "ffree",
+          "offset": 40
+        },
+        {
+          "name": "namelen",
+          "offset": 48
+        },
+        {
+          "name": "frsize",
+          "offset": 52
+        },
+        {
+          "name": "fsid",
+          "offset": 56
+        }
+      ],
+      "size": 64
+    },
+    "freax_sysinfo": {
+      "fields": [
+        {
+          "name": "abi_major",
+          "offset": 0
+        },
+        {
+          "name": "abi_minor",
+          "offset": 4
+        },
+        {
+          "name": "cpu_count",
+          "offset": 8
+        },
+        {
+          "name": "page_size",
+          "offset": 12
+        },
+        {
+          "name": "mem_total",
+          "offset": 16
+        },
+        {
+          "name": "mem_free",
+          "offset": 24
+        },
+        {
+          "name": "uptime_ns",
+          "offset": 32
+        },
+        {
+          "name": "name",
+          "offset": 40
+        },
+        {
+          "name": "version",
+          "offset": 56
+        },
+        {
+          "name": "arch",
+          "offset": 72
+        },
+        {
+          "name": "author",
+          "offset": 88
+        }
+      ],
+      "size": 120
+    },
+    "freax_timespec": {
+      "fields": [
+        {
+          "name": "sec",
+          "offset": 0
+        },
+        {
+          "name": "nsec",
+          "offset": 8
+        }
+      ],
+      "size": 16
+    },
+    "freax_timeval": {
+      "fields": [
+        {
+          "name": "sec",
+          "offset": 0
+        },
+        {
+          "name": "usec",
+          "offset": 8
+        }
+      ],
+      "size": 16
+    },
+    "freax_tms": {
+      "fields": [
+        {
+          "name": "utime",
+          "offset": 0
+        },
+        {
+          "name": "stime",
+          "offset": 8
+        },
+        {
+          "name": "cutime",
+          "offset": 16
+        },
+        {
+          "name": "cstime",
+          "offset": 24
+        }
+      ],
+      "size": 32
+    },
+    "freax_utsname": {
+      "fields": [
+        {
+          "name": "sysname",
+          "offset": 0
+        },
+        {
+          "name": "nodename",
+          "offset": 65
+        },
+        {
+          "name": "release",
+          "offset": 130
+        },
+        {
+          "name": "version",
+          "offset": 195
+        },
+        {
+          "name": "machine",
+          "offset": 260
+        },
+        {
+          "name": "domainname",
+          "offset": 325
+        }
+      ],
+      "size": 390
+    },
+    "freax_winsize": {
+      "fields": [
+        {
+          "name": "ws_row",
+          "offset": 0
+        },
+        {
+          "name": "ws_col",
+          "offset": 2
+        },
+        {
+          "name": "ws_xpixel",
+          "offset": 4
+        },
+        {
+          "name": "ws_ypixel",
+          "offset": 6
+        }
+      ],
+      "size": 8
+    },
+    "fx_filter_insn": {
+      "fields": [
+        {
+          "name": "code",
+          "offset": 0
+        },
+        {
+          "name": "jt",
+          "offset": 2
+        },
+        {
+          "name": "jf",
+          "offset": 3
+        },
+        {
+          "name": "k",
+          "offset": 4
+        }
+      ],
+      "size": 8
+    }
+  }
+}

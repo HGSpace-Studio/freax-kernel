@@ -1,0 +1,150 @@
+# FX ABI v1 -> v2 diff
+
+old major.minor: 1.2
+new major.minor: 1.3
+
+## Constants
+
+added: 126, removed: 0, changed: 1
+
+- add `FX_ARCH_GET_FS` = 4099
+- add `FX_ARCH_SET_FS` = 4098
+- add `FX_FADV_DONTNEED` = 4
+- add `FX_FADV_NOREUSE` = 5
+- add `FX_FADV_NORMAL` = 0
+- add `FX_FADV_RANDOM` = 1
+- add `FX_FADV_SEQUENTIAL` = 2
+- add `FX_FADV_WILLNEED` = 3
+- add `FX_GRND_NONBLOCK` = 1
+- add `FX_IOV_MAX` = 16
+- add `FX_ITIMER_REAL` = 0
+- add `FX_MCL_CURRENT` = 1
+- add `FX_MCL_FUTURE` = 2
+- add `FX_MFD_CLOEXEC` = 1
+- add `FX_PERSONALITY_MASK` = 255
+- add `FX_PER_LINUX` = 0
+- add `FX_PER_LINUX32` = 8
+- add `FX_POLLERR` = 8
+- add `FX_POLLHUP` = 16
+- add `FX_POLLIN` = 1
+- add `FX_POLLOUT` = 4
+- add `FX_PR_GET_NAME` = 16
+- add `FX_PR_SET_NAME` = 15
+- add `FX_RLIMIT_NOFILE` = 7
+- add `FX_SHUT_RD` = 0
+- add `FX_SHUT_RDWR` = 2
+- add `FX_SHUT_WR` = 1
+- add `FX_SIGUSR2` = 12
+- add `FX_SOL_SOCKET` = 1
+- add `FX_SO_ERROR` = 4
+- add `FX_SO_RCVTIMEO` = 20
+- add `FX_SO_SNDTIMEO` = 21
+- add `FX_SO_TYPE` = 3
+- add `FX_SYNC_FILE_RANGE_WAIT_AFTER` = 4
+- add `FX_SYNC_FILE_RANGE_WAIT_BEFORE` = 1
+- add `FX_SYNC_FILE_RANGE_WRITE` = 2
+- add `FX_TIMER_ABSTIME` = 1
+- add `FX_accept4` = 1302
+- add `FX_alarm` = 828
+- add `FX_arch_prctl` = 823
+- add `FX_clock_getres` = 810
+- add `FX_clock_nanosleep` = 811
+- add `FX_close_range` = 301
+- add `FX_copy_file_range` = 299
+- add `FX_dup3` = 13
+- add `FX_eventfd2` = 1063
+- add `FX_exit_group` = 833
+- add `FX_faccessat` = 294
+- add `FX_fallocate` = 284
+- add `FX_fchdir` = 298
+- add `FX_fchmod` = 278
+- add `FX_fchmodat` = 282
+- add `FX_fchown` = 279
+- add `FX_fchownat` = 283
+- add `FX_finit_module` = 1546
+- add `FX_fstatfs` = 289
+- add `FX_getcpu` = 821
+- add `FX_getentropy` = 1549
+- add `FX_getitimer` = 830
+- add `FX_getpeername` = 1297
+- add `FX_getrandom` = 1548
+- add `FX_getresgid` = 814
+- add `FX_getresuid` = 813
+- add `FX_getrlimit` = 805
+- add `FX_getrusage` = 808
+- add `FX_getsockname` = 1296
+- add `FX_getsockopt` = 1299
+- add `FX_link` = 293
+- add `FX_linkat` = 296
+- add `FX_memfd_create` = 1547
+- add `FX_mkdirat` = 281
+- add `FX_mlock` = 834
+- add `FX_mlockall` = 836
+- add `FX_munlock` = 835
+- add `FX_munlockall` = 837
+- add `FX_nanosleep` = 804
+- add `FX_pause` = 816
+- add `FX_personality` = 827
+- add `FX_pipe2` = 1062
+- add `FX_pollfds` = 16
+- add `FX_posix_fadvise` = 522
+- add `FX_ppoll` = 17
+- add `FX_prctl` = 807
+- add `FX_pread64` = 14
+- add `FX_preadv` = 20
+- add `FX_prlimit64` = 824
+- add `FX_pselect6` = 19
+- add `FX_pwrite64` = 15
+- add `FX_pwritev` = 21
+- add `FX_readlink` = 291
+- add `FX_readlinkat` = 292
+- add `FX_readv` = 11
+- add `FX_recvmsg` = 1301
+- add `FX_renameat2` = 286
+- add `FX_rt_sigqueueinfo` = 840
+- add `FX_sched_getaffinity` = 841
+- add `FX_seccomp` = 832
+- add `FX_select` = 18
+- add `FX_sendfile` = 285
+- add `FX_sendmsg` = 1300
+- add `FX_set_tid_address` = 822
+- add `FX_setitimer` = 829
+- add `FX_setregid` = 826
+- add `FX_setresgid` = 819
+- add `FX_setresuid` = 818
+- add `FX_setreuid` = 825
+- add `FX_setrlimit` = 806
+- add `FX_setsockopt` = 1298
+- add `FX_signalfd4` = 1065
+- add `FX_sigpending` = 809
+- add `FX_sigqueue` = 838
+- add `FX_sigsuspend` = 817
+- add `FX_sigtimedwait` = 839
+- add `FX_socket_shutdown` = 1303
+- add `FX_statfs` = 288
+- add `FX_symlink` = 290
+- add `FX_symlinkat` = 297
+- add `FX_sync_file_range` = 300
+- add `FX_syncfs` = 287
+- add `FX_tgkill` = 812
+- add `FX_timerfd_gettime` = 1064
+- add `FX_times` = 820
+- add `FX_tkill` = 815
+- add `FX_truncate` = 295
+- add `FX_unlinkat` = 280
+- add `FX_writev` = 12
+- change `FREAX_ABI_MINOR`: 2 -> 3
+
+## Structs
+
+added: 9, removed: 0, changed: 0
+
+- add `freax_fd_set` (1 fields)
+- add `freax_iovec` (2 fields)
+- add `freax_itimerval` (2 fields)
+- add `freax_msghdr` (9 fields)
+- add `freax_pollfd` (3 fields)
+- add `freax_rlimit` (2 fields)
+- add `freax_rusage` (15 fields)
+- add `freax_statfs` (10 fields)
+- add `freax_tms` (4 fields)

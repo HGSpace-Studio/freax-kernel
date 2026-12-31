@@ -1,0 +1,40 @@
+config FREAX_X86_64
+    bool
+    default y
+
+config DEBUG
+    bool "Build with debug assertions and extra diagnostics"
+    default y
+
+config PRINTK_RING_SIZE
+    int "printk ring buffer size in bytes"
+    default 16384
+
+config SMP
+    bool "Symmetric multiprocessing support"
+    default y
+
+config NR_CPUS
+    int "Maximum number of CPUs"
+    default 16
+    depends on SMP
+
+config HZ
+    int "Timer tick rate"
+    default 1000
+
+config LOCKDEP
+    bool "Lock dependency validator"
+    default y
+
+config SERIAL_8250
+    bool "8250/16550 serial console"
+    default y
+
+config VGA_TEXT
+    bool "VGA text mode console"
+    default y
+
+config FRAMEBUFFER_CONSOLE
+    bool "Framebuffer console"
+    default y

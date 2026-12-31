@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -u
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CROSS="${CROSS:-$HOME/.local/x86_64-elf/bin/x86_64-elf-}"
+LINK=1
+ARGS=()
+for a in "$@"; do
+  case "$a" in
+    -c|-E|-S) LINK=0; ARGS+=("$a");;
+    -lpthread|-lpthreads|-lc_r|-lcma|-lrt|-ldl|-lutil|-lm) ;;
+    *) ARGS+=("$a");;
+  esac
+done
+if [ "$LINK" -eq 0 ]; then
+  exec "${CROSS}gcc" -I"$ROOT/compat/pyport/include" -I"$ROOT/compat/tcc-port/include" -I"$ROOT/compat/tcc-port" -I"$ROOT/usr/lib" -I"$ROOT/include" -I"$ROOT/include/uapi" -DFXLIB_NO_DL "${ARGS[@]}"
+fi
+exec "${CROSS}gcc" -nostdlib -no-pie -Wl,--build-id=none -T "$ROOT/usr/user.ld" -I"$ROOT/compat/pyport/include" -I"$ROOT/compat/tcc-port/include" -I"$ROOT/compat/tcc-port" -I"$ROOT/usr/lib" -I"$ROOT/include" -I"$ROOT/include/uapi" -DFXLIB_NO_DL "${ARGS[@]}" "$ROOT/build/pyport/crt_main.o" "$ROOT/build/pyport/fxthread.o" "$ROOT/build/pyport/posix_compat.o" "$ROOT/build/pyport/fxlibc.o"

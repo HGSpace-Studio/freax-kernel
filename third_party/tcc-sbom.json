@@ -1,0 +1,17 @@
+{
+  "component": "tinycc",
+  "format": "FREAX-SBOM-1",
+  "license": "LGPL-2.1",
+  "license_file": "third_party/tcc-0.9.27/COPYING",
+  "linux_compat": false,
+  "linux_interpreter": false,
+  "linux_syscall_shim": false,
+  "notes": "Native Freax port; no Linux binary, rootfs, or compatibility layer.",
+  "port_runtime_sha256": "87eaca7b037bd406768a9ed8eab14000a98014bdc1df7a1705fa523ce49d115d",
+  "port_setjmp_sha256": "7b2ae41baa4634523dbc088909d45ed8bbac3646e5fbd677cae015dbd31c4e69",
+  "source": "https://download.savannah.gnu.org/releases/tinycc/tcc-0.9.27.tar.bz2",
+  "source_archive_sha256": "de23af78fca90ce32dff2dd45b3432b2334740bb9bb7b05bf60fdbfc396ceb9c",
+  "target": "x86_64-freax",
+  "tcc_c_sha256": "00a7db3ad9cfd0145ebfde9f27d4dfc2c4ed5aea1ea52afc9f589698a7d6348c",
+  "version": "0.9.27"
+}

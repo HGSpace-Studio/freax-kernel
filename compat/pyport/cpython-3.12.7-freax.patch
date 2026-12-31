@@ -1,0 +1,22 @@
+--- a/configure.ac
++++ b/configure.ac
+@@
+ 	*-*-wasi)
+ 	    ac_sys_system=WASI
+ 	    ;;
++	*-*-elf*|*-*-freax*)
++	    ac_sys_system=Freax
++	    ;;
+ 	*)
+@@
+ 	wasm32-*-* | wasm64-*-*)
+ 		_host_cpu=$host_cpu
+ 		;;
++	*-*-elf*|*-*-freax*)
++		_host_cpu=$host_cpu
++		;;
+ 	*)
+@@
+ 	linux*) MACHDEP="linux";;
++	freax*) MACHDEP="freax";;
+ 	cygwin*) MACHDEP="cygwin";;

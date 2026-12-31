@@ -1,0 +1,184 @@
+# FX ABI v1 -> v2 diff
+
+old major.minor: 1.1
+new major.minor: 1.2
+
+## Constants
+
+added: 152, removed: 0, changed: 1
+
+- add `FREAX_MADV_DONTNEED` = 4
+- add `FREAX_MAP_SHARED` = 1
+- add `FREAX_SYS_CLONE` = 790
+- add `FREAX_SYS_EVENTFD` = 1049
+- add `FREAX_SYS_FCNTL` = 1061
+- add `FREAX_SYS_FTRUNCATE` = 1054
+- add `FREAX_SYS_FUTEX` = 791
+- add `FREAX_SYS_GETPGID` = 794
+- add `FREAX_SYS_GETSID` = 796
+- add `FREAX_SYS_RT_SIGACTION` = 798
+- add `FREAX_SYS_RT_SIGPROCMASK` = 799
+- add `FREAX_SYS_RT_SIGRETURN` = 800
+- add `FREAX_SYS_SEM_OPEN` = 1056
+- add `FREAX_SYS_SEM_POST` = 1059
+- add `FREAX_SYS_SEM_TRYWAIT` = 1058
+- add `FREAX_SYS_SEM_UNLINK` = 1060
+- add `FREAX_SYS_SEM_WAIT` = 1057
+- add `FREAX_SYS_SETPGID` = 793
+- add `FREAX_SYS_SETSID` = 795
+- add `FREAX_SYS_SET_ROBUST_LIST` = 792
+- add `FREAX_SYS_SHM_OPEN` = 1053
+- add `FREAX_SYS_SHM_UNLINK` = 1055
+- add `FREAX_SYS_SIGALTSTACK` = 801
+- add `FREAX_SYS_SIGNALFD` = 1052
+- add `FREAX_SYS_TCGETPGRP` = 802
+- add `FREAX_SYS_TCSETPGRP` = 803
+- add `FREAX_SYS_TIMERFD_CREATE` = 1050
+- add `FREAX_SYS_TIMERFD_SETTIME` = 1051
+- add `FREAX_SYS_UNIX_ACCEPT` = 1045
+- add `FREAX_SYS_UNIX_BIND` = 1042
+- add `FREAX_SYS_UNIX_CONNECT` = 1043
+- add `FREAX_SYS_UNIX_LISTEN` = 1044
+- add `FREAX_SYS_UNIX_RECV` = 1047
+- add `FREAX_SYS_UNIX_SEND` = 1046
+- add `FREAX_SYS_UNIX_SOCKET` = 1040
+- add `FREAX_SYS_UNIX_SOCKETPAIR` = 1041
+- add `FREAX_SYS_UNIX_UNLINK` = 1048
+- add `FREAX_SYS_WAITID` = 797
+- add `FX_AF_UNIX` = 1
+- add `FX_CLONE_CHILD_CLEARTID` = 4096
+- add `FX_CLONE_CHILD_SETTID` = 8192
+- add `FX_CLONE_FILES` = 2048
+- add `FX_CLONE_PARENT_SETTID` = 16384
+- add `FX_CLONE_SETTLS` = 512
+- add `FX_CLONE_THREAD` = 1024
+- add `FX_CLONE_VM` = 256
+- add `FX_EADDRINUSE` = 98
+- add `FX_EAGAIN` = 11
+- add `FX_ECONNREFUSED` = 111
+- add `FX_EFD_NONBLOCK` = 1
+- add `FX_EFD_SEMAPHORE` = 2
+- add `FX_EINTR` = 4
+- add `FX_ENOTCONN` = 107
+- add `FX_FUTEX_OWNER_DIED` = 1073741824
+- add `FX_FUTEX_PRIVATE` = 128
+- add `FX_FUTEX_REQUEUE` = 2
+- add `FX_FUTEX_WAIT` = 0
+- add `FX_FUTEX_WAIT_TIMEOUT` = 3
+- add `FX_FUTEX_WAKE` = 1
+- add `FX_F_GETFL` = 3
+- add `FX_F_OK` = 0
+- add `FX_F_SETFL` = 4
+- add `FX_IPC_EVENTFD` = 2
+- add `FX_IPC_SIGNALFD` = 4
+- add `FX_IPC_TIMERFD` = 3
+- add `FX_IPC_UNIX` = 1
+- add `FX_O_NOFOLLOW` = 131072
+- add `FX_O_NONBLOCK` = 2048
+- add `FX_P_ALL` = 0
+- add `FX_P_PGID` = 2
+- add `FX_P_PID` = 1
+- add `FX_R_OK` = 4
+- add `FX_SA_ONSTACK` = 1
+- add `FX_SFD_NONBLOCK` = 1
+- add `FX_SHM_CREAT` = 1
+- add `FX_SHM_EXCL` = 2
+- add `FX_SHM_PATH_MAX` = 96
+- add `FX_SIGBUS` = 7
+- add `FX_SIGPIPE` = 13
+- add `FX_SIGTTIN` = 21
+- add `FX_SIGTTOU` = 22
+- add `FX_SIGUSR1` = 10
+- add `FX_SIG_BLOCK` = 0
+- add `FX_SIG_SETMASK` = 2
+- add `FX_SIG_UNBLOCK` = 1
+- add `FX_SOCKETPAIR_FDS` = 2
+- add `FX_SS_DISABLE` = 2
+- add `FX_SS_ONSTACK` = 1
+- add `FX_TFD_NONBLOCK` = 1
+- add `FX_TIOCGPGRP` = 21519
+- add `FX_TIOCGWINSZ` = 21523
+- add `FX_TIOCSCTTY` = 21518
+- add `FX_TIOCSPGRP` = 21520
+- add `FX_UNIX_PATH_MAX` = 108
+- add `FX_WCONTINUED` = 8
+- add `FX_WEXITED` = 4
+- add `FX_WSTOPPED` = 2
+- add `FX_W_OK` = 2
+- add `FX_X_OK` = 1
+- add `FX_access` = 276
+- add `FX_clone` = 790
+- add `FX_eventfd` = 1049
+- add `FX_fcntl` = 1061
+- add `FX_fdatasync` = 271
+- add `FX_fsync` = 270
+- add `FX_fsync_path` = 274
+- add `FX_ftruncate` = 1054
+- add `FX_futex` = 791
+- add `FX_getpgid` = 794
+- add `FX_getsid` = 796
+- add `FX_gettimeofday` = 1545
+- add `FX_http_get` = 1344
+- add `FX_ipv6_test` = 1328
+- add `FX_madvise` = 520
+- add `FX_mincore` = 521
+- add `FX_mmap_file` = 517
+- add `FX_mremap` = 519
+- add `FX_msync` = 518
+- add `FX_rename` = 272
+- add `FX_renameat` = 273
+- add `FX_rmdir` = 275
+- add `FX_rt_sigaction` = 798
+- add `FX_rt_sigprocmask` = 799
+- add `FX_rt_sigreturn` = 800
+- add `FX_sem_open` = 1056
+- add `FX_sem_post` = 1059
+- add `FX_sem_trywait` = 1058
+- add `FX_sem_unlink` = 1060
+- add `FX_sem_wait` = 1057
+- add `FX_set_robust_list` = 792
+- add `FX_setpgid` = 793
+- add `FX_setsid` = 795
+- add `FX_shm_open` = 1053
+- add `FX_shm_unlink` = 1055
+- add `FX_sigaltstack` = 801
+- add `FX_signalfd` = 1052
+- add `FX_sync` = 277
+- add `FX_tcgetpgrp` = 802
+- add `FX_tcsetpgrp` = 803
+- add `FX_timerfd_create` = 1050
+- add `FX_timerfd_settime` = 1051
+- add `FX_uname` = 1544
+- add `FX_unix_accept` = 1045
+- add `FX_unix_bind` = 1042
+- add `FX_unix_connect` = 1043
+- add `FX_unix_listen` = 1044
+- add `FX_unix_recv` = 1047
+- add `FX_unix_send` = 1046
+- add `FX_unix_socket` = 1040
+- add `FX_unix_socketpair` = 1041
+- add `FX_unix_unlink` = 1048
+- add `FX_waitid` = 797
+- change `FREAX_ABI_MINOR`: 1 -> 2
+
+## Structs
+
+added: 9, removed: 0, changed: 1
+
+- add `freax_http_args` (8 fields)
+- add `freax_robust_list` (2 fields)
+- add `freax_sigaction` (4 fields)
+- add `freax_siginfo` (6 fields)
+- add `freax_sockaddr_un` (3 fields)
+- add `freax_stack` (4 fields)
+- add `freax_timeval` (2 fields)
+- add `freax_utsname` (6 fields)
+- add `freax_winsize` (4 fields)
+- change `freax_stat`: +7 -0 ~0
+  - add field `atime` offset 48
+  - add field `ctime` offset 64
+  - add field `dev` offset 24
+  - add field `ino` offset 32
+  - add field `mtime` offset 56
+  - add field `nlink` offset 40
+  - add field `pad` offset 44

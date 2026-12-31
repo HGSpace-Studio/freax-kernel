@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+REAL="${FREAX_REAL_QEMU:-/usr/bin/qemu-system-x86_64}"
+has_cpu=0
+for arg in "$@"; do
+    if [ "$arg" = "-cpu" ]; then
+        has_cpu=1
+        break
+    fi
+done
+if [ "$has_cpu" = "0" ]; then
+    exec "$REAL" -cpu qemu64,+rdrand "$@"
+fi
+exec "$REAL" "$@"

@@ -1,0 +1,1753 @@
+{
+  "abi": {
+    "major": 1,
+    "minor": 17
+  },
+  "calls": [
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_read",
+      "number": 1,
+      "offset": 1
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_write",
+      "number": 2,
+      "offset": 2
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_open",
+      "number": 3,
+      "offset": 3
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_close",
+      "number": 4,
+      "offset": 4
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_seek",
+      "number": 5,
+      "offset": 5
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_ioctl",
+      "number": 6,
+      "offset": 6
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_poll",
+      "number": 7,
+      "offset": 7
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_dup",
+      "number": 8,
+      "offset": 8
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_dup2",
+      "number": 9,
+      "offset": 9
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_peek",
+      "number": 10,
+      "offset": 10
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_readv",
+      "number": 11,
+      "offset": 11
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_writev",
+      "number": 12,
+      "offset": 12
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_dup3",
+      "number": 13,
+      "offset": 13
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_pread64",
+      "number": 14,
+      "offset": 14
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_pwrite64",
+      "number": 15,
+      "offset": 15
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_pollfds",
+      "number": 16,
+      "offset": 16
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_ppoll",
+      "number": 17,
+      "offset": 17
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_select",
+      "number": 18,
+      "offset": 18
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_pselect6",
+      "number": 19,
+      "offset": 19
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_preadv",
+      "number": 20,
+      "offset": 20
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_pwritev",
+      "number": 21,
+      "offset": 21
+    },
+    {
+      "class": "BASE",
+      "dispatch": true,
+      "name": "FX_fstat",
+      "number": 22,
+      "offset": 22
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_stat",
+      "number": 257,
+      "offset": 1
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_unlink",
+      "number": 258,
+      "offset": 2
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_mkdir",
+      "number": 259,
+      "offset": 3
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_readdir",
+      "number": 260,
+      "offset": 4
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_chmod",
+      "number": 261,
+      "offset": 5
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_chdir",
+      "number": 262,
+      "offset": 6
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_getcwd",
+      "number": 263,
+      "offset": 7
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_chown",
+      "number": 264,
+      "offset": 8
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_mount",
+      "number": 265,
+      "offset": 9
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_umount",
+      "number": 266,
+      "offset": 10
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_openat",
+      "number": 267,
+      "offset": 11
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_fstatat",
+      "number": 268,
+      "offset": 12
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_getdents64",
+      "number": 269,
+      "offset": 13
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_fsync",
+      "number": 270,
+      "offset": 14
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_fdatasync",
+      "number": 271,
+      "offset": 15
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_rename",
+      "number": 272,
+      "offset": 16
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_renameat",
+      "number": 273,
+      "offset": 17
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_fsync_path",
+      "number": 274,
+      "offset": 18
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_rmdir",
+      "number": 275,
+      "offset": 19
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_access",
+      "number": 276,
+      "offset": 20
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_sync",
+      "number": 277,
+      "offset": 21
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_fchmod",
+      "number": 278,
+      "offset": 22
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_fchown",
+      "number": 279,
+      "offset": 23
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_unlinkat",
+      "number": 280,
+      "offset": 24
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_mkdirat",
+      "number": 281,
+      "offset": 25
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_fchmodat",
+      "number": 282,
+      "offset": 26
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_fchownat",
+      "number": 283,
+      "offset": 27
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_fallocate",
+      "number": 284,
+      "offset": 28
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_sendfile",
+      "number": 285,
+      "offset": 29
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_renameat2",
+      "number": 286,
+      "offset": 30
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_syncfs",
+      "number": 287,
+      "offset": 31
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_statfs",
+      "number": 288,
+      "offset": 32
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_fstatfs",
+      "number": 289,
+      "offset": 33
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_symlink",
+      "number": 290,
+      "offset": 34
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_readlink",
+      "number": 291,
+      "offset": 35
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_readlinkat",
+      "number": 292,
+      "offset": 36
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_link",
+      "number": 293,
+      "offset": 37
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_faccessat",
+      "number": 294,
+      "offset": 38
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_truncate",
+      "number": 295,
+      "offset": 39
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_linkat",
+      "number": 296,
+      "offset": 40
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_symlinkat",
+      "number": 297,
+      "offset": 41
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_fchdir",
+      "number": 298,
+      "offset": 42
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_copy_file_range",
+      "number": 299,
+      "offset": 43
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_sync_file_range",
+      "number": 300,
+      "offset": 44
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_close_range",
+      "number": 301,
+      "offset": 45
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_utimensat",
+      "number": 302,
+      "offset": 46
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_futimens",
+      "number": 303,
+      "offset": 47
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_overlay_mount",
+      "number": 304,
+      "offset": 48
+    },
+    {
+      "class": "FS",
+      "dispatch": true,
+      "name": "FX_fchmodat2",
+      "number": 305,
+      "offset": 49
+    },
+    {
+      "class": "MM",
+      "dispatch": true,
+      "name": "FX_brk",
+      "number": 513,
+      "offset": 1
+    },
+    {
+      "class": "MM",
+      "dispatch": true,
+      "name": "FX_map",
+      "number": 514,
+      "offset": 2
+    },
+    {
+      "class": "MM",
+      "dispatch": true,
+      "name": "FX_unmap",
+      "number": 515,
+      "offset": 3
+    },
+    {
+      "class": "MM",
+      "dispatch": true,
+      "name": "FX_protect",
+      "number": 516,
+      "offset": 4
+    },
+    {
+      "class": "MM",
+      "dispatch": true,
+      "name": "FX_mmap_file",
+      "number": 517,
+      "offset": 5
+    },
+    {
+      "class": "MM",
+      "dispatch": true,
+      "name": "FX_msync",
+      "number": 518,
+      "offset": 6
+    },
+    {
+      "class": "MM",
+      "dispatch": true,
+      "name": "FX_mremap",
+      "number": 519,
+      "offset": 7
+    },
+    {
+      "class": "MM",
+      "dispatch": true,
+      "name": "FX_madvise",
+      "number": 520,
+      "offset": 8
+    },
+    {
+      "class": "MM",
+      "dispatch": true,
+      "name": "FX_mincore",
+      "number": 521,
+      "offset": 9
+    },
+    {
+      "class": "MM",
+      "dispatch": true,
+      "name": "FX_posix_fadvise",
+      "number": 522,
+      "offset": 10
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_exit",
+      "number": 769,
+      "offset": 1
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_fork",
+      "number": 770,
+      "offset": 2
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_exec",
+      "number": 771,
+      "offset": 3
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_wait",
+      "number": 772,
+      "offset": 4
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_getpid",
+      "number": 773,
+      "offset": 5
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_getppid",
+      "number": 774,
+      "offset": 6
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_signal",
+      "number": 775,
+      "offset": 7
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_yield",
+      "number": 776,
+      "offset": 8
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_sleep",
+      "number": 777,
+      "offset": 9
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_gettid",
+      "number": 778,
+      "offset": 10
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_set_tls",
+      "number": 779,
+      "offset": 11
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_getuid",
+      "number": 780,
+      "offset": 12
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_getgid",
+      "number": 781,
+      "offset": 13
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_setuid",
+      "number": 782,
+      "offset": 14
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_setgid",
+      "number": 783,
+      "offset": 15
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_audit",
+      "number": 784,
+      "offset": 16
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_cgroup",
+      "number": 785,
+      "offset": 17
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_unshare",
+      "number": 786,
+      "offset": 18
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_restrict",
+      "number": 787,
+      "offset": 19
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_capget",
+      "number": 788,
+      "offset": 20
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_capdrop",
+      "number": 789,
+      "offset": 21
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_clone",
+      "number": 790,
+      "offset": 22
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_futex",
+      "number": 791,
+      "offset": 23
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_set_robust_list",
+      "number": 792,
+      "offset": 24
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_setpgid",
+      "number": 793,
+      "offset": 25
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_getpgid",
+      "number": 794,
+      "offset": 26
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_setsid",
+      "number": 795,
+      "offset": 27
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_getsid",
+      "number": 796,
+      "offset": 28
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_waitid",
+      "number": 797,
+      "offset": 29
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_rt_sigaction",
+      "number": 798,
+      "offset": 30
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_rt_sigprocmask",
+      "number": 799,
+      "offset": 31
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_rt_sigreturn",
+      "number": 800,
+      "offset": 32
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_sigaltstack",
+      "number": 801,
+      "offset": 33
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_tcgetpgrp",
+      "number": 802,
+      "offset": 34
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_tcsetpgrp",
+      "number": 803,
+      "offset": 35
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_nanosleep",
+      "number": 804,
+      "offset": 36
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_getrlimit",
+      "number": 805,
+      "offset": 37
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_setrlimit",
+      "number": 806,
+      "offset": 38
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_prctl",
+      "number": 807,
+      "offset": 39
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_getrusage",
+      "number": 808,
+      "offset": 40
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_sigpending",
+      "number": 809,
+      "offset": 41
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_clock_getres",
+      "number": 810,
+      "offset": 42
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_clock_nanosleep",
+      "number": 811,
+      "offset": 43
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_tgkill",
+      "number": 812,
+      "offset": 44
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_getresuid",
+      "number": 813,
+      "offset": 45
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_getresgid",
+      "number": 814,
+      "offset": 46
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_tkill",
+      "number": 815,
+      "offset": 47
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_pause",
+      "number": 816,
+      "offset": 48
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_sigsuspend",
+      "number": 817,
+      "offset": 49
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_setresuid",
+      "number": 818,
+      "offset": 50
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_setresgid",
+      "number": 819,
+      "offset": 51
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_times",
+      "number": 820,
+      "offset": 52
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_getcpu",
+      "number": 821,
+      "offset": 53
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_set_tid_address",
+      "number": 822,
+      "offset": 54
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_arch_prctl",
+      "number": 823,
+      "offset": 55
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_prlimit64",
+      "number": 824,
+      "offset": 56
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_setreuid",
+      "number": 825,
+      "offset": 57
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_setregid",
+      "number": 826,
+      "offset": 58
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_personality",
+      "number": 827,
+      "offset": 59
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_alarm",
+      "number": 828,
+      "offset": 60
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_setitimer",
+      "number": 829,
+      "offset": 61
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_getitimer",
+      "number": 830,
+      "offset": 62
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_seccomp",
+      "number": 832,
+      "offset": 64
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_exit_group",
+      "number": 833,
+      "offset": 65
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_mlock",
+      "number": 834,
+      "offset": 66
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_munlock",
+      "number": 835,
+      "offset": 67
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_mlockall",
+      "number": 836,
+      "offset": 68
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_munlockall",
+      "number": 837,
+      "offset": 69
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_sigqueue",
+      "number": 838,
+      "offset": 70
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_sigtimedwait",
+      "number": 839,
+      "offset": 71
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_rt_sigqueueinfo",
+      "number": 840,
+      "offset": 72
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_sched_getaffinity",
+      "number": 841,
+      "offset": 73
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_getgroups",
+      "number": 842,
+      "offset": 74
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_setgroups",
+      "number": 843,
+      "offset": 75
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_sched_setaffinity",
+      "number": 844,
+      "offset": 76
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_membarrier",
+      "number": 846,
+      "offset": 78
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_sched_rr_get_interval",
+      "number": 847,
+      "offset": 79
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_geteuid",
+      "number": 848,
+      "offset": 80
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_getegid",
+      "number": 849,
+      "offset": 81
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_sched_setscheduler",
+      "number": 850,
+      "offset": 82
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_sched_getscheduler",
+      "number": 851,
+      "offset": 83
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_sched_getparam",
+      "number": 852,
+      "offset": 84
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_setpriority",
+      "number": 853,
+      "offset": 85
+    },
+    {
+      "class": "PROC",
+      "dispatch": true,
+      "name": "FX_getpriority",
+      "number": 854,
+      "offset": 86
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_pipe",
+      "number": 1025,
+      "offset": 1
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_shutdown",
+      "number": 1026,
+      "offset": 2
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_reboot",
+      "number": 1027,
+      "offset": 3
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_unix_socket",
+      "number": 1040,
+      "offset": 16
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_unix_socketpair",
+      "number": 1041,
+      "offset": 17
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_unix_bind",
+      "number": 1042,
+      "offset": 18
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_unix_connect",
+      "number": 1043,
+      "offset": 19
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_unix_listen",
+      "number": 1044,
+      "offset": 20
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_unix_accept",
+      "number": 1045,
+      "offset": 21
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_unix_send",
+      "number": 1046,
+      "offset": 22
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_unix_recv",
+      "number": 1047,
+      "offset": 23
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_unix_unlink",
+      "number": 1048,
+      "offset": 24
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_eventfd",
+      "number": 1049,
+      "offset": 25
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_timerfd_create",
+      "number": 1050,
+      "offset": 26
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_timerfd_settime",
+      "number": 1051,
+      "offset": 27
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_signalfd",
+      "number": 1052,
+      "offset": 28
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_shm_open",
+      "number": 1053,
+      "offset": 29
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_ftruncate",
+      "number": 1054,
+      "offset": 30
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_shm_unlink",
+      "number": 1055,
+      "offset": 31
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_sem_open",
+      "number": 1056,
+      "offset": 32
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_sem_wait",
+      "number": 1057,
+      "offset": 33
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_sem_trywait",
+      "number": 1058,
+      "offset": 34
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_sem_post",
+      "number": 1059,
+      "offset": 35
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_sem_unlink",
+      "number": 1060,
+      "offset": 36
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_fcntl",
+      "number": 1061,
+      "offset": 37
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_pipe2",
+      "number": 1062,
+      "offset": 38
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_eventfd2",
+      "number": 1063,
+      "offset": 39
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_timerfd_gettime",
+      "number": 1064,
+      "offset": 40
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_signalfd4",
+      "number": 1065,
+      "offset": 41
+    },
+    {
+      "class": "IPC",
+      "dispatch": true,
+      "name": "FX_shm_attach",
+      "number": 1066,
+      "offset": 42
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_socket",
+      "number": 1281,
+      "offset": 1
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_bind",
+      "number": 1282,
+      "offset": 2
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_connect",
+      "number": 1283,
+      "offset": 3
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_listen",
+      "number": 1284,
+      "offset": 4
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_accept",
+      "number": 1285,
+      "offset": 5
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_send",
+      "number": 1286,
+      "offset": 6
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_recv",
+      "number": 1287,
+      "offset": 7
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_sendto",
+      "number": 1288,
+      "offset": 8
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_recvfrom",
+      "number": 1289,
+      "offset": 9
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_netinfo",
+      "number": 1290,
+      "offset": 10
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_ping",
+      "number": 1291,
+      "offset": 11
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_filter",
+      "number": 1292,
+      "offset": 12
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_epoll_create",
+      "number": 1293,
+      "offset": 13
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_epoll_ctl",
+      "number": 1294,
+      "offset": 14
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_epoll_wait",
+      "number": 1295,
+      "offset": 15
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_getsockname",
+      "number": 1296,
+      "offset": 16
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_getpeername",
+      "number": 1297,
+      "offset": 17
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_setsockopt",
+      "number": 1298,
+      "offset": 18
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_getsockopt",
+      "number": 1299,
+      "offset": 19
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_sendmsg",
+      "number": 1300,
+      "offset": 20
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_recvmsg",
+      "number": 1301,
+      "offset": 21
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_accept4",
+      "number": 1302,
+      "offset": 22
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_socket_shutdown",
+      "number": 1303,
+      "offset": 23
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_ipv6_test",
+      "number": 1328,
+      "offset": 48
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_http_get",
+      "number": 1344,
+      "offset": 64
+    },
+    {
+      "class": "NET",
+      "dispatch": true,
+      "name": "FX_netfilter",
+      "number": 1345,
+      "offset": 65
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_sysinfo",
+      "number": 1537,
+      "offset": 1
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_clock",
+      "number": 1538,
+      "offset": 2
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_random",
+      "number": 1539,
+      "offset": 3
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_console_gen",
+      "number": 1540,
+      "offset": 4
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_init_module",
+      "number": 1541,
+      "offset": 5
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_delete_module",
+      "number": 1542,
+      "offset": 6
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_clear",
+      "number": 1543,
+      "offset": 7
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_uname",
+      "number": 1544,
+      "offset": 8
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_gettimeofday",
+      "number": 1545,
+      "offset": 9
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_finit_module",
+      "number": 1546,
+      "offset": 10
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_memfd_create",
+      "number": 1547,
+      "offset": 11
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_getrandom",
+      "number": 1548,
+      "offset": 12
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_getentropy",
+      "number": 1549,
+      "offset": 13
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_sethostname",
+      "number": 1550,
+      "offset": 14
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_gethostname",
+      "number": 1551,
+      "offset": 15
+    },
+    {
+      "class": "SYS",
+      "dispatch": true,
+      "name": "FX_clock_settime",
+      "number": 1552,
+      "offset": 16
+    },
+    {
+      "class": "DEV",
+      "dispatch": true,
+      "name": "FX_tty_raw",
+      "number": 1793,
+      "offset": 1
+    },
+    {
+      "class": "DEV",
+      "dispatch": true,
+      "name": "FX_fb_info",
+      "number": 1794,
+      "offset": 2
+    },
+    {
+      "class": "DEV",
+      "dispatch": true,
+      "name": "FX_fb_blit",
+      "number": 1795,
+      "offset": 3
+    },
+    {
+      "class": "DEV",
+      "dispatch": true,
+      "name": "FX_gfx_hold",
+      "number": 1796,
+      "offset": 4
+    },
+    {
+      "class": "DEV",
+      "dispatch": true,
+      "name": "FX_input",
+      "number": 1797,
+      "offset": 5
+    },
+    {
+      "class": "DEV",
+      "dispatch": true,
+      "name": "FX_audio_info",
+      "number": 1798,
+      "offset": 6
+    },
+    {
+      "class": "DEV",
+      "dispatch": true,
+      "name": "FX_audio_play",
+      "number": 1799,
+      "offset": 7
+    },
+    {
+      "class": "DEV",
+      "dispatch": true,
+      "name": "FX_audio_volume",
+      "number": 1800,
+      "offset": 8
+    },
+    {
+      "class": "DEV",
+      "dispatch": true,
+      "name": "FX_audio_submit",
+      "number": 1801,
+      "offset": 9
+    },
+    {
+      "class": "DEV",
+      "dispatch": true,
+      "name": "FX_audio_drain",
+      "number": 1802,
+      "offset": 10
+    },
+    {
+      "class": "DEV",
+      "dispatch": true,
+      "name": "FX_audio_flush",
+      "number": 1803,
+      "offset": 11
+    },
+    {
+      "class": "DEBUG",
+      "dispatch": true,
+      "name": "FX_debug",
+      "number": 3841,
+      "offset": 1
+    }
+  ],
+  "count": 249,
+  "dispatched": 249
+}
