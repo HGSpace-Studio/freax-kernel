@@ -343,6 +343,7 @@ static const struct vfs_ops f2fs_vfs_ops = {
     .readdir = f2fs_readdir,
     .read = f2fs_vfs_read,
     .statfs = f2fs_vfs_statfs,
+    .name = "f2fs",
 };
 
 static int f2fs_parse(struct f2fs_fs *fs, struct blkdev *dev, u64 base)

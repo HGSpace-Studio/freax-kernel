@@ -662,6 +662,7 @@ static const struct vfs_ops sysfs_ops = {
     .write = sysfs_write,
     .create = sysfs_create,
     .set_meta = sysfs_set_meta,
+    .name = "sysfs",
 };
 
 void sysfs_init(void)

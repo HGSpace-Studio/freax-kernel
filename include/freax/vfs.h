@@ -51,6 +51,7 @@ struct vfs_ops {
     int (*get_time)(const struct vfs_node *node, u64 *atime, u64 *mtime,
                     u64 *ctime);
     int (*set_time)(const struct vfs_node *node, u64 atime, u64 mtime);
+    const char *name;
 };
 
 struct vfs_mount {
@@ -97,5 +98,6 @@ u32 vfs_mount_count(void);
 bool vfs_path_on_submount(const char *path);
 const struct vfs_ops *vfs_path_ops(const char *path);
 int vfs_mount_at(u32 idx, const char **path);
+const char *vfs_mount_type_at(u32 idx);
 
 #endif

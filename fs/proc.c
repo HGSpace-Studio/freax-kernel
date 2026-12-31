@@ -478,33 +478,42 @@ static usize gen_stat(char *buf, usize cap)
 
 static usize gen_mountinfo(char *buf, usize cap, int tab_format)
 {
+    u32 count = vfs_mount_count();
     usize used = 0;
     int n;
-    u32 count = vfs_mount_count();
 
-    if (tab_format) {
-        n = snprintf(buf, cap, "/dev/root / ext2 rw,relatime 0 0\n");
-    } else {
-        n = snprintf(buf, cap,
-                     "1 0 0:1 / / rw,relatime shared:1 - ext2 /dev/root rw\n");
-    }
-    if (n <= 0)
-        return 0;
-    used = (usize)n;
-    for (u32 i = 0; i < count && used + 160 < cap; i++) {
+    for (u32 i = 0; i < count && used + 192 < cap; i++) {
         const char *path = NULL;
+        const char *type;
+        const char *src;
 
-        if (vfs_mount_at(i, &path) != 0 || !path || !path[0])
+        if (vfs_mount_at(i, &path) != 0)
             continue;
-        if (!strcmp(path, "/"))
-            continue;
+        if (!path)
+            path = "";
+        if (!path[0])
+            path = "/";
+        type = vfs_mount_type_at(i);
+        if (!strcmp(type, "ext2") || !strcmp(type, "fat32") ||
+            !strcmp(type, "exfat") || !strcmp(type, "f2fs"))
+            src = "/dev/sda";
+        else if (!strcmp(type, "proc"))
+            src = "proc";
+        else if (!strcmp(type, "sysfs"))
+            src = "sysfs";
+        else if (!strcmp(type, "devtmpfs"))
+            src = "devtmpfs";
+        else if (!strcmp(type, "ramfs"))
+            src = "tmpfs";
+        else
+            src = "none";
         if (tab_format)
-            n = snprintf(buf + used, cap - used, "tmpfs %s tmpfs rw,relatime 0 0\n",
-                         path);
+            n = snprintf(buf + used, cap - used,
+                         "%s %s %s rw,relatime 0 0\n", src, path, type);
         else
             n = snprintf(buf + used, cap - used,
-                         "%u %u 0:1 / %s rw,relatime shared:%u - tmpfs tmpfs rw\n",
-                         i + 2, 1, path, i + 2);
+                         "%u 1 0:1 / %s rw,relatime shared:%u - %s %s rw\n",
+                         i + 1, path, i + 1, type, src);
         if (n <= 0)
             break;
         used += (usize)n;
@@ -1574,6 +1583,7 @@ static const struct vfs_ops proc_ops = {
     .read = proc_read,
     .write = proc_write,
     .create = proc_create,
+    .name = "proc",
 };
 
 void proc_init(void)

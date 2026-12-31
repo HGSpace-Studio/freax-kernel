@@ -526,10 +526,10 @@ int ahci_init(void)
     if (pci_bar_is_io(&pci, 5))
         return -1;
     pci_enable(&pci);
-    bar = pci_bar_base(&pci, 5) & ~0x1fffull;
-    if (!bar || bar >= 0x100000000ull)
+    bar = pci_bar_base(&pci, 5);
+    if (!bar || (bar & 0xfffull) || bar + 0x1000 > 0x100000000ull)
         return -1;
-    paging_map_mmio(bar, 0x2000);
+    paging_map_mmio(bar, 0x1000);
     hba = (volatile u32 *)__va(bar);
     wr(hba, HBA_GHC, rd(hba, HBA_GHC) | HBA_HR);
     for (u32 i = 0; i < 1000000 && (rd(hba, HBA_GHC) & HBA_HR); i++)

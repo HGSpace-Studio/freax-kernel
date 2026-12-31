@@ -1213,6 +1213,7 @@ static const struct vfs_ops ramfs_vfs_ops = {
     .readlink = ramfs_readlink_path,
     .get_time = ramfs_vfs_get_time,
     .set_time = ramfs_vfs_set_time,
+    .name = "ramfs",
 };
 
 bool ramfs_is_ramfs_path(const char *path)

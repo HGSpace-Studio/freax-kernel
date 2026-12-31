@@ -126,6 +126,16 @@ int vfs_mount_at(u32 idx, const char **path)
     return 0;
 }
 
+const char *vfs_mount_type_at(u32 idx)
+{
+    struct mnt_ns *ns = mnt_ns_current();
+
+    if (idx >= ns->count || !ns->mounts[idx].ops ||
+        !ns->mounts[idx].ops->name)
+        return "unknown";
+    return ns->mounts[idx].ops->name;
+}
+
 static struct vfs_mount *pick(const char *path, const char **rest)
 {
     struct mnt_ns *ns = mnt_ns_current();

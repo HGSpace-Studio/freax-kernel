@@ -895,4 +895,5 @@ static const struct vfs_ops fat32_vfs_ops = {
     .readdir = fat32_readdir,
     .read = fat32_vfs_read,
     .statfs = fat32_vfs_statfs,
+    .name = "fat32",
 };

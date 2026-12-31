@@ -1309,6 +1309,7 @@ static const struct vfs_ops exfat_vfs_ops = {
     .unlink = exfat_vfs_unlink,
     .truncate = exfat_vfs_truncate,
     .statfs = exfat_vfs_statfs,
+    .name = "exfat",
 };
 
 static int parse_super(struct exfat_fs *fs, struct blkdev *dev, u64 base)

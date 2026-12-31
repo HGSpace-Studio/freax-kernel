@@ -138,6 +138,7 @@ static const struct vfs_ops dev_vfs_ops = {
     .readdir = dev_readdir,
     .read = dev_read,
     .write = dev_write,
+    .name = "devtmpfs",
 };
 
 int devtmpfs_register_vfs(void)

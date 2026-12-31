@@ -1794,6 +1794,7 @@ static const struct vfs_ops ext2_vfs_ops = {
     .rename = ext2_mutate_rename,
     .get_time = ext2_vfs_get_time,
     .set_time = ext2_mutate_set_time,
+    .name = "ext2",
 };
 
 int ext2_register_vfs(const char *mountpoint)

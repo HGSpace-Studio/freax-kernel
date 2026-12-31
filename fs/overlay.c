@@ -143,6 +143,7 @@ static const struct vfs_ops overlay_vfs_ops = {
     .lookup = overlay_lookup,
     .readdir = overlay_readdir,
     .read = overlay_read,
+    .name = "overlay",
 };
 
 int overlay_mount(const char *lower, const char *upper, const char *target)
