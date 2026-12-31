@@ -40,3 +40,12 @@ make build/freax.elf -j"$(nproc)"
 ```
 
 依赖交叉编译器 `x86_64-elf-gcc`（默认路径 `~/.local/x86_64-elf/bin/`）与 Python 3。
+
+
+## License
+
+This repository is released under the custom **Freax Kernel License (FKL) 1.0**.
+See [LICENSE](LICENSE) for the full terms. Third-party components under
+`third_party/` remain governed by their own licenses and notices.
+The separate full-system repository is governed by the Freax Operating System
+License (FOSL) 1.0.
