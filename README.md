@@ -2,9 +2,7 @@
 
 Freax 内核源码仓库：自研 x86_64 宏内核（调度、SMP、内存管理、VFS、网络协议栈、驱动与 ABI 兼容层）。
 
-完整系统（引导器、用户态、桌面环境、应用与发布内容）见：
-
-https://github.com/HGSpace-Studio/Freax-operating-system
+完整系统 Freax 为闭源项目；本仓库仅公开内核源码。
 
 开发者：Freax Team / HGSpace Studio
 
