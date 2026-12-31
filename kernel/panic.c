@@ -12,6 +12,8 @@
 #include <asm/gdt.h>
 #include <asm/smp.h>
 #include <asm/io.h>
+#include <freax/time.h>
+extern bool acpi_reset(void);
 #include <asm/percpu.h>
 
 extern char _text_start[];
@@ -146,10 +148,31 @@ void panic_display(const char *code, const char *reason, const char *detail,
                  regs->rip, regs->rsp, read_cr2(), regs->rax, regs->rbx,
                  regs->rcx, regs->rdx, regs->vector, regs->error);
     }
-    pr_emerg("  System halted. Restart the machine to recover.\n");
     if (console_have_fb())
         console_stop_page(codebuf, "Kernel stopped", reason, info);
     panic_count++;
+    {
+        u64 hz = time_tsc_hz();
+
+        if (hz) {
+            u64 start = read_tsc();
+            struct {
+                u16 limit;
+                u64 base;
+            } __packed zidt = { 0, 0 };
+
+            pr_emerg("  Auto reboot in 15 seconds (kernel recovery)...\n");
+            while (read_tsc() - start < hz * 15ull)
+                __asm__ volatile("pause");
+            pr_emerg("  Auto reboot now.\n");
+            acpi_reset();
+            outb(0x64, 0xfe);
+            for (u32 i = 0; i < 100000; i++)
+                __asm__ volatile("pause");
+            __asm__ volatile("lidt %0\n\tint $3" : : "m"(zidt));
+        }
+    }
+    pr_emerg("  System halted. Restart the machine to recover.\n");
 }
 
 __attribute__((noreturn)) void panic(const char *fmt, ...)
