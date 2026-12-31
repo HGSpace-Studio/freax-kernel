@@ -52,6 +52,9 @@ static struct spinlock tlb_lock = SPINLOCK_INITIALIZER("tlb");
 static volatile u64 tlb_ack[PERCPU_MAX_CPUS];
 static u64 tlb_generation;
 static u64 tlb_confirmed;
+static u64 tlb_retries;
+static u64 tlb_slow;
+static u64 tlb_timeouts;
 static u64 tlb_va;
 static u64 tlb_pa;
 static u64 tlb_pml4;
@@ -126,6 +129,16 @@ u32 smp_cpus_online(void)
 u64 smp_tlb_confirmed_count(void)
 {
     return __atomic_load_n(&tlb_confirmed, __ATOMIC_ACQUIRE);
+}
+
+void smp_tlb_get_stats(u64 *retries, u64 *slow, u64 *timeouts)
+{
+    if (retries)
+        *retries = __atomic_load_n(&tlb_retries, __ATOMIC_ACQUIRE);
+    if (slow)
+        *slow = __atomic_load_n(&tlb_slow, __ATOMIC_ACQUIRE);
+    if (timeouts)
+        *timeouts = __atomic_load_n(&tlb_timeouts, __ATOMIC_ACQUIRE);
 }
 
 static void tlb_flush_local(u64 va, u64 pa, u32 pages)
@@ -238,11 +251,13 @@ static void smp_tlb_shootdown(u32 kind, u64 va, u64 pa, u32 pages, u64 pml4)
              * while an AP is busy in a long IRQ-off section. */
             if (now - last_ipi >= hz / 20) {
                 (void)apic_send_tlb_ipi();
+                __atomic_add_fetch(&tlb_retries, 1, __ATOMIC_RELAXED);
                 last_ipi = now;
             }
             if (!warned && now - start > hz * 3) {
                 pr_err("tlb: slow ack gen=%lu online=%lx self=%u\n",
                        generation, online, self);
+                __atomic_add_fetch(&tlb_slow, 1, __ATOMIC_RELAXED);
                 warned = true;
             }
             if (now - start > hz * TLB_ACK_SECONDS) {
@@ -273,6 +288,7 @@ static void smp_tlb_shootdown(u32 kind, u64 va, u64 pa, u32 pages, u64 pml4)
                         smp_nmi_dump_cpu(cpu);
                     }
                 }
+                __atomic_add_fetch(&tlb_timeouts, 1, __ATOMIC_RELAXED);
                 {
                     u64 wstart = read_tsc();
 

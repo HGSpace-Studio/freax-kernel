@@ -19,6 +19,7 @@
 #include <freax/audio.h>
 #include <freax/irqsoff.h>
 #include <freax/module.h>
+#include <freax/panic.h>
 #include <freax/version.h>
 #include <freax/vmmouse.h>
 #include <asm/boot.h>
@@ -42,7 +43,7 @@ static const char *const proc_names[] = {
     "uptime", "meminfo", "tasks", "version", "audit", "irqsoff", "modules",
     "build", "cmdline", "cpuinfo", "firmware", "display", "pci", "serial",
     "partitions", "net", "kmsg", "bluetooth", "tlb", "gpu", "rng",
-    "vmmouse", "sb16", "battery", "stat", "mounts", "mountinfo",
+    "vmmouse", "sb16", "battery", "stat", "mounts", "mountinfo", "health",
 };
 
 usize gpu_proc_dump(char *buf, usize cap);
@@ -527,6 +528,39 @@ static usize gen_tlb(char *buf, usize cap)
     return n > 0 ? (usize)n : 0;
 }
 
+
+static usize gen_health(char *buf, usize cap)
+{
+    struct meminfo mi;
+    u64 retries = 0, slow = 0, timeouts = 0;
+    u32 cpus = smp_cpus_online();
+    u32 tasks = sched_task_count();
+    u32 blocks = blkdev_count();
+    u32 mounts = vfs_mount_count();
+    u64 confirmed = smp_tlb_confirmed_count();
+    u64 panics = panic_get_count();
+    u64 irq_us = irqsoff_max_ns() / 1000ull;
+    int n;
+
+    memset(&mi, 0, sizeof(mi));
+    mm_get_info(&mi);
+    smp_tlb_get_stats(&retries, &slow, &timeouts);
+    n = snprintf(buf, cap,
+                 "state=ok\nversion=%s\nuptime_ms=%lu\ncpus_online=%u\n"
+                 "tasks=%u\nmemory_total_kb=%lu\nmemory_free_kb=%lu\n"
+                 "block_devices=%u\nmounts=%u\n"
+                 "tlb_confirmed=%lu\ntlb_retries=%lu\ntlb_slow=%lu\ntlb_timeouts=%lu\n"
+                 "irqsoff_max_us=%lu\nirqsoff_samples=%lu\npanics=%lu\n",
+                 FREAX_VERSION_STRING, (unsigned long)time_uptime_ms(), cpus,
+                 tasks, (unsigned long)(mi.total_bytes >> 10),
+                 (unsigned long)(mi.free_bytes >> 10), blocks, mounts,
+                 (unsigned long)confirmed, (unsigned long)retries,
+                 (unsigned long)slow, (unsigned long)timeouts,
+                 (unsigned long)irq_us, (unsigned long)irqsoff_samples(),
+                 (unsigned long)panics);
+    return n > 0 ? (usize)n : 0;
+}
+
 static usize gen_kmsg(char *buf, usize cap)
 {
     return printk_ring_peek(buf, cap);
@@ -855,6 +889,8 @@ static usize proc_generate(const char *name, char *buf, usize cap)
         return wifi_proc_dump(buf, cap);
     if (!strcmp(name, "tlb"))
         return gen_tlb(buf, cap);
+    if (!strcmp(name, "health"))
+        return gen_health(buf, cap);
     return 0;
 }
 

@@ -25,3 +25,17 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
 - `tests/native_apps.py` PASS
 - `tests/version_check.py` PASS（1.1.0）
 - `tests/acpi_shutdown.py` PASS
+
+## 桌面打扫与压测验收
+
+- 桌面图标区重做：半透明圆角底板、悬停/选中卡片、品牌朱红强调、统一 48px 图标与深色快捷方式角标；
+- 示例文档从 Desktop 移到 Documents，桌面只保留应用快捷方式和内置文件/终端入口；
+- 新增 `tests/desktop_cleanup.py` 干净桌面截图门禁；`tests/desktop_render_flood.py` 压测 PASS（菜单 0.02s、客户端最大 81fps、正常关闭）；
+- 截图：`artifacts/desktop-clean/desktop.png`（1920x1200）。
+
+## 内核监控层与最终 VirtualBox 验收
+
+- 新增 `/proc/health`：输出 state/version/uptime/cpus/tasks/memory/block_devices/mounts/tlb_confirmed/tlb_retries/tlb_slow/tlb_timeouts/irqsoff/panics；
+- `fastfetch` 新增 `Health` 行（`ok retries=0 slow=0`）；
+- TLB shootdown 计数器导出（retries/slow/timeouts）；
+- VirtualBox 7.2 最终验收：`Freax-1.1.0-512d5a01.vdi` 启动到桌面、home 自动挂载、快捷方式重载、ACPI 电源键关机 poweroff、UART1 off，SATA QQ/Minecraft 数据盘保留；截图 `artifacts/vbox-1.0.0/desktop-final.png`。
