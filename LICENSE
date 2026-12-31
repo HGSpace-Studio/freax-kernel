@@ -1,62 +1,21 @@
-FREAX OPERATING SYSTEM LICENSE (FOSL) 1.0
-==================================================
+MIT License
 
-Copyright (c) 2026 Freax Team / HGSpace Studio. All rights reserved.
+Copyright (c) 2026 Freax Team / HGSpace Studio
 
-This License applies to the Freax operating system repository (the
-"System Repository"), including its bootloader, userland, desktop,
-applications, build scripts, documentation, artwork and brand assets,
-except for third-party components which remain under their own licenses.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-1. Grant of Access
-   Access to the System Repository is granted to authorized users for
-   evaluation, development, testing, research and personal or internal
-   non-commercial use. You may view, build and modify the materials for
-   those purposes.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-2. Restrictions
-   Except as expressly permitted by this License or by applicable law, you
-   may not:
-   a. redistribute, publish, sublicense, lease, sell or otherwise make the
-      System Repository or any substantial portion of it available to any
-      third party;
-   b. use the materials for commercial resale or as part of a competing
-      commercial operating-system distribution without prior written
-      permission from Freax Team;
-   c. remove or alter copyright notices, license notices, attribution or
-      third-party license files;
-   d. use the names "Freax", "HGSpace Studio", or their logos to endorse or
-      promote derived products without written permission.
-
-3. Kernel Source
-   Source code that is published separately in the freax-kernel repository
-   is licensed under the Freax Kernel License (FKL) 1.0. Nothing in this
-   License restricts rights expressly granted by the FKL for that separate
-   repository.
-
-4. Third-Party Components
-   Third-party source code, fonts, libraries, tools and license notices
-   included in the System Repository remain under their original licenses.
-   You must comply with those licenses when using or redistributing those
-   components. See third_party/ and Documentation/ for applicable notices.
-
-5. Contributions
-   Unless otherwise agreed in writing, contributions submitted to the
-   System Repository may be incorporated into Freax under this License
-   while preserving the contributor's attribution.
-
-6. Termination
-   Any breach of this License terminates your rights under it. Upon
-   termination you must stop using the materials and destroy copies in your
-   possession, while third-party licenses survive according to their terms.
-
-7. Disclaimer of Warranty
-   THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF
-   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT.
-   IN NO EVENT SHALL FREAX TEAM OR HGSPACE STUDIO BE LIABLE FOR ANY CLAIM,
-   DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE MATERIALS.
-
-8. Changes
-   This License may be revised for future releases. Materials already
-   obtained under an earlier version remain governed by that version.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
