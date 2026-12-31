@@ -28,9 +28,11 @@ Freax 内核源码仓库：自研 x86_64 宏内核（调度、SMP、内存管理
   `virgl=1 capset_version=... capset_size=...`，详见 `Documentation/hardware-2022.md`。
 - **崩溃反馈仓库**：https://github.com/HGSpace-Studio/Freax-erro 接收新错误码、
   遗漏场景、复现步骤与串口日志；官网文章区同步维护全部错误码说明。
-- **配套系统桌面**：Freax 用户态接入 StardustUI 原生运行时（`usr/lib/stardust.*`），与
-  Fluent 控件混用并完成桌面重设计（新任务栏/窗口/开始菜单/锁屏）；用户态崩溃自动修复
-  3 次失败后黑屏 6 秒倒计时强制重启。说明见完整系统仓库 `Documentation/stardust-ui.md`。
+- **配套系统桌面**：Freax 用户态接入 StardustUI 原生运行时（`usr/lib/stardust.*`），扩展
+  Flutter-style Material 3 组件（胶囊按钮/FAB/Snackbar/ListTile/AppBar/颜色插值），与
+  Fluent 控件混用并完成桌面重设计（新任务栏/X11 圆角窗口 chrome/开始菜单/锁屏/桌面快捷方式 v4）；
+  用户态崩溃自动修复 3 次失败后黑屏 6 秒倒计时强制重启。说明见完整系统仓库
+  `Documentation/stardust-ui.md`。
 
 ## 构建内核
 
