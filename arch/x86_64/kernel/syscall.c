@@ -8252,7 +8252,7 @@ static long linux_abi_dispatch(struct pt_regs *regs, struct task *task)
         strlcpy(u.sysname, "Linux", sizeof(u.sysname));
         strlcpy(u.nodename, sys_hostname, sizeof(u.nodename));
         strlcpy(u.release, "6.4.0-freax", sizeof(u.release));
-        strlcpy(u.version, "#1 SMP Freax 0.4.0", sizeof(u.version));
+        strlcpy(u.version, "#1 SMP Freax 1.0.0", sizeof(u.version));
         strlcpy(u.machine, "x86_64", sizeof(u.machine));
         strlcpy(u.domainname, "(none)", sizeof(u.domainname));
         ret = copy_to_user((void *)(uintptr_t)regs->rdi, &u,
