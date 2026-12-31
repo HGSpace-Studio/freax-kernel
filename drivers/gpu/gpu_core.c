@@ -7,6 +7,7 @@
  * drivers/gpu/freax-gpu/).
  */
 #include "gpu_internal.h"
+#include <freax/gpu.h>
 
 #include <freax/pci.h>
 #include <freax/printk.h>
@@ -119,6 +120,12 @@ usize gpu_proc_dump(char *buf, usize cap)
                        (unsigned)g->display_width,
                        (unsigned)g->display_height,
                        (unsigned)g->display_enabled);
+        if (g->virgl)
+            gpu_append(buf, cap, &used, " virgl=1 capset_version=%u capset_size=%u",
+                       (unsigned)g->virgl_capset_version,
+                       (unsigned)g->virgl_capset_size);
+        if (g->virtio_fb)
+            gpu_append(buf, cap, &used, " accel=virtio-2d fb=1");
         if (g->svga_pitch)
             gpu_append(buf, cap, &used,
                        " mode=%ux%u pitch=%u fb_offset=%u vram=%u fifo=%u fifo_caps=%x wc=%u accel=svga2-fifo",
@@ -140,4 +147,10 @@ usize gpu_proc_dump(char *buf, usize cap)
     gpu_append(buf, cap, &used, "gpus=%u virtio=%u ready=%u errors=%u\n",
                gpu_device_count, virtio, ready, errors);
     return used;
+}
+
+void gpu_damage(u32 x, u32 y, u32 w, u32 h)
+{
+    gpu_svga_damage(x, y, w, h);
+    gpu_virtio_damage(x, y, w, h);
 }

@@ -1313,7 +1313,7 @@ bool console_have_fb(void)
 /* Hand the active display over to a driver-owned 32bpp XRGB framebuffer. */
 int console_adopt_fb(u64 phys, u32 width, u32 height, u32 pitch)
 {
-    if (!fb_ready || fb.bpp != 32)
+    if (fb_ready && fb.bpp != 32)
         return -ENOTSUP;
     if (!phys || !width || !height || pitch < (u64)width * 4 ||
         pitch > 0x100000u)
@@ -1340,6 +1340,7 @@ int console_adopt_fb(u64 phys, u32 width, u32 height, u32 pitch)
         fb_scale = 4;
     fb_cols = width / (FONT_W * fb_scale);
     fb_rows = height / (FONT_H * fb_scale);
+    fb_ready = true;
     return 0;
 }
 

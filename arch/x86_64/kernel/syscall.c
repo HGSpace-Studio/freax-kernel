@@ -946,7 +946,7 @@ static long sys_fb_blit(u32 x, u32 y, u32 w, u32 h, const u32 *pixels)
         return -E2BIG;
     ret = console_blit_user(x, y, w, h, pixels);
     if (ret == 0) {
-        gpu_svga_damage(x, y, w, h);
+        gpu_damage(x, y, w, h);
         return 0;
     }
     if (ret != -ENOTSUP)
@@ -969,7 +969,7 @@ static long sys_fb_blit(u32 x, u32 y, u32 w, u32 h, const u32 *pixels)
             }
         }
         kfree(row);
-        gpu_svga_damage(x, y, w, h);
+        gpu_damage(x, y, w, h);
         return 0;
     }
     if (copy_from_user(buf, pixels, (usize)w * h * sizeof(u32)) != 0) {
@@ -979,7 +979,7 @@ static long sys_fb_blit(u32 x, u32 y, u32 w, u32 h, const u32 *pixels)
     ret = console_blit(x, y, w, h, buf) == 0 ? 0 : -EINVAL;
     kfree(buf);
     if (ret == 0)
-        gpu_svga_damage(x, y, w, h);
+        gpu_damage(x, y, w, h);
     return ret;
 }
 

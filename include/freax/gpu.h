@@ -9,4 +9,6 @@
 void gpu_svga_damage(u32 x, u32 y, u32 w, u32 h);
 bool gpu_svga_active(void);
 
+void gpu_damage(u32 x, u32 y, u32 w, u32 h);
+
 #endif

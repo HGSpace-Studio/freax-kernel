@@ -31,6 +31,10 @@ struct gpu_device {
     u32 svga_fifo_bytes;
     u32 svga_fifo_caps;
     bool svga_wc;
+    bool virgl;
+    bool virtio_fb;
+    u32 virgl_capset_version;
+    u32 virgl_capset_size;
     bool bar_io[6];
     u64 bar_addr[6];
 };
@@ -43,6 +47,7 @@ const char *gpu_driver_family(const struct pci_dev *pci, bool *known_id);
 
 /* Modern VirtIO PCI control-queue probe for a virtio-gpu display device. */
 int gpu_virtio_probe(struct gpu_device *gpu);
+void gpu_virtio_damage(u32 x, u32 y, u32 w, u32 h);
 
 /* VMware SVGA-II / VirtualBox VMSVGA framebuffer and FIFO driver. */
 int gpu_svga_probe(struct gpu_device *gpu);
