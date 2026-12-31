@@ -3,7 +3,7 @@
 ![Freax](assets/branding/freax-lockup-horizontal-1600.png)
 
 Freax 内核源码仓库：自研 x86_64 宏内核（调度、SMP、内存管理、VFS、网络协议栈、驱动与 ABI 兼容层）。
-当前版本 **0.3.32**，FX ABI **1.17**。
+当前版本 **0.4.0**，FX ABI **1.17**。
 
 完整系统 Freax 为闭源项目；本仓库仅公开内核源码。  
 开发者：Freax Team / HGSpace Studio  

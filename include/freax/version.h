@@ -2,11 +2,11 @@
 #define FREAX_VERSION_H
 
 #define FREAX_VERSION_MAJOR 0
-#define FREAX_VERSION_MINOR 3
-#define FREAX_VERSION_PATCH 32
+#define FREAX_VERSION_MINOR 4
+#define FREAX_VERSION_PATCH 0
 
-#define FREAX_VERSION_STRING "0.3.32"
-#define FREAX_VERSION_TAG    "freax-kernel-v0.3.32"
+#define FREAX_VERSION_STRING "0.4.0"
+#define FREAX_VERSION_TAG    "freax-kernel-v0.4.0"
 #define FREAX_BOOT_TAG       "freax-bootloader-v0.3.23"
 
 #define FREAX_ABI_VERSION    1
