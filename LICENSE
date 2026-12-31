@@ -1,63 +1,62 @@
-FREAX KERNEL LICENSE (FKL) 1.0
+FREAX OPERATING SYSTEM LICENSE (FOSL) 1.0
 ==================================================
 
 Copyright (c) 2026 Freax Team / HGSpace Studio. All rights reserved.
 
-This License applies to the freax-kernel repository (the "Kernel
-Repository") and its original source code, documentation and assets,
+This License applies to the Freax operating system repository (the
+"System Repository"), including its bootloader, userland, desktop,
+applications, build scripts, documentation, artwork and brand assets,
 except for third-party components which remain under their own licenses.
 
-1. Grant of Rights
-   Subject to the conditions below, you are granted a worldwide,
-   royalty-free, non-exclusive license to:
-   a. use, copy, study and modify the Kernel Repository;
-   b. build and run the kernel for personal, educational, research or
-      internal use;
-   c. redistribute the Kernel Repository and modified versions, in source
-      or binary form, provided that all conditions in Section 2 are met.
+1. Grant of Access
+   Access to the System Repository is granted to authorized users for
+   evaluation, development, testing, research and personal or internal
+   non-commercial use. You may view, build and modify the materials for
+   those purposes.
 
-2. Conditions
-   a. You must retain this License, all copyright notices and all
-      third-party notices in the source distribution and in accompanying
-      documentation of binary distributions.
-   b. Modified versions must clearly indicate that changes were made and
-      must not misrepresent the origin of the original code.
-   c. You may not use the names "Freax", "HGSpace Studio", or their logos
-      to endorse or promote derived products without written permission.
-   d. You may not remove or bypass third-party license terms for
-      components included in the Kernel Repository; third_party/ components
-      remain under their respective licenses.
-   e. If you distribute a modified kernel, you must provide the complete
-      corresponding source code of your modifications under this License.
+2. Restrictions
+   Except as expressly permitted by this License or by applicable law, you
+   may not:
+   a. redistribute, publish, sublicense, lease, sell or otherwise make the
+      System Repository or any substantial portion of it available to any
+      third party;
+   b. use the materials for commercial resale or as part of a competing
+      commercial operating-system distribution without prior written
+      permission from Freax Team;
+   c. remove or alter copyright notices, license notices, attribution or
+      third-party license files;
+   d. use the names "Freax", "HGSpace Studio", or their logos to endorse or
+      promote derived products without written permission.
 
-3. System Repository
-   The complete Freax operating system userland, desktop, applications and
-   system repository are governed separately by the Freax Operating System
-   License (FOSL) 1.0. This License does not grant rights to closed system
-   components.
+3. Kernel Source
+   Source code that is published separately in the freax-kernel repository
+   is licensed under the Freax Kernel License (FKL) 1.0. Nothing in this
+   License restricts rights expressly granted by the FKL for that separate
+   repository.
 
-4. Patents
-   To the extent the licensor owns patent rights that are necessarily
-   infringed by using the Kernel Repository as permitted above, the
-   licensor grants a non-exclusive, royalty-free patent license limited to
-   those permitted uses. This patent grant terminates if you initiate
-   patent litigation alleging that the Kernel Repository infringes a
-   patent.
+4. Third-Party Components
+   Third-party source code, fonts, libraries, tools and license notices
+   included in the System Repository remain under their original licenses.
+   You must comply with those licenses when using or redistributing those
+   components. See third_party/ and Documentation/ for applicable notices.
 
-5. Termination
-   Your rights under this License terminate automatically if you breach
-   any condition of this License and fail to cure the breach within 30
-   days after becoming aware of it. Third-party licenses survive according
-   to their own terms.
+5. Contributions
+   Unless otherwise agreed in writing, contributions submitted to the
+   System Repository may be incorporated into Freax under this License
+   while preserving the contributor's attribution.
 
-6. Disclaimer of Warranty
-   THE KERNEL REPOSITORY IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
-   KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF
+6. Termination
+   Any breach of this License terminates your rights under it. Upon
+   termination you must stop using the materials and destroy copies in your
+   possession, while third-party licenses survive according to their terms.
+
+7. Disclaimer of Warranty
+   THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF
    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT.
    IN NO EVENT SHALL FREAX TEAM OR HGSPACE STUDIO BE LIABLE FOR ANY CLAIM,
-   DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE KERNEL
-   REPOSITORY.
+   DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE MATERIALS.
 
-7. Changes
+8. Changes
    This License may be revised for future releases. Materials already
    obtained under an earlier version remain governed by that version.

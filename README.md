@@ -44,8 +44,7 @@ make build/freax.elf -j"$(nproc)"
 
 ## License
 
-This repository is released under the custom **Freax Kernel License (FKL) 1.0**.
-See [LICENSE](LICENSE) for the full terms. Third-party components under
-`third_party/` remain governed by their own licenses and notices.
-The separate full-system repository is governed by the Freax Operating System
-License (FOSL) 1.0.
+Both the freax-kernel repository and the full-system repository are released
+under the **MIT License**. See [LICENSE](LICENSE) for the full terms.
+Third-party components under `third_party/` remain governed by their own
+licenses and notices; their LICENSE/NOTICE files are preserved.
