@@ -111,7 +111,7 @@ void panic_display(const char *code, const char *reason, const char *detail,
         pr_emerg("  FF        FF        # #\n");
         pr_emerg("  FFFFF     FFFFFFF    #     F R E A X\n");
         pr_emerg("  FF        FF        # #\n");
-        pr_emerg("  FF        FF       #   #   FREE / FREAK / UNIX\n");
+        pr_emerg("  FF        FF       #   #   FREE / FREAK / X\n");
     }
     if (strncmp(raw, "kernel ", 7) == 0)
         snprintf(codebuf, sizeof(codebuf), "%s", raw);

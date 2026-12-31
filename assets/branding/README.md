@@ -18,9 +18,7 @@
 - 交叠处不描边、不改色；斜切后视觉包围盒上下左右留白平衡；缩到 16 px 仍能读出 F 和折角。
 - 字标 `FREAX` 用粗体无衬线，`X` 使用同款朱红；启动画面为纯黑底并用该标记配合圆点环进度，崩溃界面为纯黑底。
 
-词源固定为 `Free（免费）+ Freak（怪人/极客）+ X（Unix 的暗指）`。
-
-Unix 是 The Open Group 的商标；Freax 不是 UNIX，也不隶属于 UNIX 商标。
+词源固定为 `Free（免费）+ Freak（怪人/极客）+ X（未知 / eXperimental）`。
 
 ## 版本
 
@@ -32,7 +30,7 @@ Unix 是 The Open Group 的商标；Freax 不是 UNIX，也不隶属于 UNIX 商
 | `freax-lockup-horizontal.svg` / `freax-lockup-horizontal-1600.png` | 横版组合标 |
 | `freax-lockup-stacked.svg` / `freax-lockup-stacked-1024.png` | 竖版组合标 |
 | `freax-icon-16.svg` / `freax-icon-16.png` / `freax-icon-128.png` | 小尺寸图标、favicon、任务栏 |
-| `freax-ascii.txt` | 终端 ASCII 标 |
+| `freax-ascii.txt` | 终端 ASCII 标（`fastfetch` / `fxlogo` 同步使用） |
 | `src/` | 品牌标记与组合标的 SVG 源文件 |
 
 ## 使用规则

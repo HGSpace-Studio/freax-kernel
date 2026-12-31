@@ -98,16 +98,17 @@
 ## 3. 应用崩溃守护与统一黑屏恢复
 
 - `usr/desktop.c` 增加被启动应用的守护表（最多 16 个）：
-  - 非零退出码视为崩溃，按 250 ms、500 ms 退避自动重启，最多连续崩溃 3 次；
+  - 非零退出码视为崩溃，按 250 ms、500 ms 退避自动重启（日志 `desktop: auto repair attempt=N`），最多连续重启修复 2 次；
   - `exit 127`（无法 exec）直接进入恢复屏；
   - 正常退出（code 0）不重启。
 - 第 3 次崩溃或无法启动时显示 **纯黑屏 System 崩溃页**：固定文案
   `Your system has encountered a problem :(`，错误码行以 `System ` 开头
   （如 `System FX-USER-6051`，exec 失败为 `System FX-USER-6055`），并显示应用路径、
-  退出码与重启次数；按任意键重启 Freax。串口日志保留
+  退出码与重启次数；显示 6 秒倒计时后自动强制重启，按任意键可立即重启。串口日志保留
   `desktop: app exited ...`、`desktop: app restart scheduled ...`、
   `desktop: app restarted ...`、`desktop: blue screen path=...`，并新增
-  `desktop: crash screen System FX-USER-...`。
+  `desktop: crash screen System FX-USER-...`、`desktop: crash screen auto repair exhausted; auto reboot in_ms=6000`、
+  `desktop: crash screen auto reboot`。
 - 内核 panic 同样使用纯黑屏与固定文案，错误码行以 `kernel ` 开头
   （如 `kernel FX-CPU-2002`），由 `console_stop_page()` 绘制；寄存器、回溯与串口日志
   仍完整输出。历史 STOP 深色仪表盘保留为二维码增强方向。
@@ -115,8 +116,8 @@
 - 验收 `tests/desktop_recovery.py` PASS：`crashapp` 连续崩溃重启 2 次后进入黑屏
   `System FX-USER-6051`（exit=139 attempts=3），截图像素门禁确认纯黑底 + 红色错误码；
   按键重启通过；启动不存在的 `/bin/no-such-app` 立即显示 `System FX-USER-6055`
-  （exit=127 attempts=1）。另以 `lockdep=abba` 触发内核 panic 截图确认黑屏
-  `kernel FX-PANIC-9999`。
+  （exit=127 attempts=1），不按键时等待 6 秒倒计时后自动强制重启并退出 QEMU。
+  另以 `lockdep=abba` 触发内核 panic 截图确认黑屏 `kernel FX-PANIC-9999`。
 
 ## 4. 用户数据快照与回滚（类 Timeshift 思路）
 
@@ -124,7 +125,7 @@
   - `fxsnap create [name]`：复制 `/home/root` 下 `Documents`、`Desktop`、`Pictures`、
     `Music`、`Downloads`、`Projects`、`.config` 到快照；写 `manifest`（版本、文件数、字节数）。
   - `fxsnap list`：列出快照及文件数/字节数。
-  - `fxsnap restore <name>`：先自动创建 `pre-restore-<unix秒>` 快照，再清空并恢复上述
+  - `fxsnap restore <name>`：先自动创建 `pre-restore-<时间戳秒>` 快照，再清空并恢复上述
     roots；恢复后新增文件被移除、旧文件内容和权限恢复。
   - `fxsnap delete <name>`：删除快照。
 - 说明：这是文件级用户数据快照，不是块级/Btrfs/Timeshift 系统快照；根文件系统

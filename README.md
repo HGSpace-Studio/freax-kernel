@@ -18,7 +18,9 @@ Freax 内核源码仓库：自研 x86_64 宏内核（调度、SMP、内存管理
   `Your system has encountered a problem :(`，错误码前带 `kernel ` 前缀
   （例如 `kernel FX-CPU-2002`、`kernel FX-PANIC-9999`）；串口同步输出
   `Freax kernel panic`、前缀错误码与完整寄存器/调用栈。用户态桌面守护崩溃同样为黑屏，
-  错误码前带 `System ` 前缀（`FX-USER-6050..6056`）。
+  错误码前带 `System ` 前缀（`FX-USER-6050..6056`）。用户态崩溃先由桌面守护自动重启修复
+  最多 3 次，仍失败则黑屏并 6 秒倒计时自动强制重启，按键可立即重启；与内核黑屏保持同一套
+  视觉与日志规范。
 - **错误码目录**：内核停点与用户态崩溃码见 `Documentation/error-codes.md` 和
   `Documentation/error-codes.tsv`；黑屏界面说明见 `Documentation/crash-screen.md`。
 - **VirtIO GPU VirGL 3D 探测**：`drivers/gpu/virtio_gpu.c` 完成 feature 协商、capset 查询、

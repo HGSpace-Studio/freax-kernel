@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#11161F"/>
+  <g transform="translate(225 61) scale(1.12)">
+  <g transform="skewX(-6)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 430 V84 H316" stroke="#F3EEE4" stroke-width="84"/>
+    <path d="M128 254 H300" stroke="#F3EEE4" stroke-width="84"/>
+    <path d="M357 206 L457 306 L357 406" stroke="#E5483B" stroke-width="80"/>
+  </g>
+
+  </g>
+  <text x="512" y="800" text-anchor="middle" font-family="DejaVu Sans" font-size="156" font-weight="700" letter-spacing="20" fill="#F3EEE4">FREA<tspan fill="#E5483B">X</tspan></text>
+  <text x="512" y="866" text-anchor="middle" font-family="DejaVu Sans" font-size="27" letter-spacing="6" fill="#9BA8B8">FREE · FREAK · X</text>
+</svg>

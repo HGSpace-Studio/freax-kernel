@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" width="1600" height="400">
+  <rect width="1600" height="400" fill="#11161F"/>
+  <g transform="translate(72 41) scale(0.62)">
+  <g transform="skewX(-6)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 430 V84 H316" stroke="#F3EEE4" stroke-width="84"/>
+    <path d="M128 254 H300" stroke="#F3EEE4" stroke-width="84"/>
+    <path d="M357 206 L457 306 L357 406" stroke="#E5483B" stroke-width="80"/>
+  </g>
+
+  </g>
+  <text x="410" y="242" font-family="DejaVu Sans" font-size="184" font-weight="bold" letter-spacing="22" fill="#F3EEE4">FREA<tspan fill="#E5483B">X</tspan></text>
+  <text x="416" y="312" font-family="Source Han Sans SC, DejaVu Sans" font-size="24" font-weight="500" letter-spacing="5" fill="#9BA8B8">FREE · FREAK · X　·　SELF-BUILT x86_64 OS</text>
+</svg>
