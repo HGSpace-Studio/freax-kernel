@@ -115,7 +115,7 @@ bool smp_nmi_handle(u32 cpu)
 #define TLB_KIND_USER_RANGE 1
 #define TLB_KIND_MM_ALL 2
 static volatile u32 tlb_active;
-#define TLB_ACK_SECONDS 10ull
+#define TLB_ACK_SECONDS 30ull
 void (*smp_ap_hook)(u32 cpu);
 
 u32 smp_cpus_online(void)
@@ -218,11 +218,14 @@ static void smp_tlb_shootdown(u32 kind, u64 va, u64 pa, u32 pages, u64 pml4)
     if (online & ~(1ull << self)) {
         u64 hz = time_tsc_hz();
         u64 start = read_tsc();
+        u64 last_ipi = start;
+        bool warned = false;
 
         if (!hz || !apic_send_tlb_ipi())
             panic("tlb: cannot send shootdown");
         for (;;) {
             bool complete = true;
+            u64 now = read_tsc();
 
             for (u32 cpu = 0; cpu < PERCPU_MAX_CPUS; cpu++) {
                 if ((online & (1ull << cpu)) && cpu != self &&
@@ -231,7 +234,27 @@ static void smp_tlb_shootdown(u32 kind, u64 va, u64 pa, u32 pages, u64 pml4)
             }
             if (complete)
                 break;
-            if (read_tsc() - start > hz * TLB_ACK_SECONDS) {
+            /* Re-broadcast periodically: a single IPI can be delayed or lost
+             * while an AP is busy in a long IRQ-off section. */
+            if (now - last_ipi >= hz / 20) {
+                (void)apic_send_tlb_ipi();
+                last_ipi = now;
+            }
+            if (!warned && now - start > hz * 3) {
+                pr_err("tlb: slow ack gen=%lu online=%lx self=%u\n",
+                       generation, online, self);
+                warned = true;
+            }
+            if (now - start > hz * TLB_ACK_SECONDS) {
+                bool late_ok = true;
+
+                for (u32 cpu = 0; cpu < PERCPU_MAX_CPUS; cpu++) {
+                    if ((online & (1ull << cpu)) && cpu != self &&
+                        __atomic_load_n(&tlb_ack[cpu], __ATOMIC_ACQUIRE) != generation)
+                        late_ok = false;
+                }
+                if (late_ok)
+                    break;
                 pr_err("tlb: timeout gen=%lu online=%lx self=%u kind=%u va=%lx pages=%u\n",
                        generation, online, self, kind, va, pages);
                 for (u32 cpu = 0; cpu < 8; cpu++) {
