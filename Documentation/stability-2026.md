@@ -95,22 +95,28 @@
 - 限制：全局只有一条混音顺序队列，没有多流实时混音；flush 不中断当前硬件批次；
   批次之间仍会重启控制器，超长连续播放未做硬件环形缓冲无缝续写。
 
-## 3. 应用崩溃守护与蓝屏恢复
+## 3. 应用崩溃守护与统一黑屏恢复
 
 - `usr/desktop.c` 增加被启动应用的守护表（最多 16 个）：
   - 非零退出码视为崩溃，按 250 ms、500 ms 退避自动重启，最多连续崩溃 3 次；
   - `exit 127`（无法 exec）直接进入恢复屏；
   - 正常退出（code 0）不重启。
-- 第 3 次崩溃或无法启动时显示 **Freax Recovery 蓝屏**：纯蓝底、应用路径、退出码、
-  重启次数，按 `R`/`Enter` 重试应用，按 `Esc` 关闭恢复屏回到桌面。日志：
+- 第 3 次崩溃或无法启动时显示 **纯黑屏 System 崩溃页**：固定文案
+  `Your system has encountered a problem :(`，错误码行以 `System ` 开头
+  （如 `System FX-USER-6051`，exec 失败为 `System FX-USER-6055`），并显示应用路径、
+  退出码与重启次数；按任意键重启 Freax。串口日志保留
   `desktop: app exited ...`、`desktop: app restart scheduled ...`、
-  `desktop: app restarted ...`、`desktop: blue screen path=...`。
+  `desktop: app restarted ...`、`desktop: blue screen path=...`，并新增
+  `desktop: crash screen System FX-USER-...`。
+- 内核 panic 同样使用纯黑屏与固定文案，错误码行以 `kernel ` 开头
+  （如 `kernel FX-CPU-2002`），由 `console_stop_page()` 绘制；寄存器、回溯与串口日志
+  仍完整输出。历史 STOP 深色仪表盘保留为二维码增强方向。
 - 新增 `desktop --launch <path>` 便于测试与恢复启动。
-- 内核 panic 仍走原有 Freax STOP 崩溃页（寄存器/回溯/二维码路径未改）；蓝屏只用于
-  桌面应用级不可恢复崩溃，两者不是同一路径。
-- 验收 `tests/desktop_recovery.py` PASS：`crashapp` 连续崩溃重启 2 次后进入蓝屏
-  （code=139 attempts=3）、截图蓝色占比门禁通过、`Esc` 关闭恢复屏；启动不存在的
-  `/bin/no-such-app` 立即蓝屏（code=127 attempts=1）。
+- 验收 `tests/desktop_recovery.py` PASS：`crashapp` 连续崩溃重启 2 次后进入黑屏
+  `System FX-USER-6051`（exit=139 attempts=3），截图像素门禁确认纯黑底 + 红色错误码；
+  按键重启通过；启动不存在的 `/bin/no-such-app` 立即显示 `System FX-USER-6055`
+  （exit=127 attempts=1）。另以 `lockdep=abba` 触发内核 panic 截图确认黑屏
+  `kernel FX-PANIC-9999`。
 
 ## 4. 用户数据快照与回滚（类 Timeshift 思路）
 

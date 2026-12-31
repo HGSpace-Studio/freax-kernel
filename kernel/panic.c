@@ -100,21 +100,27 @@ void panic_display(const char *code, const char *reason, const char *detail,
                    struct pt_regs *regs)
 {
     char info[1024];
+    char codebuf[80];
+    const char *raw = (code && code[0]) ? code : "FX-PANIC-9999";
+
     cli();
     printk_set_panic();
-    console_set_colors(0x00F3E8D0, 0x00101418);
+    console_set_colors(0x00F3EEE4, 0x00101418);
     if (!console_brand_banner()) {
-        pr_emerg("      _.-\"\"\"\"\"\"\"-._" "\n");
-        pr_emerg("    .'             '." "\n");
-        pr_emerg("   /      #####      \\   F R E A X" "\n");
-        pr_emerg("  |       ##          |   FREE / FREAK / UNIX" "\n");
-        pr_emerg("  |       #####       |   self-built kernel" "\n");
-        pr_emerg("   \\      ##         /" "\n");
-        pr_emerg("    '.    ##       .'" "\n");
-        pr_emerg("      '-.........-'" "\n");
+        pr_emerg("  FFFFFFF   FFFFFFF  #   #\n");
+        pr_emerg("  FF        FF        # #\n");
+        pr_emerg("  FFFFF     FFFFFFF    #     F R E A X\n");
+        pr_emerg("  FF        FF        # #\n");
+        pr_emerg("  FF        FF       #   #   FREE / FREAK / UNIX\n");
     }
+    if (strncmp(raw, "kernel ", 7) == 0)
+        snprintf(codebuf, sizeof(codebuf), "%s", raw);
+    else
+        snprintf(codebuf, sizeof(codebuf), "kernel %s", raw);
     console_set_colors(0x00FF6B6B, 0x00101418);
-    pr_emerg("\n  Freax kernel panic\n");
+    pr_emerg("\n  Your system has encountered a problem :(\n");
+    pr_emerg("  %s\n", codebuf);
+    pr_emerg("  Freax kernel panic\n");
     pr_emerg("=========================================================\n");
     pr_emerg("  Reason : %s\n", reason);
     if (detail && detail[0])
@@ -142,7 +148,7 @@ void panic_display(const char *code, const char *reason, const char *detail,
     }
     pr_emerg("  System halted. Restart the machine to recover.\n");
     if (console_have_fb())
-        console_stop_page(code, "Kernel stopped", reason, info);
+        console_stop_page(codebuf, "Kernel stopped", reason, info);
     panic_count++;
 }
 

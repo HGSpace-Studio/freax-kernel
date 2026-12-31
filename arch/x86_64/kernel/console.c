@@ -193,10 +193,10 @@ static void fb_draw_glyph(u32 cx, u32 cy, char ch, u32 fg, u32 bg)
     fb_draw_glyph_scale(cx, cy, ch, fg, bg, fb_scale);
 }
 
-#define BRAND_IVORY 0x00F3E8D0u
-#define BRAND_INK   0x00171A1Fu
-#define BRAND_RED   0x00C63C2Fu
-#define BRAND_BRASS_LIT 0x00D9B579u
+#define BRAND_IVORY 0x00F3EEE4u
+#define BRAND_INK   0x0011161Fu
+#define BRAND_RED   0x00E5483Bu
+#define BRAND_BRASS_LIT 0x00A7B4C4u
 
 static void fb_hline(s32 x, s32 y, s32 w, u32 color)
 {
@@ -263,53 +263,42 @@ static void fb_disk(s32 cx, s32 cy, s32 r, u32 color)
     }
 }
 
-struct brand_pt {
-    s32 x;
-    s32 y;
-};
-
-static void fb_poly(const struct brand_pt *pts, u32 n, u32 color)
-{
-    s32 ymin = pts[0].y, ymax = pts[0].y;
-
-    for (u32 i = 1; i < n; i++) {
-        if (pts[i].y < ymin)
-            ymin = pts[i].y;
-        if (pts[i].y > ymax)
-            ymax = pts[i].y;
-    }
-    for (s32 y = ymin; y <= ymax; y++) {
-        s32 xs[12];
-        u32 nx = 0;
-
-        for (u32 i = 0; i < n && nx + 1 < 12; i++) {
-            const struct brand_pt *a = &pts[i];
-            const struct brand_pt *b = &pts[(i + 1) % n];
-            s32 lo = a->y < b->y ? a->y : b->y;
-            s32 hi = a->y < b->y ? b->y : a->y;
-
-            if (y < lo || y > hi || a->y == b->y)
-                continue;
-            xs[nx++] = a->x + (b->x - a->x) * (y - a->y) / (b->y - a->y);
-        }
-        for (u32 i = 0; i < nx; i++) {
-            for (u32 j = i + 1; j < nx; j++) {
-                if (xs[j] < xs[i]) {
-                    s32 t = xs[i];
-
-                    xs[i] = xs[j];
-                    xs[j] = t;
-                }
-            }
-        }
-        for (u32 i = 0; i + 1 < nx; i += 2)
-            fb_hline(xs[i], y, xs[i + 1] - xs[i] + 1, color);
-    }
-}
-
 static s32 brand_sx(s32 ox, s32 v, u32 d)
 {
     return ox + (s32)(((s64)v - 256) * (s64)d / 512);
+}
+
+static void brand_line(s32 cx, s32 cy, u32 d, s32 x0, s32 y0, s32 x1, s32 y1,
+                       s32 rad512, u32 color)
+{
+    s32 dx = x1 - x0;
+    s32 dy = y1 - y0;
+    s32 steps = dx < 0 ? -dx : dx;
+    s32 ady = dy < 0 ? -dy : dy;
+    s32 r = (s32)((s64)rad512 * (s64)d / 512);
+
+    if (ady > steps)
+        steps = ady;
+    if (steps < 1)
+        steps = 1;
+    if (r < 1)
+        r = 1;
+    for (s32 i = 0; i < steps; i += 4) {
+        s32 vx = x0 + dx * i / steps;
+        s32 vy = y0 + dy * i / steps;
+
+        fb_disk(brand_sx(cx, vx, d), brand_sx(cy, vy, d), r, color);
+    }
+    fb_disk(brand_sx(cx, x1, d), brand_sx(cy, y1, d), r, color);
+}
+
+static void brand_draw_mark(s32 cx, s32 cy, u32 d)
+{
+    brand_line(cx, cy, d, 83, 430, 119, 84, 42, BRAND_IVORY);
+    brand_line(cx, cy, d, 119, 84, 307, 84, 42, BRAND_IVORY);
+    brand_line(cx, cy, d, 101, 254, 273, 254, 42, BRAND_IVORY);
+    brand_line(cx, cy, d, 335, 206, 425, 306, 40, BRAND_RED);
+    brand_line(cx, cy, d, 425, 306, 314, 406, 40, BRAND_RED);
 }
 
 static void fb_text_scaled(u32 x, u32 y, const char *s, u32 fg, u32 bg, u32 scale, u32 gap)
@@ -320,18 +309,7 @@ static void fb_text_scaled(u32 x, u32 y, const char *s, u32 fg, u32 bg, u32 scal
 
 bool console_brand_banner(void)
 {
-    static const struct brand_pt f_stem[] = {
-        { 176, 150 }, { 238, 150 }, { 238, 358 }, { 176, 358 },
-    };
-    static const struct brand_pt f_top[] = {
-        { 238, 150 }, { 358, 150 }, { 336, 208 }, { 238, 208 },
-    };
-    static const struct brand_pt f_mid[] = {
-        { 238, 238 }, { 324, 238 }, { 302, 296 }, { 238, 296 },
-    };
-    struct brand_pt pts[4];
     u32 cell, d, x0, y0, ox, oy;
-    u32 ink;
     u32 word_scale;
     u32 fs;
     u32 tx;
@@ -359,29 +337,7 @@ bool console_brand_banner(void)
 
     ox = x0 + d / 2;
     oy = y0 + d / 2;
-    ink = (u32)((u64)d * 247 / 512);
-
-    fb_disk(ox, oy, (s32)ink, BRAND_INK);
-    fb_disk(ox, oy, (s32)((u64)d * 238 / 512), BRAND_IVORY);
-    fb_disk(ox, oy, (s32)((u64)d * 206 / 512), BRAND_RED);
-    fb_disk(ox, oy, (s32)((u64)d * 191 / 512), BRAND_IVORY);
-    fb_disk(ox, oy, (s32)((u64)d * 188 / 512), BRAND_RED);
-
-    for (u32 i = 0; i < 4; i++) {
-        pts[i].x = brand_sx(ox, f_stem[i].x, d);
-        pts[i].y = brand_sx(oy, f_stem[i].y, d);
-    }
-    fb_poly(pts, 4, BRAND_IVORY);
-    for (u32 i = 0; i < 4; i++) {
-        pts[i].x = brand_sx(ox, f_top[i].x, d);
-        pts[i].y = brand_sx(oy, f_top[i].y, d);
-    }
-    fb_poly(pts, 4, BRAND_IVORY);
-    for (u32 i = 0; i < 4; i++) {
-        pts[i].x = brand_sx(ox, f_mid[i].x, d);
-        pts[i].y = brand_sx(oy, f_mid[i].y, d);
-    }
-    fb_poly(pts, 4, BRAND_IVORY);
+    brand_draw_mark((s32)ox, (s32)oy, d);
 
     word_scale = d / 38;
     if (word_scale < 3)
@@ -400,7 +356,10 @@ bool console_brand_banner(void)
             rule_w = fb.width > tx ? fb.width - tx : 0;
         if (ty + (s32)(FONT_H * fs) > (s32)(y0 + d))
             ty = (s32)(y0 + d) - (s32)(FONT_H * fs);
-        fb_text_scaled(tx, (u32)wy, "FREAX", BRAND_IVORY, fb_bg, word_scale,
+        fb_text_scaled(tx, (u32)wy, "FREA", BRAND_IVORY, fb_bg, word_scale,
+                       word_scale * 2);
+        fb_text_scaled(tx + (FONT_W * word_scale + word_scale * 2) * 4,
+                       (u32)wy, "X", BRAND_RED, fb_bg, word_scale,
                        word_scale * 2);
         for (u32 t = 0; t < (d / 112 + 1); t++)
             fb_hline((s32)tx, ry + (s32)t, (s32)rule_w, BRAND_RED);
@@ -540,21 +499,11 @@ static void splash_ring_draw(int frame)
 
 bool console_boot_splash_start(void)
 {
-    static const struct brand_pt f_stem[] = {
-        { 176, 150 }, { 238, 150 }, { 238, 358 }, { 176, 358 },
-    };
-    static const struct brand_pt f_top[] = {
-        { 238, 150 }, { 358, 150 }, { 336, 208 }, { 238, 208 },
-    };
-    static const struct brand_pt f_mid[] = {
-        { 238, 238 }, { 324, 238 }, { 302, 296 }, { 238, 296 },
-    };
-    struct brand_pt pts[4];
     u32 w, h, d, title_scale, title_h, sub_scale, sub_h, hgs_h, total, y;
     u32 x, tw, title_gap, title_cw;
     const char *title = "FREAX";
     const char *starting = "Starting Freax...";
-    s32 ox, oy, ink;
+    s32 ox, oy;
 
     if (!fb_ready)
         return false;
@@ -581,27 +530,7 @@ bool console_boot_splash_start(void)
         y = 8;
     ox = (s32)(w / 2);
     oy = (s32)(y + d / 2);
-    ink = (s32)((u64)d * 247 / 512);
-    fb_disk(ox, oy, ink, BRAND_INK);
-    fb_disk(ox, oy, (s32)((u64)d * 238 / 512), BRAND_IVORY);
-    fb_disk(ox, oy, (s32)((u64)d * 206 / 512), BRAND_RED);
-    fb_disk(ox, oy, (s32)((u64)d * 191 / 512), BRAND_IVORY);
-    fb_disk(ox, oy, (s32)((u64)d * 188 / 512), BRAND_RED);
-    for (u32 i = 0; i < 4; i++) {
-        pts[i].x = brand_sx(ox, f_stem[i].x, d);
-        pts[i].y = brand_sx(oy, f_stem[i].y, d);
-    }
-    fb_poly(pts, 4, BRAND_IVORY);
-    for (u32 i = 0; i < 4; i++) {
-        pts[i].x = brand_sx(ox, f_top[i].x, d);
-        pts[i].y = brand_sx(oy, f_top[i].y, d);
-    }
-    fb_poly(pts, 4, BRAND_IVORY);
-    for (u32 i = 0; i < 4; i++) {
-        pts[i].x = brand_sx(ox, f_mid[i].x, d);
-        pts[i].y = brand_sx(oy, f_mid[i].y, d);
-    }
-    fb_poly(pts, 4, BRAND_IVORY);
+    brand_draw_mark(ox, oy, d);
     splash_ring_cx = (int)(w / 2);
     splash_ring_cy = (int)(y + d / 2);
     splash_ring_r = (int)(d / 2 + 20);
@@ -1170,55 +1099,84 @@ static void stop_line(u32 x, u32 y, const char *s, u32 color, u32 scale,
         n++;
     }
     line[n] = 0;
-    fb_text_scaled(x, y, line, color, 0x00090c10, scale, 1);
+    fb_text_scaled(x, y, line, color, 0x00000000, scale, 1);
 }
 
 void console_stop_page(const char *code, const char *title, const char *reason,
                        const char *info)
 {
-    u32 body = fb.width >= 1600 ? 2 : 1;
-    u32 title_scale = fb.width >= 1600 ? 3 : 2;
-    u32 code_scale = fb.width >= 1600 ? 5 : 3;
-    u32 x = 48;
-    u32 y = 48;
+    const char *msg = "Your system has encountered a problem :(";
+    const char *c = (code && code[0]) ? code : "kernel FX-PANIC-9999";
+    u32 body, msg_scale, code_scale, title_scale, avail, maxc;
+    u32 x = 64, y = 64;
 
     if (!fb_ready)
         return;
+    boot_splash = false;
+    fb_hold = true;
+    if (fb.width < 1024)
+        x = 32;
 
-    fb_fill_rect(0, 0, fb.width, fb.height, 0x00090c10);
-    fb_fill_rect(0, 0, 8, fb.height, 0x00d9483b);
-    fb_fill_rect(x, y + 8, fb.width - x - 48, 2, 0x0026303b);
-    stop_line(x, y, "FREAX", 0x00e8eef5, body, 20);
-    stop_line(x + 92, y, "STOP", 0x00d9483b, body, 8);
-    y += 56 * body / 2;
-    stop_line(x, y, code ? code : "FX-PANIC-9999", 0x00e2574a, code_scale, 32);
-    y += 44 * code_scale / 3;
-    stop_line(x, y, title ? title : "Kernel stopped", 0x00e8eef5,
-              title_scale, 40);
-    y += 34 * title_scale / 2;
-    stop_line(x, y, reason ? reason : "Unrecoverable kernel error", 0x00aab4c0,
-              body, 100);
-    y += 24 * body;
-    if (info) {
-        const char *p = info;
-        while (*p && y + 20 * body < fb.height - 80) {
-            u32 n = 0;
-            while (p[n] && p[n] != '\n' && n < 130)
-                n++;
-            stop_line(x, y, p, 0x00aab4c0, body, 130);
-            y += 20 * body;
-            p += n;
-            if (*p == '\n')
-                p++;
-        }
+    msg_scale = fb.width >= 1600 ? 3 : 2;
+    while (msg_scale > 1 &&
+           (u32)strlen(msg) * FONT_W * msg_scale + x * 2 > fb.width)
+        msg_scale--;
+    code_scale = fb.width >= 1600 ? 5 : 4;
+    while (code_scale > 2 &&
+           (u32)strlen(c) * FONT_W * code_scale + x * 2 > fb.width)
+        code_scale--;
+    title_scale = fb.width >= 1024 ? 2 : 1;
+    body = fb.width >= 1600 ? 2 : 1;
+    avail = fb.width > x * 2 ? fb.width - x * 2 : fb.width;
+    maxc = avail / (FONT_W * body);
+    if (maxc < 16)
+        maxc = 16;
+
+    fb_fill_rect(0, 0, fb.width, fb.height, 0x00000000);
+    fb_fill_rect(x, y + 2, 10, 10, BRAND_RED);
+    stop_line(x + 20, y, "FREAX", 0x009BA8B8, 1, 12);
+    y += 38;
+    stop_line(x, y, msg, 0x00F3EEE4, msg_scale, 80);
+    y += FONT_H * msg_scale + 20;
+    stop_line(x, y, c, 0x00E5483B, code_scale, 48);
+    y += FONT_H * code_scale + 18;
+    if (title && title[0]) {
+        stop_line(x, y, title, 0x00FFFFFF, title_scale, maxc);
+        y += FONT_H * title_scale + 14;
     }
-    fb_fill_rect(x, fb.height - 64, fb.width - x - 48, 2, 0x0026303b);
-    stop_line(x, fb.height - 72,
-              "System halted. Restart the machine to recover.",
-              0x00d8dde3, body, 90);
-    stop_line(x, fb.height - 40,
-              "Full report is available on the serial console.",
-              0x007f8a96, body, 90);
+    if (reason && reason[0]) {
+        stop_line(x, y, reason, 0x00D8DEE6, body, maxc);
+        y += FONT_H * body + 16;
+    }
+    {
+        u32 fh = FONT_H * body;
+        u32 y2 = fb.height > 16 + fh ? fb.height - 16 - fh : 0;
+        u32 y1 = y2 > fh + 8 ? y2 - fh - 8 : 0;
+
+        if (info) {
+            const char *p = info;
+
+            while (*p && y + fh + 16 < y1) {
+                u32 n = 0;
+
+                while (p[n] && p[n] != '\n' && n < maxc)
+                    n++;
+                stop_line(x, y, p, 0x00A7B2C0, body, maxc);
+                y += fh + 4;
+                p += n;
+                if (*p == '\n')
+                    p++;
+            }
+        }
+        if (y1 > 16)
+            fb_fill_rect(x, y1 - 14, avail, 1, 0x00232C36);
+        stop_line(x, y1,
+                  "System halted. Restart the machine to recover.",
+                  0x00D8DEE6, body, maxc);
+        stop_line(x, y2,
+                  "Full report is available on the serial console.",
+                  0x008A96A5, body, maxc);
+    }
 }
 
 void console_clear(void)

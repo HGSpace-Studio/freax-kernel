@@ -1,10 +1,31 @@
 # freax-kernel
 
+![Freax](assets/branding/freax-lockup-horizontal-1600.png)
+
 Freax 内核源码仓库：自研 x86_64 宏内核（调度、SMP、内存管理、VFS、网络协议栈、驱动与 ABI 兼容层）。
+当前版本 **0.3.32**，FX ABI **1.17**。
 
-完整系统 Freax 为闭源项目；本仓库仅公开内核源码。
+完整系统 Freax 为闭源项目；本仓库仅公开内核源码。  
+开发者：Freax Team / HGSpace Studio  
+完整系统仓库（私有）：https://github.com/HGSpace-Studio/Freax-operating-system
 
-开发者：Freax Team / HGSpace Studio
+## 2026-12-31 内核更新
+
+- **全新 Freax 标识**：完整 F（象牙白）+ 右下半个 X（朱红折角）叠合，无圆环印章；
+  内核开机画面与 panic 品牌横幅已切换到该标记，源码见 `arch/x86_64/kernel/console.c`
+  与 `assets/branding/`（SVG/PNG 与设计说明）。
+- **统一黑屏崩溃界面**：内核 panic 使用纯黑屏，固定文案
+  `Your system has encountered a problem :(`，错误码前带 `kernel ` 前缀
+  （例如 `kernel FX-CPU-2002`、`kernel FX-PANIC-9999`）；串口同步输出
+  `Freax kernel panic`、前缀错误码与完整寄存器/调用栈。用户态桌面守护崩溃同样为黑屏，
+  错误码前带 `System ` 前缀（`FX-USER-6050..6056`）。
+- **错误码目录**：内核停点与用户态崩溃码见 `Documentation/error-codes.md` 和
+  `Documentation/error-codes.tsv`；黑屏界面说明见 `Documentation/crash-screen.md`。
+- **VirtIO GPU VirGL 3D 探测**：`drivers/gpu/virtio_gpu.c` 完成 feature 协商、capset 查询、
+  context/resource 创建、3D transfer 与 NOP submit 探测；启用时 `/proc/gpu` 输出
+  `virgl=1 capset_version=... capset_size=...`，详见 `Documentation/hardware-2022.md`。
+- **崩溃反馈仓库**：https://github.com/HGSpace-Studio/Freax-erro 接收新错误码、
+  遗漏场景、复现步骤与串口日志；官网文章区同步维护全部错误码说明。
 
 ## 构建内核
 

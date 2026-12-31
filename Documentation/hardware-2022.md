@@ -210,3 +210,15 @@ used; all drivers below are native Freax kernel code.
   `python3 tests/nvme_4k.py`, `python3 tests/m7_nvme.py`,
   `python3 tests/m8_e1000e.py`, `python3 tests/desktop_mouse_gui.py`,
   `python3 tests/desktop_resize.py`, `python3 tests/responsive.py`.
+
+## VirtIO GPU VirGL 3D probe (2026-12-31)
+
+The native virtio_gpu driver now negotiates VIRTIO_GPU_F_VIRGL when offered
+(for example QEMU -device virtio-gpu-gl-pci -display egl-headless,gl=on),
+queries the VirGL capset, creates a 3D context, creates a 64x64 renderable
+resource, verifies a guest-to-host-to-guest 3D transfer and submits a VirGL
+NOP command. The probe follows the Aether virtio-gpu driver
+(aether-os-studio/aether, Apache-2.0). /proc/gpu reports virgl=1 with capset
+version/size when the probe succeeds; non-VirGL devices keep the existing 2D
+control-plane path. Wiring this 3D transport to a DRM render node and Mesa is
+the next step; Minecraft still uses llvmpipe until that lands.

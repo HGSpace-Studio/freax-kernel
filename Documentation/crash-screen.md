@@ -1,8 +1,21 @@
-# Freax STOP：崩溃界面设计
+# Freax 崩溃界面：黑屏、kernel / System 前缀
 
-Freax 不使用蓝屏，也不复制 Linux 的 oops 文本流。不可恢复错误显示统一的
-**Freax STOP** 页面：一眼知道“发生了什么、代码是什么、下一步做什么”，二维码
-携带结构化崩溃报告，串口同步输出完整转储。
+Freax 不使用蓝屏，也不复制 Linux 的 oops 文本流。当前实现（2026-12-31 起）：
+内核 panic 与用户态崩溃都是**纯黑屏幕**，顶部固定文字
+`Your system has encountered a problem :(`。
+
+- 内核崩溃：错误码行带 `kernel ` 前缀，例如 `kernel FX-CPU-2002`。
+- 用户态崩溃：错误码行带 `System ` 前缀，例如 `System FX-USER-6051`。
+
+内核黑屏由 `kernel/panic.c` + `arch/x86_64/kernel/console.c::console_stop_page()` 绘制；
+用户态黑屏由 `usr/desktop.c::draw_blue_screen()` 绘制（函数名保留历史名称，实际已是黑屏），
+由桌面守护在应用连续崩溃 3 次或 exec 失败（退出码 127）时进入。普通 CLI 进程的单次
+段错误只终止该进程并保留信号语义，不冻结整个系统。
+
+下面的二维码与深色仪表盘设计稿保留为后续增强方案；当前版本先保证文字、颜色、代码前缀
+与串口记录一致，并可通过 `tests/desktop_recovery.py` 回归。
+
+## 设计稿（历史增强方案）
 
 ## 设计稿
 
@@ -71,8 +84,9 @@ FX-<AREA>-<NNNN>
 | 9601-9699 | ABI | 启动 ABI 与派发表 |
 | 9999 | PANIC | 未分类兜底 |
 
-用户态错误不进入这套编号：`open()` 返回 `-ENOENT`、`-EACCES` 等继续使用 FX
-errno。只有内核无法继续执行时才生成 STOP 代码。
+普通系统调用错误继续返回 FX errno（`-ENOENT`、`-EACCES` 等）。用户态桌面守护捕获的
+应用崩溃/启动失败进入 `FX-USER-6050..6056`，显示为 `System FX-USER-xxxx`；内核无法继续
+执行时生成 `FX-*` 停点并把屏幕/串口显示为 `kernel FX-*`。
 
 ### 编号纪律
 
