@@ -290,6 +290,7 @@ static void blk_hotplug_main(void *arg)
         if (now != last) {
             last = now;
             fs_mount_new_devices();
+            ext2_mount_home();
         }
     }
 }

@@ -447,6 +447,34 @@ static u32 ext2_partition_bases(struct blkdev *dev, u64 *bases, u32 max)
     return found;
 }
 
+int ext2_mount_home(void)
+{
+    struct blkdev *dev;
+    u32 i;
+
+    for (i = 0; i < ext2_fs_count; i++) {
+        if (ext2_fs_tab[i].dev && !strcmp(ext2_fs_tab[i].mount, "/home"))
+            return 0;
+    }
+    for (dev = blkdev_first(); dev; dev = blkdev_next(dev)) {
+        u64 bases[8];
+        u32 nbases = ext2_partition_bases(dev, bases, ARRAY_SIZE(bases));
+
+        for (i = 0; i < nbases; i++) {
+            struct ext2_super sb;
+
+            if (sb_probe(dev, bases[i], &sb) == 0 &&
+                !memcmp(sb.volume_name, "FREAXHOME", 9)) {
+                if (ext2_attach(dev, bases[i], "/home") == 0) {
+                    pr_info("ext2: mounted FREAXHOME at /home after hotplug\n");
+                    return 0;
+                }
+            }
+        }
+    }
+    return -1;
+}
+
 int ext2_mount_scan(void)
 {
     struct blkdev *dev;

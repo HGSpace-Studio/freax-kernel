@@ -49,6 +49,7 @@ struct freax_fd {
 
 void fs_init(void);
 int ext2_mount_scan(void);
+int ext2_mount_home(void);
 void proc_init(void);
 void sysfs_init(void);
 int ext2_read_root(void);
