@@ -212,3 +212,11 @@ headless 不遮挡桌面，测试后 UART1-4 关闭、VM poweroff）：
   `desktop: first frame 1920x1200`，截屏 1920x1200 正常，无 panic；
   证据 `artifacts/vbox-20261218/desktop-810c8b5d.png`。
 - 测后 ACPI 关机成功，`VMState=poweroff`，UART1-4 已恢复 off。
+
+
+## VirtualBox 1.0.0 稳定性实测（2027-01-01）
+
+- 虚拟机 `Freax 0.3.31`（EFI64 / 4096MB / 8 vCPU / VMSVGA / 82540EM / AC97），IDE 0:0 换挂新 VDI `Freax-1.0.0-10fe7e4d.vdi`，SATA 数据盘 `Freax-QQ-debug13.vdi`、`Freax-Minecraft-26.1-play-opt.vdi` 全程保留。
+- 启动日志：`blk: ata0 524288 sectors`、`ext2: mounted ata0 at /home base=335872`、`desktop: seeded .desktop shortcuts`、`desktop: home available, icons reloaded`、`desktop: first frame 1920x1200`；屏幕确认新 Logo、深色 Stardust 桌面与桌面快捷方式显示。
+- 修复 **ACPI S5 关机**：`drivers/acpi/runtime.cpp` 返回的 `sleep_a/sleep_b` 已左移 10 位，`arch/x86_64/kernel/acpi.c` 误再次 `<<10` 导致 `SLP_TYP` 溢出；改为右移还原后 `s5=5/5`，VirtualBox 7.2 headless 下发送 ACPI 电源键后 VM 正常进入 `poweroff`（`acpi: power button pressed` → `power: ACPI S5 request` → `poweroff pm1a=b004 s5=5/5`）。
+- 测试后关闭 UART1 并断开串口文件（`uart1=off`）；QEMU 门禁 `tests/acpi_shutdown.py` PASS（`button=1 shell=1`）。

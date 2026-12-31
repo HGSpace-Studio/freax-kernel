@@ -419,8 +419,8 @@ bool acpi_poweroff(void)
         int prepared = acpi_runtime_prepare_s5_c(&ua, &ub);
 
         if (prepared == 0 && (ua || ub)) {
-            ta = ((u32)ua) << 10;
-            tb = ((u32)ub) << 10;
+            ta = ((u32)ua) >> 10;
+            tb = ((u32)ub) >> 10;
             have_s5 = true;
         }
     }
