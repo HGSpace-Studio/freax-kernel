@@ -64,4 +64,4 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
 - **对比报告**：新增 `Documentation/studio-comparison.md`，对比 Freax / XJ380 / NAOS(Aether)
   的架构、驱动、桌面、Linux 兼容、无线、虚拟化与可验证性，列出缺陷与后续路线。
 - **最终镜像**：`freax.img 3a013323` / `freax-tty.img cc24abf5`；回归
-  `desktop_cleanup`、`icons_ui`、`virgl_3d`、`wifi_hw` PASS。
+  `desktop_cleanup`、`icons_ui`、`virgl_3d`、`wifi_hw`、`tlb_shootdown`（240 次 shootdown/4 CPU）PASS。
