@@ -17,6 +17,7 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
 - **TLB shootdown 加固**：等待期间每 50ms 重发 TLB IPI，3 秒慢 ack 告警，30 秒硬超时前复查迟到 ack。
 - **ACPI S5 修复**：修正 uACPI SLP_TYP 移位方向，VirtualBox QEMU 均可正常关机。
 - 桌面快捷方式 fallback 与 home 挂载后重载保持有效。
+- **桌面帧截止时间漂移修复**：活动 FX11 客户端按 2ms 轮询时只在实际到达帧截止时间后才推进 `next`，修复客户端停帧/关闭后 `next` 超前累积导致桌面长时间睡眠无响应的问题；图标悬停即时刷新局部脏区，禁用越界图标坐标。
 
 ## 验证
 
@@ -28,9 +29,10 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
 
 ## 桌面打扫与压测验收
 
-- 桌面图标区重做：半透明圆角底板、悬停/选中卡片、品牌朱红强调、统一 48px 图标与深色快捷方式角标；
+- 桌面图标区（Windows 7/10 风格）：透明图标无永久底板，仅悬停/选中显示圆角高亮，白底蓝箭头快捷方式角标，默认左对齐网格并新增右键“自动排列图标”；
 - 示例文档从 Desktop 移到 Documents，桌面只保留应用快捷方式和内置文件/终端入口；
-- 新增 `tests/desktop_cleanup.py` 干净桌面截图门禁；`tests/desktop_render_flood.py` 压测 PASS（菜单 0.02s、客户端最大 81fps、正常关闭）；
+- 新增 `tests/desktop_cleanup.py` 干净桌面截图门禁；`tests/desktop_render_flood.py` 压测 PASS（客户端关闭后菜单 0.02s 响应、正常关闭）；
+- `tests/desktop_hover.py` PASS（计算器悬停/输入响应 menu=0.01s）；`tests/icons_ui.py` PASS（透明桌面图标/深色 Files/开始菜单/计算器）；
 - 截图：`artifacts/desktop-clean/desktop.png`（1920x1200）。
 
 ## 内核监控层与最终 VirtualBox 验收
