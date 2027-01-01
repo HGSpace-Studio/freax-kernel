@@ -309,7 +309,12 @@ bool mm_file_read_page(const struct vm_area *vma, u64 va, void *buf)
         return n >= 0;
     }
     if (vfs_resolve(vma->file, &node) != 0) {
-        pr_info("mm: resolve fail %s\n", vma->file);
+        static u32 resolve_fail_logs;
+
+        if (resolve_fail_logs < 8) {
+            resolve_fail_logs++;
+            pr_info("mm: resolve fail %s\n", vma->file);
+        }
         return false;
     }
     offset = vma->file_offset + (va - vma->start);

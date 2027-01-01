@@ -168,7 +168,9 @@ static u32 wifi_hw_count;
  * does not exist in either firmware root. */
 int wifi_firmware_load(const char *name, void **out, usize *len)
 {
-    static const char *const prefixes[] = { "/lib/firmware/", "/firmware/" };
+    static const char *const prefixes[] = {
+        "/lib/firmware/", "/home/lib/firmware/", "/firmware/"
+    };
     char path[FS_PATH_MAX];
     void *buf;
     int fd = -1;
@@ -346,7 +348,8 @@ int wifi_pci_init(void)
             mt7922_probe(a.bus, a.slot, a.func, a.bar0_mapped,
                          a.bar0_size);
         else if (a.bar0_mapped && a.vendor == 0x8086 &&
-                 (a.device == 0x24f3 || a.device == 0x24f4))
+                 (a.device == 0x24f3 || a.device == 0x24f4 ||
+                  a.device == 0x24fd))
             realwifi_probe(a.bus, a.slot, a.func, a.bar0_mapped,
                              a.bar0_size);
 

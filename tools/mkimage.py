@@ -27,7 +27,7 @@ STAGE1_SECTORS = 3
 EXT_LBA = STAGE1_LBA + STAGE1_SECTORS
 STAGE2_LBA = EXT_LBA + 1
 KERNEL_LBA = 512
-FAT_SECTORS = 80 * 1024 * 1024 // SECTOR
+FAT_SECTORS = 96 * 1024 * 1024 // SECTOR
 HOME_START = PART_START + FAT_SECTORS
 HOME_SECTORS = IMAGE_SIZE // SECTOR - HOME_START
 FAT_OFFSET = PART_START * SECTOR
@@ -42,6 +42,7 @@ BLBUILD = os.path.join(ROOT, "bootloader", "build")
 KERNEL_ELF = os.path.join(BUILD, "freax.elf")
 KERNEL_BIN = os.path.join(BUILD, "freax.bin")
 IMAGE = os.path.join(ROOT, "freax.img")
+DEFAULT_IMAGE = IMAGE
 
 CFG = """# Freax bootloader configuration
 default=%(default)s
@@ -822,6 +823,9 @@ def main():
     maindict = os.path.join(ROOT, "usr", "share", "pinyin", "dict")
     if os.path.isfile(maindict):
         bins += ["--bin", "usr/share/pinyin/dict=" + maindict]
+    theme_json = os.path.join(ROOT, "usr", "share", "stardust", "stardust.theme.json")
+    if os.path.isfile(theme_json):
+        bins += ["--bin", "usr/share/stardust/stardust.theme.json=" + theme_json]
     bins += ["--bin", "etc/freax/ca.bundle=" + os.path.join(ROOT, "tests", "tls", "ca.bundle")]
     bins += ["--bin", "bin/minigzip=" + os.path.join(BUILD, "bin-minigzip.elf")]
     app_tools = {
@@ -832,7 +836,7 @@ def main():
         "fxsudoku", "fx2048", "fxchess", "fxtimer", "fxconvert", "fxtodo",
         "fxtaskmgr", "glfwdemo", "fxdevmgr", "fxsysinfo", "fxeventvwr",
         "fxdiskmgr", "fxservices", "fxbluetooth", "fxwifi", "fxpeople",
-        "fxcontrol", "fxresmon", "fxweather", "fxsecurity", "mclaunch",
+        "fxcontrol", "fxresmon", "fxweather", "fxsecurity", "fxstardust", "mclaunch",
         "fxoffice", "fxuitexttest",
     }
     links = []
@@ -867,7 +871,7 @@ def main():
                  "md5sum", "sha1sum", "kilo", "snake", "game2048",
                  "tictactoe", "frdemo", "fx11demo", "fx11d", "fx11client", "x11d", "mcping", "mc188", "lua", "fxmake", "fxstore", "mcclassic", "aldemo", "overlay", "fdpdemo", "lang", "fxaplay", "fxoffice", "fxarchive", "fxcalc", "fxnotes", "fxgallery", "fxsettings", "fxstore_ui", "fxinstaller", "fxtheme", "fxview", "fxplayer", "fxvideo", "fxglcube", "fxpaint", "fxclock", "fxcharmap", "fxpdf", "fxbrowser", "fxvk", "fxcalendar", "fxmines", "fxmemory", "fxsudoku", "fx2048", "fxchess", "fxtimer", "fxconvert", "fxtodo", "fxtaskmgr", "oaldemo", "glfwdemo",
                  "fxdevmgr", "fxsysinfo", "fxeventvwr", "fxdiskmgr", "fxservices",
-                 "fxbluetooth", "fxwifi", "wifitest", "fxpeople", "fxcontrol",
+                 "fxbluetooth", "fxwifi", "wifitest", "fxpeople", "fxcontrol", "fxstardust",
                  "fxresmon", "fxweather", "fxsecurity", "mclaunch", "mcdownload", "netjoin",
                  "fxsnap", "crashapp", "fxaudiotest", "abi17test", "rttest", "tlbtest",
                  "threadtest", "proctest", "pthreadtest", "sigtest", "jobtest", "mmaptest",
@@ -953,13 +957,15 @@ def main():
                     "fxclock", "fxcharmap", "fxpdf", "fxbrowser", "fxvk",
                     "fxcalendar", "fxtodo", "fxtaskmgr", "glfwdemo", "fxdevmgr",
                     "fxsysinfo", "fxeventvwr", "fxdiskmgr", "fxservices",
-                    "fxbluetooth", "fxwifi", "fxpeople", "fxcontrol", "fxresmon",
+                    "fxbluetooth", "fxwifi", "fxpeople", "fxcontrol", "fxstardust", "fxresmon",
                     "fxweather", "fxsecurity", "mclaunch", "fxuitexttest"):
             sources += ["usr/lib/fr2d.c", "usr/lib/fr2d_aa.c",
                         "usr/lib/fxui.c", "usr/lib/fxui_app.c",
                         "usr/lib/fxui_fluent.c",
                         "usr/lib/theme.c", "usr/lib/pinyin.c",
                         "usr/lib/i18n.c"]
+            if tool in ("fxstardust", "fxcontrol"):
+                sources += ["usr/lib/stardust.c"]
         if tool == "fxbrowser":
             z = os.path.join(ROOT, "third_party", "zlib-1.3.1")
             sources += ["usr/lib/tls_client.c", "usr/lib/der.c",
@@ -1275,6 +1281,17 @@ def main():
         linux_libc = "/usr/lib/libc.so.6"
     if os.path.isfile(linux_libc):
         bins += ["--bin", "usr/lib/libc.so.6=" + linux_libc]
+    for glibc_lib in ("libpthread.so.0", "libdl.so.2", "librt.so.1",
+                      "libm.so.6", "libgcc_s.so.1", "libstdc++.so.6"):
+        glibc_src = os.path.join(ROOT, "assets", "linuxabi", glibc_lib)
+        if not os.path.isfile(glibc_src):
+            glibc_src = "/usr/lib/" + glibc_lib
+        if not os.path.isfile(glibc_src):
+            glibc_src = "/lib/x86_64-linux-gnu/" + glibc_lib
+        if os.path.isfile(glibc_src):
+            bins += ["--bin", "usr/lib/" + glibc_lib + "=" + glibc_src]
+    if os.path.isfile(linux_ldso):
+        bins += ["--bin", "usr/lib/ld-linux-x86-64.so.2=" + linux_ldso]
     for nss_name in ("libnss_dns.so.2", "libnss_files.so.2",
                      "libresolv.so.2"):
         nss_src = os.path.join(ROOT, "assets", "linuxabi", nss_name)
@@ -1302,7 +1319,7 @@ def main():
         handle.seek(STAGE1_LBA * SECTOR)
         handle.write(img[STAGE1_LBA * SECTOR:STAGE1_LBA * SECTOR + stage1_len])
 
-    if os.path.abspath(args.out) == os.path.abspath(IMAGE):
+    if os.path.abspath(args.out) == os.path.abspath(DEFAULT_IMAGE):
         cfg_path = os.path.join(BUILD, "freax.cfg")
     else:
         cfg_path = os.path.join(os.path.dirname(os.path.abspath(args.out)),
@@ -1321,6 +1338,15 @@ def main():
         handle.truncate(HOME_SECTORS * SECTOR)
     run(["mke2fs", "-q", "-F", "-t", "ext2", "-b", "4096", "-L", "FREAXHOME", home])
     run(["debugfs", "-w", "-R", "mkdir /root", home])
+    run(["debugfs", "-w", "-R", "mkdir /lib", home])
+    run(["debugfs", "-w", "-R", "mkdir /lib/firmware", home])
+    fw_extra = os.path.join(ROOT, "assets", "firmware", "iwlwifi-extra")
+    if os.path.isdir(fw_extra):
+        for fw_name in sorted(os.listdir(fw_extra)):
+            if fw_name.endswith(".ucode"):
+                run(["debugfs", "-w", "-R",
+                     "write %s /lib/firmware/%s" %
+                     (os.path.join(fw_extra, fw_name), fw_name), home])
     for name in ("Documents", "Downloads", "Pictures", "Projects", "Music",
                  "Videos", ".local", ".local/bin", ".config", ".fonts"):
         run(["debugfs", "-w", "-R", "mkdir /root/" + name, home])
@@ -1346,7 +1372,7 @@ def main():
     subprocess.run(["debugfs", "-w", "-R", "mkdir /root/Desktop", home],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     run(["debugfs", "-w", "-R",
-         "write %s /root/Desktop/welcome.txt" % welcome, home])
+         "write %s /root/Documents/welcome.txt" % welcome, home])
     sample_png = os.path.join(ROOT, "assets", "wallpapers",
                               "freax-aurora-0.3.31.png")
     if os.path.isfile(sample_png):
@@ -1404,7 +1430,7 @@ def main():
              "write %s /root/Demo.tar" % demo_tar, home])
     if os.path.isfile(sample_pdf):
         run(["debugfs", "-w", "-R",
-             "write %s /root/Desktop/Freax.pdf" % sample_pdf, home])
+             "write %s /root/Documents/Freax.pdf" % sample_pdf, home])
     demo_wav = os.path.join(BUILD, "freax-demo.wav")
     with wave.open(demo_wav, "wb") as audio:
         audio.setnchannels(2)
@@ -1445,7 +1471,7 @@ def main():
     run(["dd", "if=%s" % home, "of=%s" % IMAGE, "bs=%d" % SECTOR,
          "seek=%d" % HOME_START, "conv=notrunc"])
 
-    if os.path.abspath(args.out) == os.path.abspath(IMAGE):
+    if os.path.abspath(args.out) == os.path.abspath(DEFAULT_IMAGE):
         tty_image = os.path.join(ROOT, "freax-tty.img")
         fat_tty = os.path.join(BUILD, "freax-tty-fat.img")
         cfg_tty = os.path.join(BUILD, "freax-tty.cfg")

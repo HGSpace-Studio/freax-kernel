@@ -7,6 +7,8 @@ namespace wifi
 // cfg/8000.c, cfg/22000.c, cfg/ax210.c tables. CNVi devices need separate ports.
 static const Model ac8260 = {"Intel Wireless-AC 8260", DeviceFamily::Intel8000,
                              "iwlwifi-8000C-36.ucode", nullptr, 36, 31, true, false};
+static const Model ac8265 = {"Intel Wireless-AC 8265", DeviceFamily::Intel8000,
+                             "iwlwifi-8265-36.ucode", nullptr, 36, 31, true, false};
 static const Model ax200 = {"Intel Wi-Fi 6 AX200", DeviceFamily::Intel22000,
                             "iwlwifi-cc-a0-77.ucode", nullptr, 77, 512, false, true};
 static const Model ax210 = {"Intel Wi-Fi 6E AX210", DeviceFamily::IntelAx210,
@@ -22,6 +24,7 @@ const Model *find_model(uint16_t vendor, uint16_t device, uint16_t subsystem_dev
     {
     case 0x24f3:
     case 0x24f4: return &ac8260;
+    case 0x24fd: return &ac8265;
     case 0x2723: return &ax200;
     case 0x2725: return &ax210;
     default: return nullptr;

@@ -28,6 +28,7 @@
 #define PORT_SIG 0x24
 #define PORT_SSTS 0x28
 #define PORT_SERR 0x30
+#define PORT_SCTL 0x2c
 #define PORT_CI 0x38
 #define PORT_OFF 0x100
 
@@ -116,12 +117,45 @@ static int ahci_wait(volatile u32 *regs, u32 mask, u32 value, u32 spins)
     return -1;
 }
 
-static void ahci_port_stop(struct ahci_port *p)
+static void ahci_mdelay(u32 ms)
+{
+    u64 start = time_uptime_ms();
+
+    while (time_uptime_ms() - start < ms)
+        __asm__ volatile("pause");
+}
+
+static int ahci_port_stop(struct ahci_port *p)
 {
     wr(p->regs, PORT_CMD, rd(p->regs, PORT_CMD) & ~(CMD_ST | CMD_FRE));
-    ahci_wait(p->regs, CMD_CR | CMD_FRE | CMD_ST, 0, 2000000);
-    wr(p->regs, PORT_CMD, rd(p->regs, PORT_CMD) | CMD_FRE);
+    return ahci_wait(p->regs, CMD_CR, 0, 2000000);
+}
+
+static void ahci_port_start(struct ahci_port *p)
+{
+    u32 cmd = rd(p->regs, PORT_CMD);
+
+    wr(p->regs, PORT_CMD, cmd | CMD_FRE);
     wr(p->regs, PORT_CMD, rd(p->regs, PORT_CMD) | CMD_ST);
+}
+
+/* SATA COMRESET plus DET/DRDY settle.  QEMU hands over ready ports directly,
+ * VirtualBox needs a reset before the first IDENTIFY on AHCI SATA disks. */
+static int ahci_port_reset(struct ahci_port *p)
+{
+    u32 sctl = rd(p->regs, PORT_SCTL);
+
+    wr(p->regs, PORT_SCTL, (sctl & ~0xfu) | 1u);
+    ahci_mdelay(2);
+    wr(p->regs, PORT_SCTL, sctl & ~0xfu);
+    for (u32 i = 0; i < 500; i++) {
+        u32 ssts = rd(p->regs, PORT_SSTS);
+
+        if ((ssts & 0xf) == DET_PRESENT && ((ssts >> 8) & 0xf) == 1)
+            return 0;
+        ahci_mdelay(1);
+    }
+    return -1;
 }
 
 static int ahci_wait_cmd(struct ahci_port *p, u32 mask)
@@ -132,11 +166,14 @@ static int ahci_wait_cmd(struct ahci_port *p, u32 mask)
         u32 ci = rd(p->regs, PORT_CI);
         u32 is = rd(p->regs, PORT_IS);
 
-        if (is & (IS_TFES | IS_HBFS))
-            return -1;
-        if (!(ci & mask))
+        if (!(ci & mask)) {
+            if (is & (IS_TFES | IS_HBFS))
+                return -1;
+            if (rd(p->regs, PORT_TFD) & 0x21u)
+                return -1;
             return 0;
-        if (rd(p->regs, PORT_TFD) & 0x21u)
+        }
+        if (is & (IS_TFES | IS_HBFS))
             return -1;
         if (time_uptime_ms() - start >= 120000)
             return -1;
@@ -156,14 +193,14 @@ static int ahci_cmd_raw(struct ahci_port *p, u8 cmd, u32 count, u64 lba,
     f->type = 0x27;
     f->flags = 0x80;
     f->cmd = cmd;
-    f->device = (cmd == 0xec || cmd == 0xa1) ? 0xa0 : 0x40;
+    f->device = (cmd == 0x25 || cmd == 0x35) ? 0x40 : 0;
     f->lba0 = (u8)lba;
     f->lba1 = (u8)(lba >> 8);
     f->lba2 = (u8)(lba >> 16);
     f->lba3 = (u8)(lba >> 24);
     f->lba4 = (u8)(lba >> 32);
     f->lba5 = (u8)(lba >> 40);
-    f->countl = cmd == 0xec ? 0 : (u8)count;
+    f->countl = cmd == 0xec ? 1 : (u8)count;
     f->counth = cmd == 0xec ? 0 : (u8)(count >> 8);
     h->flags = 5 | (write ? (1u << 6) : 0);
     h->ctba = (u32)p->tbl_phys;
@@ -394,13 +431,27 @@ static const struct blkdev_ops ahci_atapi_ops = {
     .capacity = ahci_capacity,
 };
 
+static void ahci_port_release(struct ahci_port *p)
+{
+    if (!p)
+        return;
+    if (p->cmd_list)
+        free_pages_va(p->cmd_list, 0);
+    if (p->fis)
+        free_pages_va(p->fis, 0);
+    if (p->cmd_table)
+        free_pages_va(p->cmd_table, 0);
+    if (p->data)
+        free_pages_va(p->data, 4);
+    memset(p, 0, sizeof(*p));
+}
+
 static int ahci_port_init(volatile u32 *hba, u32 port)
 {
     volatile u32 *regs = (volatile u32 *)((u8 *)hba + PORT_OFF + port * 0x80);
     struct ahci_port *p;
     u16 id[256];
     u64 sectors;
-    const char *model;
     char name[16];
 
     if ((rd(regs, PORT_SSTS) & 0xf) != DET_PRESENT)
@@ -422,8 +473,10 @@ static int ahci_port_init(volatile u32 *hba, u32 port)
         p->cmd_table = pg ? page_address(pg) : NULL;
         p->data = alloc_pages_va(4);
     }
-    if (!p->cmd_list || !p->fis || !p->cmd_table || !p->data)
+    if (!p->cmd_list || !p->fis || !p->cmd_table || !p->data) {
+        ahci_port_release(p);
         return -1;
+    }
     memset(p->data, 0, PAGE_SIZE * 16);
     p->cmd_phys = __pa(p->cmd_list);
     p->fis_phys = __pa(p->fis);
@@ -434,16 +487,41 @@ static int ahci_port_init(volatile u32 *hba, u32 port)
     wr(regs, PORT_FB, (u32)p->fis_phys);
     wr(regs, PORT_FB + 4, (u32)(p->fis_phys >> 32));
     p->ready = true;
-    ahci_port_stop(p);
+    if (ahci_port_stop(p) != 0)
+        pr_info("ahci: port %u stop timeout cmd=%x\n", port,
+                rd(regs, PORT_CMD));
+    if (ahci_port_reset(p) != 0) {
+        pr_info("ahci: port %u reset timeout ssts=%x tfd=%x sig=%x\n",
+                port, rd(regs, PORT_SSTS), rd(regs, PORT_TFD),
+                rd(regs, PORT_SIG));
+        ahci_port_release(p);
+        return -1;
+    }
+    wr(regs, PORT_IS, 0xffffffffu);
+    wr(regs, PORT_SERR, 0xffffffffu);
+    ahci_port_start(p);
+    for (u32 i = 0; i < 1000; i++) {
+        u32 tfd = rd(regs, PORT_TFD);
+
+        if (!(tfd & 0x80) && (tfd & 0x40))
+            break;
+        ahci_mdelay(1);
+    }
     for (u32 i = 0; i < 100000; i++) {
         u32 sig = rd(regs, PORT_SIG);
+
         if (sig == AHCI_SIG_SATA || sig == AHCI_SIG_ATAPI)
             break;
         __asm__ volatile("pause");
     }
     if (rd(regs, PORT_SIG) != AHCI_SIG_SATA &&
-        rd(regs, PORT_SIG) != AHCI_SIG_ATAPI)
+        rd(regs, PORT_SIG) != AHCI_SIG_ATAPI) {
+        pr_info("ahci: port %u unsupported sig=%x\n", port,
+                rd(regs, PORT_SIG));
+        ahci_port_stop(p);
+        ahci_port_release(p);
         return -1;
+    }
     if (rd(regs, PORT_SIG) == AHCI_SIG_ATAPI) {
         u8 cdb[12];
         u32 last_lba, bs;
@@ -452,6 +530,8 @@ static int ahci_port_init(volatile u32 *hba, u32 port)
         p->atapi = true;
         if (!ahci_cmd(p, 0xa1, 1, 0, false) || (p->data[1] & 0x1f) != 5) {
             pr_info("ahci: port %u ATAPI identify failed\n", port);
+            ahci_port_stop(p);
+            ahci_port_release(p);
             return -1;
         }
         memset(cdb, 0, sizeof(cdb));
@@ -461,6 +541,8 @@ static int ahci_port_init(volatile u32 *hba, u32 port)
         spin_unlock_irqrestore(&ahci_lock, flags);
         if (capret != 0) {
             pr_info("ahci: port %u ATAPI capacity failed\n", port);
+            ahci_port_stop(p);
+            ahci_port_release(p);
             return -1;
         }
         last_lba = ((u32)p->data[0] << 24) | ((u32)p->data[1] << 16) |
@@ -470,6 +552,8 @@ static int ahci_port_init(volatile u32 *hba, u32 port)
         if (last_lba == 0xffffffffu || !bs || bs < 512 || bs > 65536 ||
             (bs & (bs - 1))) {
             pr_info("ahci: port %u invalid ATAPI capacity\n", port);
+            ahci_port_stop(p);
+            ahci_port_release(p);
             return -1;
         }
         p->block_size = bs;
@@ -488,15 +572,20 @@ static int ahci_port_init(volatile u32 *hba, u32 port)
                 port, p->dev.name, (unsigned long)sectors, bs);
         return 0;
     }
-    if (!ahci_cmd(p, 0xec, 1, 0, false) || p->data[0] == 0)
+    if (!ahci_cmd(p, 0xec, 1, 0, false) || p->data[0] == 0) {
+        pr_info("ahci: port %u identify failed data0=%04x tfd=%x is=%x\n",
+                port, (unsigned)p->data[0], rd(regs, PORT_TFD),
+                rd(regs, PORT_IS));
+        ahci_port_stop(p);
+        ahci_port_release(p);
         return -1;
+    }
     memcpy(id, p->data, sizeof(id));
     sectors = (u64)id[100] | ((u64)id[101] << 16) |
               ((u64)id[102] << 32) | ((u64)id[103] << 48);
     if (!sectors)
         sectors = (u64)id[60] | ((u64)id[61] << 16);
-    model = (const char *)&id[27];
-    (void)model;
+    (void)id;
     snprintf(name, sizeof(name), "sd%c", 'a' + ahci_count);
     strlcpy(p->dev.name, name, BLKDEV_NAME_LEN);
     p->dev.ops = &ahci_ops;
@@ -509,37 +598,44 @@ static int ahci_port_init(volatile u32 *hba, u32 port)
     return 0;
 }
 
+static volatile u32 *ahci_hba;
+static u32 ahci_pi;
+static u32 ahci_port_done;
+
 int ahci_init(void)
 {
-    struct pci_dev pci;
+    if (!ahci_hba) {
+        struct pci_dev pci;
+        u64 bar;
 
-    if (ahci_ready)
-        return 0;
-    volatile u32 *hba;
-    u64 bar;
-    u32 pi;
-
-    if (pci_find_class(AHCI_CLASS, AHCI_SUBCLASS, &pci) != 0)
-        return -1;
-    if (pci.prog_if != 0x01)
-        return -1;
-    if (pci_bar_is_io(&pci, 5))
-        return -1;
-    pci_enable(&pci);
-    bar = pci_bar_base(&pci, 5);
-    if (!bar || (bar & 0xfffull) || bar + 0x1000 > 0x100000000ull)
-        return -1;
-    paging_map_mmio(bar, 0x1000);
-    hba = (volatile u32 *)__va(bar);
-    wr(hba, HBA_GHC, rd(hba, HBA_GHC) | HBA_HR);
-    for (u32 i = 0; i < 1000000 && (rd(hba, HBA_GHC) & HBA_HR); i++)
-        __asm__ volatile("pause");
-    wr(hba, HBA_GHC, rd(hba, HBA_GHC) | HBA_AE);
-    pi = rd(hba, HBA_PI);
-    pr_info("ahci: controller %04x:%04x pi=%x\n", pci.vendor, pci.device, pi);
-    for (u32 port = 0; port < 32 && ahci_count < AHCI_MAX_PORT; port++)
-        if (pi & (1u << port))
-            ahci_port_init(hba, port);
-    ahci_ready = ahci_count != 0;
+        if (pci_find_class(AHCI_CLASS, AHCI_SUBCLASS, &pci) != 0)
+            return -1;
+        if (pci.prog_if != 0x01)
+            return -1;
+        if (pci_bar_is_io(&pci, 5))
+            return -1;
+        pci_enable(&pci);
+        bar = pci_bar_base(&pci, 5);
+        if (!bar || (bar & 0xfffull) || bar + 0x1000 > 0x100000000ull)
+            return -1;
+        paging_map_mmio(bar, 0x1000);
+        ahci_hba = (volatile u32 *)__va(bar);
+        wr(ahci_hba, HBA_GHC, rd(ahci_hba, HBA_GHC) | HBA_HR);
+        for (u32 i = 0; i < 1000000 && (rd(ahci_hba, HBA_GHC) & HBA_HR); i++)
+            __asm__ volatile("pause");
+        wr(ahci_hba, HBA_GHC, rd(ahci_hba, HBA_GHC) | HBA_AE);
+        ahci_pi = rd(ahci_hba, HBA_PI);
+        ahci_port_done = 0;
+        pr_info("ahci: controller %04x:%04x pi=%x\n", pci.vendor,
+                pci.device, ahci_pi);
+    }
+    for (u32 port = 0; port < 32 && ahci_count < AHCI_MAX_PORT; port++) {
+        if (!(ahci_pi & (1u << port)) || (ahci_port_done & (1u << port)))
+            continue;
+        if (ahci_port_init(ahci_hba, port) == 0) {
+            ahci_port_done |= 1u << port;
+            ahci_ready = true;
+        }
+    }
     return ahci_ready ? 0 : -1;
 }

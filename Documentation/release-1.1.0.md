@@ -41,3 +41,27 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
 - `fastfetch` 新增 `Health` 行（`ok retries=0 slow=0`）；
 - TLB shootdown 计数器导出（retries/slow/timeouts）；
 - VirtualBox 7.2 最终验收：`Freax-1.1.0-512d5a01.vdi` 启动到桌面、home 自动挂载、快捷方式重载、ACPI 电源键关机 poweroff、UART1 off，SATA QQ/Minecraft 数据盘保留；截图 `artifacts/vbox-1.0.0/desktop-final.png`。
+
+## 2027-01-02：VirtualBox QQ/Minecraft 与桌面打磨
+
+- **VirtualBox AHCI 修复**：`drivers/block/ahci.c` 增加 SATA COMRESET/DET 等待与引擎启停顺序，
+  并把 `PxCI` 清除作为唯一完成条件（避免 VBox 在命令完成瞬间误判错误）。VBox 上 SATA 端口 0/1
+  从“60 秒后仅识别单盘/经常缺失”变为启动 0.3 秒内双盘挂载（`/mnt` Minecraft、`/mnt2` QQ），
+  热点扫描只重试未完成端口。
+- **桌面稳定性与打磨**：修复活动 FX11 客户端 2ms 轮询造成的 `next` 帧截止时间漂移（此前客户端
+  空闲/关闭后桌面会长时间休眠冻结）；桌面图标改为透明无底板、1920×1200 单列左对齐网格、
+  悬停/选中高亮、白底蓝箭头角标，右键新增“自动排列图标”。新增可交互 Web Demo
+  `demo/desktop-1.1.0/`（开始菜单磁贴、可拖动窗口、桌面右键菜单、可交互终端/应用与实机截图）。
+- **VBox Minecraft 修复**：更新 Minecraft 数据盘内的 `libglfw.so`（对应 `runtime/minecraft/glfw_compat.c`，
+  与 QEMU VirGL 版本一致，包含 `MESA_NO_ERROR` 与渲染缩放）并配置 `/mc/render_scale=4`，
+  VBox 下 Minecraft 26.1 不再在 `libgallium` 上下文创建时崩溃，进入 Mojang 加载界面并可运行；
+  QQ 数据盘启动即可见。
+- **无线网卡**：新增 Intel Wireless-AC 8265（0x24fd）模型与 `iwlwifi-8265-36.ucode` 固件，
+  `wifi_firmware_load()` 支持 `/lib/firmware` 与持久化 home `/home/lib/firmware`；
+  Intel 8260 完整扫描/关联/WPA2/数据面驱动保留。
+- **稳定性**：修复 TLB shootdown 发布/确认竞态（先写入请求字段并发布，再递增 generation；
+  AP 先取 generation 再应用并仅确认该代）；创建 Mesa 着色器缓存目录并限制路径解析失败日志刷屏。
+- **对比报告**：新增 `Documentation/studio-comparison.md`，对比 Freax / XJ380 / NAOS(Aether)
+  的架构、驱动、桌面、Linux 兼容、无线、虚拟化与可验证性，列出缺陷与后续路线。
+- **最终镜像**：`freax.img 3a013323` / `freax-tty.img cc24abf5`；回归
+  `desktop_cleanup`、`icons_ui`、`virgl_3d`、`wifi_hw` PASS。

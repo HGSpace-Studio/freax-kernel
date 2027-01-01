@@ -198,10 +198,13 @@ void smp_tlb_ipi(void)
         !(__atomic_load_n(&cpus_online_mask, __ATOMIC_ACQUIRE) & (1ull << cpu)) ||
         __atomic_load_n(&online_apic_ids[cpu], __ATOMIC_ACQUIRE) != apic_id())
         panic("tlb: unrecognized AP ack cpu=%u apic=%u", cpu, apic_id());
-    tlb_apply_local();
-    __atomic_store_n(&tlb_ack[cpu], __atomic_load_n(&tlb_generation,
-                                                    __ATOMIC_ACQUIRE),
-                     __ATOMIC_RELEASE);
+    {
+        u64 generation = __atomic_load_n(&tlb_generation,
+                                         __ATOMIC_ACQUIRE);
+
+        tlb_apply_local();
+        __atomic_store_n(&tlb_ack[cpu], generation, __ATOMIC_RELEASE);
+    }
 }
 
 static void smp_tlb_shootdown(u32 kind, u64 va, u64 pa, u32 pages, u64 pml4)
@@ -219,14 +222,19 @@ static void smp_tlb_shootdown(u32 kind, u64 va, u64 pa, u32 pages, u64 pml4)
     }
     lockdep_acquire(&tlb_lock, false);
     u64 online = __atomic_load_n(&cpus_online_mask, __ATOMIC_ACQUIRE);
-    u64 generation = __atomic_add_fetch(&tlb_generation, 1, __ATOMIC_ACQ_REL);
+    u64 generation;
 
+    /* Publish the request fields before advancing the generation so an AP
+     * waking from a delayed/old IPI cannot ack the new generation while
+     * applying half-updated state.  A stale IPI only acks the generation it
+     * observed; the initiator will re-broadcast for the new one. */
     tlb_kind = kind;
     tlb_va = va;
     tlb_pa = pa;
     tlb_pml4 = pml4;
     tlb_pages = pages;
     __atomic_store_n(&tlb_active, 1, __ATOMIC_RELEASE);
+    generation = __atomic_add_fetch(&tlb_generation, 1, __ATOMIC_ACQ_REL);
     tlb_apply_local();
     if (online & ~(1ull << self)) {
         u64 hz = time_tsc_hz();
