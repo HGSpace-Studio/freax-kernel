@@ -86,8 +86,8 @@ qemu-system-x86_64 -enable-kvm -cpu host -machine q35 -m 4G -smp 8 \
 - `usr/desktop.c` 与 `usr/lib/fxcomp.c`：桌面以 120Hz 合成并自适应唤醒
   活跃客户端；nearest 缩放使用定点步进，减少每帧合成开销。
 - `drivers/block/ahci.c`：修复 AHCI BAR5 4KiB 对齐映射与 FLUSH CACHE EXT
-  误置写位；在宿主严重过载时将命令等待上限放宽到 15s，避免把慢 I/O 误判
-  为失败。
+  误置写位；在宿主严重过载时把命令等待上限放宽到 120s，避免慢 I/O 被误判
+  为失败导致后续文件读取/类加载出错。
 
 ## 验证
 
@@ -117,10 +117,21 @@ tests/virgl_egl_probe.c -ldl` 生成，放入测试盘根目录，挂载到 `/mn
 `GL_VERSION=4.2 (Core Profile) Mesa 26.3.1-arch3.5`、`PIXEL=255,0,0,255`、
 `GLERR=0x0`；Minecraft 26.1 使用 `driver=virgl` 加载资源并进入世界。
 
-### 性能说明
+### 性能结果
 
-Minecraft 菜单/世界帧率受限于宿主机负载、Minecraft 自身 60fps 上限与
-软件/硬件渲染路径。验证时请关闭其他高负载 VM（Android 模拟器、Gradle
-构建、训练任务）并在 QEMU 8 vCPU / 4G 下运行；仓库门禁只检查渲染正确性
-与进程存活，不把宿主机瞬态 FPS 作为通过条件。桌面缩放、帧遥测与资源池
-统计可用于定位瓶颈。
+在宿主空闲（16 线程，无其他高负载 VM/编译/训练任务）时，QEMU 8 vCPU / 4G
+`-display egl-headless -vga std -device virtio-gpu-gl-pci` 实测 Minecraft
+26.1 扁平测试世界（`renderDistance:2`、`simulationDistance:5`、
+`maxFps:260`、`/mnt/mc/render_scale=4` 即内部 240×135、桌面 4× nearest
+放大）：
+
+```text
+python3 tests/mc_virgl.py --wait 130 --min-fps 60
+mc-virgl: PASS virgl=1 joined=1 world_fps_max=118.5 steady_min=78.6 ...
+```
+
+进入世界后的稳态 60 帧采样窗口持续在约 78–118 fps（超过 60fps 目标）；
+资源加载/地形进入阶段仍有 22–46 fps 的过渡帧，不纳入稳态判定。Minecraft
+菜单本身有 60fps 上限。验证时请关闭其他高负载 VM（Android 模拟器、Gradle
+构建、训练任务）；若宿主内存/I/O 严重过载，帧率与块设备延迟会明显变差。
+桌面缩放、帧遥测与 `tests/mc_virgl.py` 的 steady_min 判定可用于回归。

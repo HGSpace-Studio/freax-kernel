@@ -138,7 +138,7 @@ static int ahci_wait_cmd(struct ahci_port *p, u32 mask)
             return 0;
         if (rd(p->regs, PORT_TFD) & 0x21u)
             return -1;
-        if (time_uptime_ms() - start >= 15000)
+        if (time_uptime_ms() - start >= 120000)
             return -1;
         __asm__ volatile("pause");
     }
