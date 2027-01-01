@@ -157,6 +157,8 @@ int proc_task_nlink(const char *path);
 int fs_fd_is_open(int fd);
 struct ramfs_inode;
 usize ramfs_inode_size(struct ramfs_inode *inode);
+struct ramfs_inode *ramfs_resolve(const char *path);
+void ramfs_put(struct ramfs_inode *inode);
 int ramfs_read_at(struct ramfs_inode *inode, void *buf, usize len, usize pos);
 int ramfs_write_at(struct ramfs_inode *inode, const void *buf, usize len, usize pos);
 struct page *ramfs_inode_shm_page(struct ramfs_inode *inode, usize index);

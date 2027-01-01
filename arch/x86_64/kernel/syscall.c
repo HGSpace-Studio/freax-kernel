@@ -1262,6 +1262,8 @@ static long sys_mmap_file_addr(u64 hint, int fd, u64 offset, u64 len,
         return -EINVAL;
     if (rlimit_as_blocks(t, len))
         return -ENOMEM;
+    if (!strcmp(path, "/dev/dri/renderD128"))
+        return vgpu_drm_mmap(hint, offset, len, prot, flags);
     at = (flags & FREAX_MAP_FIXED) ? hint : 0;
     addr = mm_mmap_file_at(t->mm, at, path, offset, len, (u32)prot, flags,
                            fs_fd_inode_keep(fd));
@@ -4565,6 +4567,18 @@ static void linux_stat_identity(struct linux_abi_stat *out, const char *path)
         out->st_ino = linux_path_ino(path);
 }
 
+static void linux_drm_stat_override(const char *path, struct linux_abi_stat *lst)
+{
+    if (!path || !lst || strcmp(path, "/dev/dri/renderD128"))
+        return;
+    lst->st_dev = 1;
+    lst->st_ino = 0xd0000128ull;
+    lst->st_nlink = 1;
+    lst->st_mode = 0020666u; /* S_IFCHR 0666 */
+    lst->st_rdev = ((u64)226u << 8) | 128u;
+    lst->st_blksize = 4096;
+}
+
 static long linux_fstat_fd_call(int fd, void *uout)
 {
     struct linux_abi_stat lst;
@@ -4618,6 +4632,7 @@ static long linux_fstat_fd_call(int fd, void *uout)
         return -ENOENT;
     linux_from_freax_stat(&kst, &lst);
     linux_stat_identity(&lst, path);
+    linux_drm_stat_override(path, &lst);
     return copy_to_user(uout, &lst, sizeof(lst)) == 0 ? 0 : -EFAULT;
 }
 
@@ -4649,6 +4664,7 @@ static long linux_stat_path_compat(int dirfd, const char *path,
         return -ENOENT;
     linux_from_freax_stat(&kst, &lst);
     linux_stat_identity(&lst, full);
+    linux_drm_stat_override(full, &lst);
     return copy_to_user(out, &lst, sizeof(lst)) == 0 ? 0 : -EFAULT;
 }
 
@@ -5519,6 +5535,11 @@ static long linux_net_ioctl(int fd, unsigned long cmd, unsigned long arg)
 
 static long linux_ioctl_call(int fd, unsigned long cmd, unsigned long arg)
 {
+    char devpath[FS_PATH_MAX];
+
+    if (fs_fd_path(fd, devpath, sizeof(devpath)) == 0 &&
+        !strcmp(devpath, "/dev/dri/renderD128"))
+        return vgpu_drm_ioctl(fd, cmd, arg);
     if (cmd >= 0x8910 && cmd <= 0x897f)
         return linux_net_ioctl(fd, cmd, arg);
     return linux_tty_ioctl(fd, cmd, arg);

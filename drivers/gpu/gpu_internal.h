@@ -48,6 +48,22 @@ const char *gpu_driver_family(const struct pci_dev *pci, bool *known_id);
 /* Modern VirtIO PCI control-queue probe for a virtio-gpu display device. */
 int gpu_virtio_probe(struct gpu_device *gpu);
 void gpu_virtio_damage(u32 x, u32 y, u32 w, u32 h);
+int vgpu3d_submit(const void *req, u32 req_len, u32 expect, void *resp,
+                  u32 resp_cap, u32 *resp_len_out);
+int vgpu3d_submit_user(const void *req, u32 req_len, const void *user_tail,
+                       u32 tail_len, u32 expect);
+int vgpu3d_submit_user_nofence(const void *req, u32 req_len,
+                               const void *user_tail, u32 tail_len, u32 expect);
+int vgpu3d_submit_async_user(const void *req, u32 req_len,
+                             const void *user_tail, u32 tail_len,
+                             u32 expect, u32 *seq_out);
+int vgpu3d_wait_async(u32 timeout_ms);
+int vgpu3d_wait_seq(u32 seq, u32 timeout_ms);
+u32 vgpu3d_poll_completed(void);
+int vgpu3d_submit_batch(const void *const *reqs, const u32 *lens,
+                        u32 count, u32 expect);
+u32 vgpu3d_max_request(void);
+int vgpu3d_available(void);
 
 /* VMware SVGA-II / VirtualBox VMSVGA framebuffer and FIFO driver. */
 int gpu_svga_probe(struct gpu_device *gpu);

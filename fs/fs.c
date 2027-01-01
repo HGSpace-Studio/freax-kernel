@@ -990,16 +990,6 @@ int fs_read(int fd, void *buf, usize len)
 
         spin_unlock_irqrestore(&fd_lock, irq);
         ir = ipc_read(ipc, type, buf, len, status);
-        if (type == FX_IPC_UNIX && len >= 16) {
-            struct task *dt = sched_current();
-            if (dt && (dt->flags & TF_LINUX_ABI))
-                pr_info("URD %d/%d fd=%d len=%lu r=%d h=%02x%02x%02x%02x\n",
-                        dt->pid, dt->tgid, fd, (unsigned long)len, ir,
-                        ir > 0 ? ((u8*)buf)[0] : 0,
-                        ir > 1 ? ((u8*)buf)[1] : 0,
-                        ir > 2 ? ((u8*)buf)[2] : 0,
-                        ir > 3 ? ((u8*)buf)[3] : 0);
-        }
         return ir;
     }
     if (file->pipe) {

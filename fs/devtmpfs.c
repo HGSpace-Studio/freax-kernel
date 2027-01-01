@@ -6,6 +6,7 @@
 #include <freax/random.h>
 #include <asm/serial.h>
 #include <asm/console.h>
+#include <freax/gpu.h>
 
 #define DEV_NULL     1
 #define DEV_ZERO     2
@@ -13,6 +14,8 @@
 #define DEV_RANDOM   4
 #define DEV_TTY      5
 #define DEV_CONSOLE  6
+#define DEV_DRI      7
+#define DEV_VGPU     8
 
 struct dev_entry {
     const char *name;
@@ -26,6 +29,7 @@ static const struct dev_entry dev_entries[] = {
     { "random", DEV_RANDOM },
     { "tty", DEV_TTY },
     { "console", DEV_CONSOLE },
+    { "dri", DEV_DRI },
 };
 
 static const struct dev_entry *dev_by_name(const char *name)
@@ -52,6 +56,26 @@ static int dev_lookup(const struct vfs_node *dir, const char *name,
 
     if (!dir || !name || !out)
         return -EINVAL;
+    if (!strcmp(dir->path, "/dev") && !strcmp(name, "dri")) {
+        if (!vgpu3d_available())
+            return -ENOENT;
+        memset(out, 0, sizeof(*out));
+        out->type = VFS_DIR;
+        out->ino = DEV_DRI;
+        out->mode = 0755;
+        strlcpy(out->path, "/dev/dri", sizeof(out->path));
+        return 0;
+    }
+    if (!strcmp(dir->path, "/dev/dri")) {
+        if (!vgpu3d_available() || strcmp(name, "renderD128"))
+            return -ENOENT;
+        memset(out, 0, sizeof(*out));
+        out->type = VFS_FILE;
+        out->ino = DEV_VGPU;
+        out->mode = 0666;
+        strlcpy(out->path, "/dev/dri/renderD128", sizeof(out->path));
+        return 0;
+    }
     ent = dev_by_name(name);
     if (!ent)
         return -ENOENT;
@@ -73,6 +97,14 @@ static int dev_readdir(const struct vfs_node *dir, u32 index, char *name,
     (void)out;
     if (!name)
         return -EINVAL;
+    if (dir && !strcmp(dir->path, "/dev/dri")) {
+        if (index != 0)
+            return -ENOENT;
+        strlcpy(name, "renderD128", FS_NAME_MAX);
+        if (type)
+            *type = FS_TYPE_FILE;
+        return 0;
+    }
     if (index >= ARRAY_SIZE(dev_entries))
         return -ENOENT;
     strlcpy(name, dev_entries[index].name, FS_NAME_MAX);

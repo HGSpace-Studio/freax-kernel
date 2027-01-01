@@ -138,7 +138,7 @@ static int ahci_wait_cmd(struct ahci_port *p, u32 mask)
             return 0;
         if (rd(p->regs, PORT_TFD) & 0x21u)
             return -1;
-        if (time_uptime_ms() - start >= 1000)
+        if (time_uptime_ms() - start >= 15000)
             return -1;
         __asm__ volatile("pause");
     }
@@ -362,7 +362,7 @@ static int ahci_write(struct blkdev *dev, u64 lba, u32 count, const void *buf)
         lba += n;
         count -= n;
     }
-    return ahci_cmd(p, 0xea, 0, 0, true) ? 0 : -1;
+    return ahci_cmd(p, 0xea, 0, 0, false) ? 0 : -1;
 }
 
 static u64 ahci_capacity(struct blkdev *dev)
@@ -378,7 +378,7 @@ static int ahci_flush(struct blkdev *dev)
         return -1;
     if (p->atapi)
         return 0;
-    return ahci_cmd(p, 0xea, 0, 0, true) ? 0 : -1;
+    return ahci_cmd(p, 0xea, 0, 0, false) ? 0 : -1;
 }
 
 

@@ -23,9 +23,11 @@ Freax 内核源码仓库：自研 x86_64 宏内核（调度、SMP、内存管理
   视觉与日志规范。
 - **错误码目录**：内核停点与用户态崩溃码见 `Documentation/error-codes.md` 和
   `Documentation/error-codes.tsv`；黑屏界面说明见 `Documentation/crash-screen.md`。
-- **VirtIO GPU VirGL 3D 探测**：`drivers/gpu/virtio_gpu.c` 完成 feature 协商、capset 查询、
-  context/resource 创建、3D transfer 与 NOP submit 探测；启用时 `/proc/gpu` 输出
-  `virgl=1 capset_version=... capset_size=...`，详见 `Documentation/hardware-2022.md`。
+- **VirtIO GPU VirGL 3D 硬件加速**：`drivers/gpu/virtio_gpu.c` 完成 VIRTIO_GPU_F_VIRGL 协商、
+  capset 2 查询、3D 资源/上下文、ramfs backing 连续页合并、资源池与 16 槽异步 EXECBUFFER 环；
+  `drivers/gpu/virtgpu_drm.c` 提供 Linux DRM render node `/dev/dri/renderD128`（226:128、sysfs
+  拓扑、DRM ioctl 与共享页 mmap）；启用时 `/proc/gpu` 输出 `virgl=1 capset_version=... capset_size=...`。
+  Mesa 实测 `GL_RENDERER=virgl` 与像素读回正确，详见 `Documentation/virgl-3d.md`。
 - **崩溃反馈仓库**：https://github.com/HGSpace-Studio/Freax-erro 接收新错误码、
   遗漏场景、复现步骤与串口日志；官网文章区同步维护全部错误码说明。
 - **配套系统桌面**：Freax 用户态接入 StardustUI 原生运行时（`usr/lib/stardust.*`），扩展

@@ -11,4 +11,9 @@ bool gpu_svga_active(void);
 
 void gpu_damage(u32 x, u32 y, u32 w, u32 h);
 
+long vgpu_drm_ioctl(int fd, unsigned long cmd, unsigned long arg);
+long vgpu_drm_mmap(u64 hint, u64 offset, u64 len, u64 prot, u64 flags);
+
+int vgpu3d_available(void);
+
 #endif

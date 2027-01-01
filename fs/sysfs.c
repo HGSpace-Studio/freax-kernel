@@ -190,13 +190,61 @@ static int sysfs_lookup(const struct vfs_node *dir, const char *name,
 
     if (!strcmp(d, "/sys")) {
         if (!strcmp(name, "block") || !strcmp(name, "class") ||
-            !strcmp(name, "devices") || !strcmp(name, "bus")) {
+            !strcmp(name, "devices") || !strcmp(name, "bus") ||
+            !strcmp(name, "dev")) {
             snprintf(path, sizeof(path), "/sys/%s", name);
-            node_fill(out, VFS_DIR, 2 + (u32)(name[0] == 'b' && name[1] == 'l'),
-                      path);
+            node_fill(out, VFS_DIR, 2, path);
             return 0;
         }
         return -ENOENT;
+    }
+    if (!strcmp(d, "/sys/dev")) {
+        if (strcmp(name, "char"))
+            return -ENOENT;
+        node_fill(out, VFS_DIR, 0x510, "/sys/dev/char");
+        return 0;
+    }
+    if (!strcmp(d, "/sys/dev/char")) {
+        if (strcmp(name, "226:128"))
+            return -ENOENT;
+        node_fill(out, VFS_DIR, 0x511, "/sys/dev/char/226:128");
+        return 0;
+    }
+    if (!strcmp(d, "/sys/dev/char/226:128")) {
+        if (strcmp(name, "device"))
+            return -ENOENT;
+        node_fill(out, VFS_DIR, 0x512, "/sys/dev/char/226:128/device");
+        return 0;
+    }
+    if (!strcmp(d, "/sys/dev/char/226:128/device/drm")) {
+        if (strcmp(name, "renderD128"))
+            return -ENOENT;
+        node_fill(out, VFS_DIR, 0x51b,
+                  "/sys/dev/char/226:128/device/drm/renderD128");
+        return 0;
+    }
+    if (!strcmp(d, "/sys/dev/char/226:128/device")) {
+        static const char *const attrs[] = {
+            "subsystem", "uevent", "revision", "vendor", "device",
+            "subsystem_vendor", "subsystem_device"
+        };
+        bool found = false;
+
+        for (u32 i = 0; i < ARRAY_SIZE(attrs); i++)
+            if (!strcmp(name, attrs[i]))
+                found = true;
+        if (!strcmp(name, "drm")) {
+            node_fill(out, VFS_DIR, 0x51a,
+                      "/sys/dev/char/226:128/device/drm");
+            return 0;
+        }
+        if (!found)
+            return -ENOENT;
+        snprintf(path, sizeof(path), "/sys/dev/char/226:128/device/%s", name);
+        node_fill(out, !strcmp(name, "subsystem") ? VFS_SYMLINK : VFS_FILE,
+                  0x513 + (u32)(name[0] == 's' && name[1] == 'u' && name[2] == 'b' && name[3] == 's' ? 1 : 0),
+                  path);
+        return 0;
     }
     if (!strcmp(d, "/sys/block")) {
         struct blkdev *b = blk_by_name(name);
@@ -342,11 +390,62 @@ static int sysfs_readdir(const struct vfs_node *dir, u32 index, char *name,
 
     (void)out;
     if (!strcmp(d, "/sys")) {
-        static const char *const top[] = { "block", "bus", "class", "devices" };
+        static const char *const top[] = { "block", "bus", "class", "dev", "devices" };
 
-        if (index >= 4)
+        if (index >= 5)
             return -1;
         strlcpy(name, top[index], FS_NAME_MAX);
+        if (type)
+            *type = FS_TYPE_DIR;
+        return 0;
+    }
+    if (!strcmp(d, "/sys/dev")) {
+        if (index != 0)
+            return -1;
+        strlcpy(name, "char", FS_NAME_MAX);
+        if (type)
+            *type = FS_TYPE_DIR;
+        return 0;
+    }
+    if (!strcmp(d, "/sys/dev/char")) {
+        if (index != 0)
+            return -1;
+        strlcpy(name, "226:128", FS_NAME_MAX);
+        if (type)
+            *type = FS_TYPE_DIR;
+        return 0;
+    }
+    if (!strcmp(d, "/sys/dev/char/226:128")) {
+        if (index != 0)
+            return -1;
+        strlcpy(name, "device", FS_NAME_MAX);
+        if (type)
+            *type = FS_TYPE_DIR;
+        return 0;
+    }
+    if (!strcmp(d, "/sys/dev/char/226:128/device")) {
+        static const char *const attrs[] = {
+            "subsystem", "uevent", "revision", "vendor", "device",
+            "subsystem_vendor", "subsystem_device", "drm"
+        };
+
+        if (index >= ARRAY_SIZE(attrs))
+            return -1;
+        if (index == ARRAY_SIZE(attrs) - 1) {
+            strlcpy(name, "drm", FS_NAME_MAX);
+            if (type)
+                *type = FS_TYPE_DIR;
+            return 0;
+        }
+        strlcpy(name, attrs[index], FS_NAME_MAX);
+        if (type)
+            *type = index == 0 ? FS_TYPE_SYMLINK : FS_TYPE_FILE;
+        return 0;
+    }
+    if (!strcmp(d, "/sys/dev/char/226:128/device/drm")) {
+        if (index != 0)
+            return -1;
+        strlcpy(name, "renderD128", FS_NAME_MAX);
         if (type)
             *type = FS_TYPE_DIR;
         return 0;
@@ -571,6 +670,33 @@ static usize sysfs_generate(const char *path, char *buf, usize cap)
     memcpy(dir, path, n);
     dir[n] = 0;
 
+    if (!strcmp(dir, "/sys/dev/char/226:128/device")) {
+        const char *val = NULL;
+        char tmp[64];
+
+        if (!strcmp(attr, "uevent")) {
+            int r = snprintf(tmp, sizeof(tmp),
+                             "PCI_SLOT_NAME=0000:00:01.0\nDRIVER=virtio_gpu\n");
+
+            memcpy(buf, tmp, (usize)r);
+            return (usize)r;
+        }
+        if (!strcmp(attr, "vendor") || !strcmp(attr, "subsystem_vendor"))
+            val = "1af4\n";
+        else if (!strcmp(attr, "device"))
+            val = "1050\n";
+        else if (!strcmp(attr, "subsystem_device"))
+            val = "1100\n";
+        else if (!strcmp(attr, "revision"))
+            val = "01\n";
+        if (!val)
+            return 0;
+        n = strlen(val);
+        if (n > cap)
+            n = cap;
+        memcpy(buf, val, n);
+        return n;
+    }
     if (!strcmp(dir, "/sys/devices/system/cpu")) {
         u32 n = smp_cpus_online();
         int r = snprintf(buf, cap, "0-%u\n", n ? n - 1 : 0);
@@ -655,6 +781,24 @@ static int sysfs_set_meta(const struct vfs_node *node, u32 mode, u32 uid,
     return -EROFS;
 }
 
+static int sysfs_readlink(const struct vfs_node *node, char *buf, usize cap)
+{
+    const char *target = NULL;
+
+    if (!node || !buf || !cap)
+        return -EINVAL;
+    if (!strcmp(node->path, "/sys/dev/char/226:128/device/subsystem"))
+        target = "../../../../bus/pci";
+    if (!target)
+        return -EINVAL;
+    usize n = strlen(target);
+    if (n >= cap)
+        n = cap - 1;
+    memcpy(buf, target, n);
+    buf[n] = 0;
+    return (int)n;
+}
+
 static const struct vfs_ops sysfs_ops = {
     .lookup = sysfs_lookup,
     .readdir = sysfs_readdir,
@@ -662,6 +806,7 @@ static const struct vfs_ops sysfs_ops = {
     .write = sysfs_write,
     .create = sysfs_create,
     .set_meta = sysfs_set_meta,
+    .readlink = sysfs_readlink,
     .name = "sysfs",
 };
 

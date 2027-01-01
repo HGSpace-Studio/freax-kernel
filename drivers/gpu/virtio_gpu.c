@@ -357,6 +357,29 @@ struct vgpu_state {
     u32 fb_h;
     u32 fb_pitch;
     u32 fb_bytes;
+    u8 *big;
+    u64 big_phys;
+    u32 big_size;
+    u32 big_resp_off;
+    u32 big_order;
+    u64 next_fence;
+    u8 *async_mem;
+    u64 async_phys;
+    u32 async_order;
+    u32 async_stride;
+    u32 async_req_cap;
+    u32 exec_seq;
+    u32 completed_seq;
+    u16 used_seen;
+    bool used_seen_init;
+    bool async_ready;
+    bool async_dirty;
+    struct {
+        bool used;
+        u16 tag;
+        u32 seq;
+        u64 fence;
+    } aslot[16];
     struct spinlock lock;
 };
 
@@ -428,6 +451,534 @@ static int vgpu_cmd(const void *req, usize req_len, u32 expect)
     return vgpu_ctrl_cmd(vgpu.notify, vgpu.notify_off, vgpu.qsize,
                          vgpu.desc, vgpu.avail, vgpu.used, vgpu.dma,
                          vgpu.dma_phys, req, (u32)req_len, 24, expect);
+}
+
+static int vgpu_big_prepare(void)
+{
+    if (vgpu.big)
+        return 0;
+    for (int o = 10; o >= 5; o--) {
+        struct page *pg = alloc_pages((u32)o, MIGRATE_UNMOVABLE);
+        u8 *mem;
+
+        if (!pg)
+            continue;
+        mem = page_address(pg);
+        if (!mem)
+            continue;
+        vgpu.big = mem;
+        vgpu.big_phys = __pa(mem);
+        vgpu.big_size = PAGE_SIZE << o;
+        vgpu.big_resp_off = vgpu.big_size / 2u;
+        vgpu.big_order = (u32)o;
+        pr_info("[gpu] virtio-gpu dma buffer %uKiB resp_off=%u\n",
+                vgpu.big_size / 1024u, vgpu.big_resp_off);
+        return 0;
+    }
+    return -1;
+}
+
+static bool vgpu_ring_reached(u16 cur, u16 target)
+{
+    return (s16)(cur - target) >= 0;
+}
+
+static void vgpu_async_kick_locked(void)
+{
+    if (!vgpu.async_ready || !vgpu.async_dirty || !vgpu.notify)
+        return;
+    __sync_synchronize();
+    vg_w16(vgpu.notify, vgpu.notify_off, 0);
+    vgpu.async_dirty = false;
+}
+
+static int vgpu_async_prepare(void)
+{
+    if (vgpu.async_mem)
+        return 0;
+    for (int o = 10; o >= 8; o--) {
+        struct page *pg = alloc_pages((u32)o, MIGRATE_UNMOVABLE);
+        u8 *mem;
+
+        if (!pg)
+            continue;
+        mem = page_address(pg);
+        if (!mem)
+            continue;
+        vgpu.async_mem = mem;
+        vgpu.async_phys = __pa(mem);
+        vgpu.async_order = (u32)o;
+        vgpu.async_stride = (PAGE_SIZE << o) / 16u;
+        vgpu.async_stride &= ~63u;
+        vgpu.async_req_cap = vgpu.async_stride - 64u;
+        vgpu.async_ready = true;
+        pr_info("[gpu] virtio-gpu async pool %uKiB stride=%u\n",
+                (u32)((PAGE_SIZE << o) / 1024u), vgpu.async_stride);
+        return 0;
+    }
+    return -1;
+}
+
+static void vgpu_async_poll_locked(void)
+{
+    volatile struct vring_used *used;
+    u16 used_idx;
+    u32 seq_done = 0;
+
+    if (!vgpu.async_ready || !vgpu.used)
+        return;
+    used = vgpu.used;
+    __sync_synchronize();
+    used_idx = *(volatile u16 *)&used->idx;
+    if (!vgpu.used_seen_init) {
+        vgpu.used_seen = used_idx;
+        vgpu.used_seen_init = true;
+    }
+    while (vgpu.used_seen != used_idx) {
+        u16 id = used->ring[vgpu.used_seen % vgpu.qsize].id;
+        u32 slot;
+
+        vgpu.used_seen++;
+        if (id < 8u || id >= 40u || ((id - 8u) & 1u))
+            continue;
+        slot = (u32)(id - 8u) / 2u;
+        if (slot >= 16u || !vgpu.aslot[slot].used)
+            continue;
+        {
+            u8 *resp = vgpu.async_mem + slot * vgpu.async_stride +
+                       vgpu.async_req_cap;
+            volatile struct virtio_gpu_ctrl_hdr *rh =
+                (volatile struct virtio_gpu_ctrl_hdr *)resp;
+
+            if (rh->type != 0x1100 ||
+                ((rh->flags & 1u) && rh->fence_id != vgpu.aslot[slot].fence)) {
+                pr_info("[gpu] async exec error slot=%u type=%x fence=%llu/%llu\n",
+                        (unsigned)slot, (unsigned)rh->type,
+                        (unsigned long long)rh->fence_id,
+                        (unsigned long long)vgpu.aslot[slot].fence);
+            }
+            if (vgpu.aslot[slot].seq > seq_done)
+                seq_done = vgpu.aslot[slot].seq;
+        }
+        vgpu.aslot[slot].used = false;
+    }
+    if (seq_done > vgpu.completed_seq)
+        vgpu.completed_seq = seq_done;
+}
+
+int vgpu3d_submit_async_user(const void *req, u32 req_len,
+                             const void *user_tail, u32 tail_len,
+                             u32 expect, u32 *seq_out)
+{
+    u64 flags = spin_lock_irqsave(&vgpu.lock);
+    u32 total, slot = 16, seq = 0;
+    u64 start;
+    int ret = 0;
+    struct vring_desc *desc;
+    volatile struct vring_avail *avail;
+    volatile struct vring_used *used;
+
+    if (!vgpu.active || !vgpu.async_ready || !seq_out ||
+        !req || !req_len) {
+        ret = -ENODEV;
+        goto out;
+    }
+    total = req_len + tail_len;
+    if (total > vgpu.async_req_cap) {
+        ret = -E2BIG;
+        goto out;
+    }
+    desc = vgpu.desc;
+    avail = vgpu.avail;
+    used = vgpu.used;
+    if (!desc || !avail || !used || !vgpu.notify) {
+        ret = -ENODEV;
+        goto out;
+    }
+    start = time_uptime_ms();
+    for (;;) {
+        vgpu_async_poll_locked();
+        for (u32 i = 0; i < 16; i++) {
+            if (!vgpu.aslot[i].used) {
+                slot = i;
+                break;
+            }
+        }
+        if (slot < 16)
+            break;
+        vgpu_async_kick_locked();
+        if (time_uptime_ms() - start >= 10000) {
+            ret = -ETIMEDOUT;
+            goto out;
+        }
+        cpu_relax();
+    }
+    {
+        u8 *base = vgpu.async_mem + slot * vgpu.async_stride;
+        u8 *resp = base + vgpu.async_req_cap;
+        struct virtio_gpu_ctrl_hdr *h = (struct virtio_gpu_ctrl_hdr *)base;
+        u64 fence = ++vgpu.next_fence;
+        u16 d = (u16)(8u + slot * 2u);
+        u16 ring_slot = avail->idx % vgpu.qsize;
+
+        if (!fence)
+            fence = ++vgpu.next_fence;
+        memcpy(base, req, req_len);
+        if (tail_len &&
+            copy_from_user(base + req_len, user_tail, tail_len) != 0) {
+            ret = -EFAULT;
+            goto out;
+        }
+        h->flags |= 1u;
+        h->fence_id = fence;
+        memset(resp, 0, 64);
+        desc[d].addr = vgpu.async_phys + (u64)slot * vgpu.async_stride;
+        desc[d].len = total;
+        desc[d].flags = VIRTQ_DESC_F_NEXT;
+        desc[d].next = (u16)(d + 1);
+        desc[d + 1].addr = vgpu.async_phys + (u64)slot * vgpu.async_stride +
+                           vgpu.async_req_cap;
+        desc[d + 1].len = 64;
+        desc[d + 1].flags = VIRTQ_DESC_F_WRITE;
+        desc[d + 1].next = 0;
+        seq = ++vgpu.exec_seq;
+        vgpu.aslot[slot].used = true;
+        vgpu.aslot[slot].tag = avail->idx;
+        vgpu.aslot[slot].seq = seq;
+        vgpu.aslot[slot].fence = fence;
+        avail->ring[ring_slot] = d;
+        __sync_synchronize();
+        avail->idx = (u16)(avail->idx + 1);
+        __sync_synchronize();
+        vgpu.async_dirty = true;
+        *seq_out = seq;
+        ret = 0;
+    }
+out:
+    spin_unlock_irqrestore(&vgpu.lock, flags);
+    return ret;
+}
+
+int vgpu3d_wait_async(u32 timeout_ms)
+{
+    u64 start_ms = time_uptime_ms();
+
+    if (!vgpu.async_ready)
+        return 0;
+    for (;;) {
+        u64 flags = spin_lock_irqsave(&vgpu.lock);
+        bool busy = false;
+
+        vgpu_async_kick_locked();
+        vgpu_async_poll_locked();
+        for (u32 i = 0; i < 16; i++)
+            if (vgpu.aslot[i].used)
+                busy = true;
+        spin_unlock_irqrestore(&vgpu.lock, flags);
+        if (!busy)
+            return 0;
+        if (time_uptime_ms() - start_ms >= timeout_ms) {
+            pr_info("[vgpu] async wait timeout after %ums\n", timeout_ms);
+            return -ETIMEDOUT;
+        }
+        cpu_relax();
+    }
+}
+
+int vgpu3d_wait_seq(u32 seq, u32 timeout_ms)
+{
+    u64 start_ms = time_uptime_ms();
+
+    if (!vgpu.async_ready || !seq)
+        return 0;
+    for (;;) {
+        u64 flags = spin_lock_irqsave(&vgpu.lock);
+        bool busy = false;
+
+        vgpu_async_kick_locked();
+        vgpu_async_poll_locked();
+        if ((s32)(vgpu.completed_seq - seq) < 0)
+            busy = true;
+        for (u32 i = 0; i < 16 && !busy; i++)
+            if (vgpu.aslot[i].used && (s32)(vgpu.aslot[i].seq - seq) <= 0)
+                busy = true;
+        spin_unlock_irqrestore(&vgpu.lock, flags);
+        if (!busy)
+            return 0;
+        if (time_uptime_ms() - start_ms >= timeout_ms) {
+            pr_info("[vgpu] async seq wait timeout seq=%u after %ums\n",
+                    seq, timeout_ms);
+            return -ETIMEDOUT;
+        }
+        cpu_relax();
+    }
+}
+
+u32 vgpu3d_poll_completed(void)
+{
+    u64 flags = spin_lock_irqsave(&vgpu.lock);
+    u32 seq;
+
+    vgpu_async_kick_locked();
+    vgpu_async_poll_locked();
+    seq = vgpu.completed_seq;
+    spin_unlock_irqrestore(&vgpu.lock, flags);
+    return seq;
+}
+
+static int vgpu3d_submit_locked(const void *req, u32 req_len,
+                                const void *user_tail, u32 tail_len,
+                                bool use_fence, u32 expect, void *resp,
+                                u32 resp_cap, u32 *resp_len_out)
+{
+    struct vring_desc *desc;
+    volatile struct vring_avail *avail;
+    volatile struct vring_used *used;
+    volatile struct virtio_gpu_ctrl_hdr *rh;
+    u16 slot, target;
+    u32 total, actual, copylen;
+    u64 start, resp_fence = 0;
+
+    if (!req || !req_len || !vgpu.active || !vgpu.big)
+        return -ENODEV;
+    total = req_len + tail_len;
+    if (total > vgpu.big_resp_off)
+        return -ENOMEM;
+    desc = vgpu.desc;
+    avail = vgpu.avail;
+    used = vgpu.used;
+    if (!desc || !avail || !used || !vgpu.notify)
+        return -ENODEV;
+    memset(vgpu.big, 0, 64);
+    memcpy(vgpu.big, req, req_len);
+    if (tail_len) {
+        if (!user_tail ||
+            copy_from_user(vgpu.big + req_len, user_tail, tail_len) != 0)
+            return -EFAULT;
+    }
+    {
+        struct virtio_gpu_ctrl_hdr *h = (struct virtio_gpu_ctrl_hdr *)vgpu.big;
+        u64 fence_id = ++vgpu.next_fence;
+
+        if (!fence_id)
+            fence_id = ++vgpu.next_fence;
+        if (use_fence) {
+            h->flags |= 1u;
+            h->fence_id = fence_id;
+            resp_fence = fence_id;
+        } else {
+            h->flags &= ~1u;
+            h->fence_id = 0;
+            resp_fence = 0;
+        }
+    }
+    memset(vgpu.big + vgpu.big_resp_off, 0, 64);
+    desc[0].addr = vgpu.big_phys;
+    desc[0].len = total;
+    desc[0].flags = VIRTQ_DESC_F_NEXT;
+    desc[0].next = 1;
+    desc[1].addr = vgpu.big_phys + vgpu.big_resp_off;
+    desc[1].len = vgpu.big_resp_off;
+    desc[1].flags = VIRTQ_DESC_F_WRITE;
+    desc[1].next = 0;
+    slot = (u16)(avail->idx % vgpu.qsize);
+    avail->ring[slot] = 0;
+    __sync_synchronize();
+    target = (u16)(avail->idx + 1);
+    avail->idx = target;
+    __sync_synchronize();
+    vg_w16(vgpu.notify, vgpu.notify_off, 0);
+    vgpu.async_dirty = false;
+    start = time_uptime_ms();
+    while (!vgpu_ring_reached(*(volatile u16 *)&used->idx, target)) {
+        if (time_uptime_ms() - start >= 10000) {
+            pr_info("[gpu] 3d cmd=%x timeout avail=%u used=%u\n",
+                    ((const struct virtio_gpu_ctrl_hdr *)req)->type,
+                    (unsigned)avail->idx, (unsigned)used->idx);
+            return -ETIMEDOUT;
+        }
+        cpu_relax();
+    }
+    __sync_synchronize();
+    if (used->ring[slot].id != 0)
+        return -EIO;
+    actual = used->ring[slot].len;
+    if (actual > vgpu.big_resp_off)
+        actual = vgpu.big_resp_off;
+    rh = (volatile struct virtio_gpu_ctrl_hdr *)(vgpu.big + vgpu.big_resp_off);
+    if (rh->type != expect) {
+        pr_info("[gpu] 3d cmd=%x expect=%x got=%x len=%u\n",
+                ((const struct virtio_gpu_ctrl_hdr *)req)->type,
+                (unsigned)expect, (unsigned)rh->type, (unsigned)actual);
+        return -EIO;
+    }
+    if ((rh->flags & 1u) && rh->fence_id != resp_fence) {
+        pr_info("[gpu] 3d cmd=%x bad fence got=%llu want=%llu\n",
+                ((const struct virtio_gpu_ctrl_hdr *)req)->type,
+                (unsigned long long)rh->fence_id,
+                (unsigned long long)resp_fence);
+        return -EIO;
+    }
+    if (resp && resp_cap) {
+        copylen = actual < resp_cap ? actual : resp_cap;
+        memcpy(resp, vgpu.big + vgpu.big_resp_off, copylen);
+    }
+    if (resp_len_out)
+        *resp_len_out = actual;
+    return 0;
+}
+
+int vgpu3d_submit_batch(const void *const *reqs, const u32 *lens,
+                        u32 count, u32 expect)
+{
+    u64 flags = spin_lock_irqsave(&vgpu.lock);
+    struct vring_desc *desc;
+    volatile struct vring_avail *avail;
+    volatile struct vring_used *used;
+    u32 offs[3];
+    u64 fences[3];
+    u32 total = 0;
+    u16 start, target, slot;
+    int ret = 0;
+
+    if (!reqs || !lens || !count || count > 3 || !vgpu.active || !vgpu.big)
+        ret = -EINVAL;
+    if (!ret && count > vgpu.qsize / 2)
+        ret = -EINVAL;
+    for (u32 i = 0; !ret && i < count; i++) {
+        if (!reqs[i] || !lens[i]) {
+            ret = -EINVAL;
+            break;
+        }
+        offs[i] = (total + 3u) & ~3u;
+        total = offs[i] + lens[i];
+    }
+    if (!ret && (total > vgpu.big_resp_off - count * 64u ||
+                 vgpu.big_resp_off + count * 64u > vgpu.big_size))
+        ret = -ENOMEM;
+    if (ret) {
+        spin_unlock_irqrestore(&vgpu.lock, flags);
+        return ret;
+    }
+    desc = vgpu.desc;
+    avail = vgpu.avail;
+    used = vgpu.used;
+    if (!desc || !avail || !used || !vgpu.notify) {
+        spin_unlock_irqrestore(&vgpu.lock, flags);
+        return -ENODEV;
+    }
+    for (u32 i = 0; i < count; i++) {
+        u8 *reqp = vgpu.big + offs[i];
+        u8 *respp = vgpu.big + vgpu.big_resp_off + i * 64u;
+        struct virtio_gpu_ctrl_hdr *h;
+        u64 fence;
+
+        memcpy(reqp, reqs[i], lens[i]);
+        h = (struct virtio_gpu_ctrl_hdr *)reqp;
+        fence = ++vgpu.next_fence;
+        if (!fence)
+            fence = ++vgpu.next_fence;
+        h->flags |= 1u;
+        h->fence_id = fence;
+        fences[i] = fence;
+        memset(respp, 0, 64);
+        desc[i * 2].addr = vgpu.big_phys + offs[i];
+        desc[i * 2].len = lens[i];
+        desc[i * 2].flags = VIRTQ_DESC_F_NEXT;
+        desc[i * 2].next = (u16)(i * 2 + 1);
+        desc[i * 2 + 1].addr = vgpu.big_phys + vgpu.big_resp_off + i * 64u;
+        desc[i * 2 + 1].len = 64;
+        desc[i * 2 + 1].flags = VIRTQ_DESC_F_WRITE;
+        desc[i * 2 + 1].next = 0;
+    }
+    start = avail->idx;
+    for (u32 i = 0; i < count; i++) {
+        slot = (u16)((start + i) % vgpu.qsize);
+        avail->ring[slot] = (u16)(i * 2);
+    }
+    __sync_synchronize();
+    target = (u16)(start + count);
+    avail->idx = target;
+    __sync_synchronize();
+    vg_w16(vgpu.notify, vgpu.notify_off, 0);
+    vgpu.async_dirty = false;
+    {
+        u64 t = time_uptime_ms();
+
+        while (!vgpu_ring_reached(*(volatile u16 *)&used->idx, target)) {
+            if (time_uptime_ms() - t >= 10000) {
+                pr_info("[gpu] 3d batch=%u timeout avail=%u used=%u\n",
+                        (unsigned)count, (unsigned)avail->idx,
+                        (unsigned)used->idx);
+                ret = -ETIMEDOUT;
+                break;
+            }
+            cpu_relax();
+        }
+    }
+    if (!ret) {
+        __sync_synchronize();
+        for (u32 i = 0; i < count; i++) {
+            volatile struct virtio_gpu_ctrl_hdr *rh =
+                (volatile struct virtio_gpu_ctrl_hdr *)
+                    (vgpu.big + vgpu.big_resp_off + i * 64u);
+
+            if (rh->type != expect ||
+                ((rh->flags & 1u) && rh->fence_id != fences[i])) {
+                pr_info("[gpu] 3d batch[%u] expect=%x got=%x fence=%llu/%llu\n",
+                        (unsigned)i, (unsigned)expect, (unsigned)rh->type,
+                        (unsigned long long)rh->fence_id,
+                        (unsigned long long)fences[i]);
+                ret = -EIO;
+                break;
+            }
+        }
+    }
+    spin_unlock_irqrestore(&vgpu.lock, flags);
+    return ret;
+}
+
+int vgpu3d_submit(const void *req, u32 req_len, u32 expect, void *resp,
+                  u32 resp_cap, u32 *resp_len_out)
+{
+    u64 flags = spin_lock_irqsave(&vgpu.lock);
+    int ret = vgpu3d_submit_locked(req, req_len, NULL, 0, true, expect, resp,
+                                   resp_cap, resp_len_out);
+
+    spin_unlock_irqrestore(&vgpu.lock, flags);
+    return ret;
+}
+
+int vgpu3d_submit_user(const void *req, u32 req_len, const void *user_tail,
+                       u32 tail_len, u32 expect)
+{
+    u64 flags = spin_lock_irqsave(&vgpu.lock);
+    int ret = vgpu3d_submit_locked(req, req_len, user_tail, tail_len, true, expect,
+                                   NULL, 0, NULL);
+
+    spin_unlock_irqrestore(&vgpu.lock, flags);
+    return ret;
+}
+
+int vgpu3d_submit_user_nofence(const void *req, u32 req_len,
+                               const void *user_tail, u32 tail_len, u32 expect)
+{
+    u64 flags = spin_lock_irqsave(&vgpu.lock);
+    int ret = vgpu3d_submit_locked(req, req_len, user_tail, tail_len, false,
+                                   expect, NULL, 0, NULL);
+
+    spin_unlock_irqrestore(&vgpu.lock, flags);
+    return ret;
+}
+
+u32 vgpu3d_max_request(void)
+{
+    return vgpu.big_resp_off > 128u ? vgpu.big_resp_off - 128u : 0;
+}
+
+int vgpu3d_available(void)
+{
+    return vgpu.active && vgpu.big != NULL;
 }
 
 static int vgpu_transfer_locked(u32 x, u32 y, u32 w, u32 h)
@@ -1097,6 +1648,10 @@ int gpu_virtio_probe(struct gpu_device *gpu)
             gpu->virgl_capset_size = virgl_size;
             pr_info("[gpu] virtio-gpu virgl=1 capset_version=%u capset_size=%u\n",
                     (unsigned)virgl_version, (unsigned)virgl_size);
+            if (vgpu_big_prepare() != 0)
+                pr_warn("[gpu] virtio-gpu 3d dma buffer allocation failed\n");
+            if (vgpu_async_prepare() != 0)
+                pr_warn("[gpu] virtio-gpu async exec pool allocation failed\n");
         } else {
             pr_warn("[gpu] virtio-gpu virgl offered but 3D probe failed\n");
         }
