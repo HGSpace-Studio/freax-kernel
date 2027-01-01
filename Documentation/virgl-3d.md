@@ -96,8 +96,9 @@ python3 tests/virgl_3d.py      # VirGL 探测、/dev/dri、sysfs、/proc/gpu、A
 python3 tests/virtio_gpu_fb.py # VirtIO GPU 2D 扫描输出与桌面截图
 python3 tests/gpu_probe.py     # 现代 VirtIO GPU 控制队列
 # Minecraft 26.1 VirGL 世界实测（本地 Minecraft 数据盘存在时运行）：
-python3 tests/mc_virgl.py --wait 150
-# 需要校验帧率时加 --min-fps 55（宿主空闲时目标为 60fps）
+python3 tests/mc_virgl.py
+# 默认 --wait 150 --linger 60；需要校验帧率时加 --min-fps 60
+# （宿主空闲时目标为 60fps）
 ```
 
 `tests/virgl_3d.py` 期望输出：
@@ -126,8 +127,8 @@ tests/virgl_egl_probe.c -ldl` 生成，放入测试盘根目录，挂载到 `/mn
 放大）：
 
 ```text
-python3 tests/mc_virgl.py --wait 130 --min-fps 60
-mc-virgl: PASS virgl=1 joined=1 world_fps_max=118.5 steady_min=78.6 ...
+python3 tests/mc_virgl.py --min-fps 60
+mc-virgl: PASS virgl=1 joined=1 world_fps_max=118.5 steady_min=78.6 avg=37.7 samples=139
 ```
 
 进入世界后的稳态 60 帧采样窗口持续在约 78–118 fps（超过 60fps 目标）；
