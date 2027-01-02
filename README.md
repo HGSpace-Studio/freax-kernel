@@ -41,18 +41,16 @@ Freax 内核源码仓库：自研 x86_64 宏内核（调度、SMP、内存管理
 
 ## 构建
 
-需要 Python 3、GNU Make、NASM 和 `x86_64-elf` 交叉工具链。默认工具链前缀为
+内核 ELF 构建需要 Python 3、GNU Make 和 `x86_64-elf` 交叉工具链。默认工具链前缀为
 `~/.local/x86_64-elf/bin/x86_64-elf-`。
 
 ```sh
 make defconfig
-make -j"$(nproc)"                  # 完整镜像与内核
-make build/freax.elf -j"$(nproc)"  # 只构建内核 ELF
+make -j"$(nproc)" build/freax.elf  # 只构建内核 ELF
 make check                         # 静态检查，不启动内核
 ```
 
-安装 xmake 后也可使用 `xmake`、`xmake check` 等对应入口；Make 仍是底层构建实现。
-完整工具依赖、测试的 QEMU 启动边界和 Git 工作流见
+完整镜像构建还需要 NASM、clang、lld-link 和镜像工具。当前源码树缺少 `bootloader/` 目录，所以 `make all` 不能完成镜像构建；xmake 默认目标仅尝试构建内核 ELF。安装 xmake 后也可使用 `xmake kernel`、`xmake check` 等入口；Make 仍是底层构建实现。测试的 QEMU 启动边界和 Git 工作流见
 [构建与检查指南](Documentation/build-and-test.md)。架构介绍见
 [架构概览](Documentation/00-architecture.md)，提交流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 

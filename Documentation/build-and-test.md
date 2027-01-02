@@ -1,21 +1,21 @@
 # 构建与检查
 
-GNU Make 是当前权威构建入口，负责 C、C++、汇编、UEFI/BIOS 引导器和系统镜像。`tools/fxgen.py` 生成的 Ninja 图还没纳入所有 C++ 源文件。根目录的 `xmake.lua` 只转调 Make，不维护另一套编译图。
+GNU Make 是当前权威构建入口，负责 C、C++、汇编、UEFI/BIOS 引导器和系统镜像。`tools/fxgen.py` 生成的 Ninja 图还没纳入所有 C++ 源文件。根目录的 `xmake.lua` 只转调 Make，不维护另一套编译图。当前检出中没有 `bootloader/` 目录，因此完整镜像目标尚不能工作；重新克隆/更新到包含该目录的版本后再尝试完整构建。
 
 ## 宿主依赖
 
-基础构建需要 Python 3、GNU Make、NASM，以及 `x86_64-elf` GCC/binutils 交叉工具链。默认工具链前缀为 `$HOME/.local/x86_64-elf/bin/x86_64-elf-`，可用 `CROSS=/path/to/x86_64-elf-` 覆盖。完整镜像还需要 `clang`、`lld-link`、`mkfs.fat`、`mcopy` 等构建工具；QEMU/OVMF 只在启动集成测试时需要。
+内核 ELF 构建需要 Python 3、GNU Make 和 `x86_64-elf` GCC/binutils 交叉工具链。默认工具链前缀为 `$HOME/.local/x86_64-elf/bin/x86_64-elf-`，可用 `CROSS=/path/to/x86_64-elf-` 覆盖。完整镜像还需要 NASM、`clang`、`lld-link`、`mkfs.fat`、`mcopy` 等构建工具；QEMU/OVMF 只在启动集成测试时需要。
 
 ## 配置与构建
 
 ```sh
 make defconfig
-make -j"$(nproc)"              # 构建内核、引导器和 freax.img
-make build/freax.elf -j"$(nproc)" # 只构建内核 ELF
+make -j"$(nproc)"                   # 构建内核、引导器和 freax.img
+make -j"$(nproc)" build/freax.elf   # 只构建内核 ELF
 make check                     # 运行静态规则检查，不启动内核
 ```
 
-若安装了 xmake，可使用对应封装：
+若安装了 xmake，可使用对应封装。默认任务会把主机构建核心数作为 Make 的并行度；任务不支持读取 xmake 的 `-j` 设置。
 
 ```sh
 xmake defconfig
