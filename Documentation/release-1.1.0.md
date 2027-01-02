@@ -73,3 +73,16 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
 - 配音：zh-CN-XiaoxiaoNeural（中文神经语音，EQ/压缩）；中英双语硬字幕；配乐 TheFatRat, NEFFEX – Back One Day (Outro Song)。
 - 发布：B站 BV1B3mMz9EGp；`dist/freax-1.1.0-release-1080p30.mp4`、`dist/freax-1.1.0-release-cover.png`、`dist/freax-1.1.0-release-publish.txt`。
 - 全片只介绍 Freax，不包含其他系统或工作室。
+
+## 2027-01-02：默认壁纸重做为 2D 极简色块 Colorfield
+
+- 替换原 3D Aurora 玻璃/金属环默认壁纸为纯 2D 平面几何色块 **Colorfield**（1920×1200，约 22 KB PNG）：
+  墨蓝留白 + 暖骨白 / 板岩蓝 / 深青 + 陶土红圆与珊瑚色方块；无渐变、阴影、光照、3D 或文字。
+- `tools/make_default_wallpaper.py` 改为 2× 超采样扁平生成器，输出 `assets/wallpapers/freax-colorfield-1.1.0.png`；
+  `tools/mkimage.py` 将壁纸装入 `/usr/share/wallpapers/freax-colorfield.png`，并作为
+  `/home/root/Pictures/Freax-Signal.png` 样本；`usr/desktop.c` 默认加载路径与壁纸选择器 01 号缩略图配色同步更新；
+  `demo/desktop-1.1.0/` 使用新壁纸并更新实机截图。
+- 验证：`tests/desktop_cleanup.py` PASS、`tests/icons_ui.py` PASS（desktop=1 files=1 start=1 calc=1）、
+  `tests/desktop_hover.py` PASS（launch=0.74s menu=0.01s cursor=1 close=1）；实机截屏
+  `artifacts/desktop-clean/desktop.png`。
+- 镜像：`freax.img` MD5 `2379e853` / SHA-256 `13b15e58…`；`freax-tty.img` MD5 `69db5485` / SHA-256 `e76f483e…`。
