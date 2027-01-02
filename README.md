@@ -41,19 +41,24 @@ Freax 内核源码仓库：自研 x86_64 宏内核（调度、SMP、内存管理
   右键菜单多层玻璃与图标芯片美化；
   交互式演示见 `demo/desktop-1.1.0/index.html`。
 
-## 构建内核
+## 构建
+
+内核 ELF 构建需要 Python 3、GNU Make 和 `x86_64-elf` 交叉工具链。默认工具链前缀为
+`~/.local/x86_64-elf/bin/x86_64-elf-`。
 
 ```sh
 make defconfig
-make build/freax.elf -j"$(nproc)"
+make -j"$(nproc)" build/freax.elf  # 只构建内核 ELF
+make check                         # 静态检查，不启动内核
 ```
 
-依赖交叉编译器 `x86_64-elf-gcc`（默认路径 `~/.local/x86_64-elf/bin/`）与 Python 3。
-
+完整镜像构建还需要 NASM、clang、lld-link 和镜像工具。当前源码树缺少 `bootloader/` 目录，所以 `make all` 不能完成镜像构建；xmake 默认目标仅尝试构建内核 ELF。安装 xmake 后也可使用 `xmake kernel`、`xmake check` 等入口；Make 仍是底层构建实现。测试的 QEMU 启动边界和 Git 工作流见
+[构建与检查指南](Documentation/build-and-test.md)。架构介绍见
+[架构概览](Documentation/00-architecture.md)，提交流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## License
 
-Both the freax-kernel repository and the full-system repository are released
-under the **MIT License**. See [LICENSE](LICENSE) for the full terms.
+The freax-kernel repository and the full-system repository are released under the MIT License. See
+[LICENSE](LICENSE) for the full terms.
 Third-party components under `third_party/` remain governed by their own
 licenses and notices; their LICENSE/NOTICE files are preserved.
