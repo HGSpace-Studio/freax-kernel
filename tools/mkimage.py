@@ -1301,9 +1301,9 @@ def main():
         if os.path.isfile(nss_src):
             bins += ["--bin", "usr/lib/" + nss_name + "=" + nss_src]
     wallpaper_png = os.path.join(ROOT, "assets", "wallpapers",
-                                 "freax-colorfield-1.1.0.png")
+                                 "freax-starlight-1.1.0.png")
     if os.path.isfile(wallpaper_png):
-        bins += ["--bin", "usr/share/wallpapers/freax-colorfield.png=" +
+        bins += ["--bin", "usr/share/wallpapers/freax-starlight.png=" +
                  wallpaper_png]
     run(["python3", os.path.join(ROOT, "tools", "mkcpio.py"), "-o", cpio] + bins + links)
     run(["mcopy", "-i", fat, cpio, "::/freax/initramfs.cpio"])
@@ -1375,7 +1375,7 @@ def main():
     run(["debugfs", "-w", "-R",
          "write %s /root/Documents/welcome.txt" % welcome, home])
     sample_png = os.path.join(ROOT, "assets", "wallpapers",
-                              "freax-colorfield-1.1.0.png")
+                              "freax-starlight-1.1.0.png")
     if os.path.isfile(sample_png):
         run(["debugfs", "-w", "-R",
              "write %s /root/Pictures/Freax-Signal.png" % sample_png, home])

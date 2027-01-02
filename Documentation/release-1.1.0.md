@@ -101,3 +101,10 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
 - **Demo 同步**：`demo/desktop-1.1.0/index.html` 更新为 Stardust Bar / Launchpad 色块磁贴 / 圆角按钮 / 实时 Pulse 页脚与 Freax 标志壁纸，并刷新实机截图。
 - **验证**：`desktop_cleanup` PASS、`icons_ui` PASS（desktop=1 files=1 start=1 calc=1）、`desktop_hover` PASS（0.70s menu=0.01s cursor=1 close=1）、`desktop_brand` PASS、`desktop_menu` PASS、`minimize_anim` PASS、`error_sound` PASS、`desktop_recovery` PASS、`boot_chime` PASS、`desktop_render_flood` PASS、`desktop_style` PASS；实机截图 `artifacts/stardust-shell/*.png`。
 - 镜像：`freax.img` MD5 `7aed9aa8` / SHA-256 `e1939201e1eaf3c84e80b9a04ee60e47369922c95394ddbf966426f95b361399`；`freax-tty.img` MD5 `c7b93265` / SHA-256 `df9743b59d530df23757b0b956348ac01983ac923f57454d36d7a5e41ab52fae`。
+
+## 2027-01-02：Freax Starlight 蓝光射线壁纸
+
+- 默认壁纸更换为 **Freax Starlight**（1920×1200，约 498 KB PNG）：深靛蓝到钴蓝渐变底色，多束左下至右上的青白/蓝色光轨与暗色光带、暗角；右下角为官方 Freax F+半 X 标志、FREAX 字标（X 珊瑚红）、FREE · FREAK · X 副标及渐隐倒影；无 3D 物体。
+- `tools/make_default_wallpaper.py` 改为纯 numpy/PIL 生成 `assets/wallpapers/freax-starlight-1.1.0.png`；`tools/mkimage.py` 装入 `/usr/share/wallpapers/freax-starlight.png` 并作为 `/home/root/Pictures/Freax-Signal.png` 样本；`usr/desktop.c` 默认加载路径与壁纸选择器 01 号缩略图配色更新；Demo 与实机截图同步。
+- 验证：`desktop_cleanup` PASS、`icons_ui` PASS（desktop=1 files=1 start=1 calc=1）、`desktop_hover` PASS（launch=0.70s menu=0.01s cursor=1 close=1）、`minimize_anim` PASS、`error_sound` PASS。
+- 镜像：`freax.img` MD5 `159640af` / SHA-256 `7c02358f5009b340f8c7459bebe06a17120dbbca15b5c775a17e3992feb31e1c`；`freax-tty.img` MD5 `f77c0c72` / SHA-256 `983d5995e7b5fcc8f0f0567e052a6cc8897575ebe2f12981e68cf4d49878db52`。
