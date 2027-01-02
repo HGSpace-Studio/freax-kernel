@@ -224,10 +224,6 @@ static void smp_tlb_shootdown(u32 kind, u64 va, u64 pa, u32 pages, u64 pml4)
     u64 online = __atomic_load_n(&cpus_online_mask, __ATOMIC_ACQUIRE);
     u64 generation;
 
-    /* Publish the request fields before advancing the generation so an AP
-     * waking from a delayed/old IPI cannot ack the new generation while
-     * applying half-updated state.  A stale IPI only acks the generation it
-     * observed; the initiator will re-broadcast for the new one. */
     tlb_kind = kind;
     tlb_va = va;
     tlb_pa = pa;

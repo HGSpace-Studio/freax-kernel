@@ -139,8 +139,6 @@ static void ahci_port_start(struct ahci_port *p)
     wr(p->regs, PORT_CMD, rd(p->regs, PORT_CMD) | CMD_ST);
 }
 
-/* SATA COMRESET plus DET/DRDY settle.  QEMU hands over ready ports directly,
- * VirtualBox needs a reset before the first IDENTIFY on AHCI SATA disks. */
 static int ahci_port_reset(struct ahci_port *p)
 {
     u32 sctl = rd(p->regs, PORT_SCTL);

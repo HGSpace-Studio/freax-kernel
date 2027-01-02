@@ -46,7 +46,6 @@ def main():
         vals = []
         for r, g, b, a in img.getdata():
             vals.append(((a << 24) | (r << 16) | (g << 8) | b) & 0xFFFFFFFF)
-        lines.append("/* %s: %s */" % (name, svg))
         lines.append("{")
         for i in range(0, len(vals), 8):
             lines.append(",".join("0x%08x" % v for v in vals[i:i + 8]) + ",")

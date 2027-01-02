@@ -61,8 +61,6 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
   Intel 8260 完整扫描/关联/WPA2/数据面驱动保留。
 - **稳定性**：修复 TLB shootdown 发布/确认竞态（先写入请求字段并发布，再递增 generation；
   AP 先取 generation 再应用并仅确认该代）；创建 Mesa 着色器缓存目录并限制路径解析失败日志刷屏。
-- **对比报告**：新增 `Documentation/studio-comparison.md`，对比 Freax / XJ380 / NAOS(Aether)
-  的架构、驱动、桌面、Linux 兼容、无线、虚拟化与可验证性，列出缺陷与后续路线。
 - **最终镜像**：`freax.img 3a013323` / `freax-tty.img cc24abf5`；回归
   `desktop_cleanup`、`icons_ui`、`virgl_3d`、`wifi_hw`、`tlb_shootdown`（240 次 shootdown/4 CPU）PASS。
 
