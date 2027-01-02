@@ -137,3 +137,10 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
 - Demo 与实机截图同步更新。
 - 验证：`minimize_anim`、`desktop_mouse_gui`、`desktop_top_shell`、`desktop_resize`、`desktop_x11`、`linux_x11`、`render_smooth` PASS；新增 `tests/desktop_top_shell.py` 门禁保留。
 - 镜像：`freax.img` MD5 `b89304ab` / SHA-256 `d2e6e7bf7a7c8864f9d18f42a2e60186abbc9dffdc40677d0b0657023ab306f7`；`freax-tty.img` MD5 `af430a54` / SHA-256 `071c0179f8a91baa7a2b7e26d60ac80bc38622a166a09e09242634b6cd55de5a`。
+
+## 2027-01-02：桌面图标网格下移到顶部控制栏下方
+
+- 桌面图标网格起始 Y 从 12 调整到顶部控制栏底部下方（`MB_Y + MB_H + 10`），并限制拖动/恢复位置不得高于该线；列内行距从 86 收紧到 82，保证 1920×1200 下 13 个快捷方式仍完整排在单列内不换行。
+- 交互 Demo 同步图标网格起点、行距与拖动下限；实机截图与 Demo 截图刷新。
+- 验证：`desktop_cleanup`、`icons_ui`（desktop=1 files=1 start=1 calc=1）、`desktop_top_shell`（top=1 drawer=1 autohide=1 dock=1 menu=1）PASS。
+- 镜像：`freax.img` MD5 `07728630` / SHA-256 `dd84bba2782ab77ea765685f99bd748c3248e3200a8d54c06454a9a532e14b23`；`freax-tty.img` MD5 `c8411bb4` / SHA-256 `6b36d9d80248d70a5ac63baa7c871bc660e80d84cd852b25af3ecb5d12e150c8`。
