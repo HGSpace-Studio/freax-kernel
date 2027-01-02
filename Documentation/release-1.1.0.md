@@ -108,3 +108,15 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
 - `tools/make_default_wallpaper.py` 改为纯 numpy/PIL 生成 `assets/wallpapers/freax-starlight-1.1.0.png`；`tools/mkimage.py` 装入 `/usr/share/wallpapers/freax-starlight.png` 并作为 `/home/root/Pictures/Freax-Signal.png` 样本；`usr/desktop.c` 默认加载路径与壁纸选择器 01 号缩略图配色更新；Demo 与实机截图同步。
 - 验证：`desktop_cleanup` PASS、`icons_ui` PASS（desktop=1 files=1 start=1 calc=1）、`desktop_hover` PASS（launch=0.70s menu=0.01s cursor=1 close=1）、`minimize_anim` PASS、`error_sound` PASS。
 - 镜像：`freax.img` MD5 `159640af` / SHA-256 `7c02358f5009b340f8c7459bebe06a17120dbbca15b5c775a17e3992feb31e1c`；`freax-tty.img` MD5 `f77c0c72` / SHA-256 `983d5995e7b5fcc8f0f0567e052a6cc8897575ebe2f12981e68cf4d49878db52`。
+
+## 2027-01-02：浅色玻璃桌面（Mac + Windows 风味）
+
+- 参考现代蓝色光轨玻璃桌面美术，Freax 桌面整体升级为浅色半透明玻璃风格（界面仅保留 Freax 品牌）：
+  - **顶部玻璃菜单栏**：居中悬浮淡紫玻璃条，Freax 标志 + 文件/设置/终端/进程/关于（可点击打开 Files、Settings、Terminal、Task Manager 与 System Information），右侧实时显示 CPU 核数、内存占用百分比、NET ON/OFF 与时钟。
+  - **底部斜切玻璃程序坞**：淡紫玻璃条右端斜切；左侧蓝色斜切 Freax 启动按钮；白色玻璃应用槽 + 蓝环焦点 + 运行/最小化状态点；右侧 Wi-Fi/音量与输入法胶囊；最小化动画目标同步新槽位。
+  - **浅色玻璃开始菜单**：半透明淡紫玻璃面板与珊瑚脊柱；Freax 徽标标题带、搜索胶囊；浅蓝/浅紫应用磁贴与深蓝“所有应用”磁贴；快速访问、实时 Stardust Pulse 蓝卡；所有子页面、设置行与壁纸选择器改为浅色主题。
+  - **窗口 chrome**：左置红黄绿三色交通灯（左关闭/中最小化/右最大化）、浅色玻璃标题栏、蓝色焦点边与 18px 圆角；FX11/X11 客户端统一下移至顶部菜单栏下方（`XCLIENT_TOP=96`，最大化尺寸 1888×1024）。
+  - **浮层统一**：右键菜单、快速设置、运行框、任务概览与启动浮层改为浅色玻璃 + 深蓝/珊瑚强调。
+- **Demo 同步**：`demo/desktop-1.1.0/index.html` 更新顶部菜单栏、斜切程序坞、浅色开始菜单与三色窗口按钮；实机截图刷新至 `artifacts/shell-1.1.0/` 与 `demo/desktop-1.1.0/screenshots/`。
+- **验证**：`desktop_cleanup`、`icons_ui`、`desktop_mouse_gui`、`desktop_hover`、`desktop_brand`、`desktop_menu`、`minimize_anim`、`error_sound`、`desktop_recovery`、`desktop_render_flood`、`desktop_style`、`desktop_files_ui`、`desktop_resize`、`desktop_desktop_fs`、`desktop_wifi_flyout`、`fxnotes_mouse`、`terminal_ime`、`desktop_x11`、`linux_x11`、`render_smooth` PASS。
+- **镜像**：`freax.img` MD5 `da5376d1` / SHA-256 `e20aec299999a9f41d9400c1217c17caffe8c23636de42b6ba139479d975dc8b`；`freax-tty.img` MD5 `6533dbec` / SHA-256 `3fc99c797f04a3dcbf854f3ab8442f316077592a1e8849519483451412d399cf`。
