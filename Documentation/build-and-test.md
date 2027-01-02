@@ -39,10 +39,11 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 
 ## Git 工作流
 
-- `main` 保持可发布；从更新后的 `main` 建立 `feature/<topic>`、`fix/<topic>` 或 `docs/<topic>` 分支。
+- GitFlow 将 `main` 留作发布分支，`develop` 作为集成分支；`feature/<topic>`、`fix/<topic>` 和 `docs/<topic>` 从 `develop` 分出并回到 `develop`。
+- 发布准备使用 `release/<version>`，紧急生产修复使用从 `main` 分出的 `hotfix/<topic>`；按维护者的发布流程将 hotfix 同步回 `develop`。
+- 当前远端只有 `main`。在维护者建立 `develop` 前，贡献分支从更新后的 `main` 出发，并向 `main` 开 PR；不要自行假设 `develop` 已存在。
 - 提交采用 Conventional Commits，例如 `fix(net): bound overlapped TCP receive data`、`docs: clarify the supported build workflow`。
 - 每个提交聚焦一类改动。提交前检查 `git diff --check`、`git status` 和暂存区内容；不要把生成的镜像、私钥或日志加入版本控制。
-- 通过 Pull Request 合并到 `main`。完成评审后按仓库维护策略选择 squash 或保留提交，不在 feature 分支直接改写别人的历史。
 
 ## ABI 与架构资料
 

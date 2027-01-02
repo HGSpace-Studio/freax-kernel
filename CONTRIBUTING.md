@@ -6,7 +6,8 @@ Use a focused branch and pull request for each change. Keep the patch small enou
 
 1. Read [the build guide](Documentation/build-and-test.md) and the relevant subsystem notes.
 2. Check the current source and ABI definitions before changing interfaces.
-3. Start from an up-to-date `main` branch and use `feature/<topic>`, `fix/<topic>`, or `docs/<topic>` for the work branch.
+3. Use `develop` as the GitFlow integration branch when it exists. This repository currently has only `main`, so branch from an up-to-date `main` until maintainers create `develop`.
+4. Name work branches `feature/<topic>`, `fix/<topic>`, or `docs/<topic>` and open a pull request against the active integration branch.
 
 ## Local checks
 
