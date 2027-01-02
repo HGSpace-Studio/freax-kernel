@@ -144,3 +144,13 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
 - 交互 Demo 同步图标网格起点、行距与拖动下限；实机截图与 Demo 截图刷新。
 - 验证：`desktop_cleanup`、`icons_ui`（desktop=1 files=1 start=1 calc=1）、`desktop_top_shell`（top=1 drawer=1 autohide=1 dock=1 menu=1）PASS。
 - 镜像：`freax.img` MD5 `07728630` / SHA-256 `dd84bba2782ab77ea765685f99bd748c3248e3200a8d54c06454a9a532e14b23`；`freax-tty.img` MD5 `c8411bb4` / SHA-256 `6b36d9d80248d70a5ac63baa7c871bc660e80d84cd852b25af3ecb5d12e150c8`。
+
+## 2027-01-02：FreaxOffice 2.0 办公套件能力升级
+
+- **定位**：不宣称一夜达到 LibreOffice 三十年积累的全部能力（完整 ODF/OOXML 规范、图表/图片/批注/修订、拼写检查、宏、协作与扩展体系仍属于后续路线）；本次把 FreaxOffice 提升到“日常办公三件套核心可用级”：Writer / Calc / Impress 具有统一的 Ribbon UI、常用编辑操作、原生 OOXML 读写与 HTML 导出。
+- **UI**：统一 4 标签 Fluent Ribbon（文件/开始/插入/视图），分组提供保存、导出 HTML、编辑/完成、标题、项目符号、对齐、撤销/重做、剪贴板、行列操作、工作表管理、页码与缩放；状态栏显示页数、缩放、字符数/单元格/幻灯片信息。
+- **Writer**：解析并保存 DOCX 段落对齐（`w:jc`）与项目符号（`w:numPr`，保存附带 `word/numbering.xml` 与关系文件）；渲染支持居中/右对齐与项目符号；编辑源支持 `#` 标题、`- ` 列表、`[c] ` 居中、`[r] ` 右对齐并通过工具栏切换；状态栏实时统计字符数。
+- **Calc**：新增 4 级撤销/重做（快照当前工作簿状态，Ctrl+Z/Ctrl+Y）、单元格复制/剪切/粘贴（Ctrl+C/X/V）、插入行/删除行、新建/删除工作表、Delete 清除单元格；保留固定点公式引擎（SUM/AVERAGE/MAX/MIN/COUNT/IF 与四则运算）与 XLSX/CSV 读写。
+- **Impress**：保留幻灯片缩略图/编辑/PPTX 原包往返；放映新增 B 黑屏、W 白屏、Home/End 首尾页与状态提示。
+- **互操作**：新增“导出 HTML”（Ctrl+E 或 `--export-html <out>`），Writer 输出标题/段落/对齐/列表，Calc 输出全部工作表表格，Impress 输出分节幻灯片；新增 `tests/office_export.py` 验证三格式导出；既有 `fxoffice_window`、`office_formula`、`productivity_apps`（含 DOCX/XLSX/PPTX 往返）全部 PASS。
+- **镜像**：`freax.img` MD5 `e3fb3440` / SHA-256 `767094a846949475b823db47882d11d6b75f797da7d8dd8b464eca5fa756de2a`；`freax-tty.img` MD5 `e4dd568c` / SHA-256 `d6c3d4f42f6ea68be536d5719964cf6ecd9955d9c708f2fe2222a7b90d559818`。
