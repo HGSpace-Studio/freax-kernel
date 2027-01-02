@@ -93,3 +93,13 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
 - **错误提示音**：新增原创下行双音钟声（E5→C5，16-bit 立体声 22.05 kHz，0.72 s，约 0.46 FS 峰值），由 `tools/gen_error_sound.py` 生成 `usr/lib/sounds_error.c`，不复制任何厂商录音；应用崩溃、黑屏恢复屏与联网失败提示时经短生命周期子进程异步提交音频队列（900 ms 去抖），启动/关机提示音保持不变。
 - **验证**：`tests/minimize_anim.py` PASS（files=1 calc=1 animated=1，含中间缩放帧与最终桌面差分）；`tests/error_sound.py` PASS（markers=1 t=2.62s dur=0.69s peak=15072 E5/C5=4127/4015）；`desktop_recovery`、`boot_chime`、`desktop_cleanup`、`desktop_hover`、`icons_ui`、`desktop_render_flood` PASS。
 - 镜像：`freax.img` MD5 `66574602` / SHA-256 `ebf6d0d53a5c7753e044bdb7866fd4475de814553dd50ca21a2c2357b887e93c`；`freax-tty.img` MD5 `761693ee` / SHA-256 `057bb46c64ed47dfafc602df5f785b3244565b7f505d2a7cd4cf2cdc6c2c7455`。
+
+## 2027-01-02：Stardust Shell 桌面辨识度与 Freax 标志壁纸
+
+- **默认壁纸**：升级为 **Freax 标志 Colorfield**（1920×1200，约 54 KB PNG）——墨色 `#11161F` 承托官方 Freax F+半 X 标志与 FREAX 字标，右侧保留暖骨白 / 板岩蓝 / 深青 / 陶土红圆 / 珊瑚方块的纯平 2D 色块；无 3D、渐变、阴影或版本号。`tools/make_default_wallpaper.py` 合成 `assets/branding/freax-lockup-stacked-1024.png`，输出 `assets/wallpapers/freax-colorfield-1.1.0.png`，仍装入 `/usr/share/wallpapers/freax-colorfield.png`。
+- **Stardust Bar 任务栏**：改为纤细全宽墨色栏（不再使用悬浮长条与居中字标）：左侧珊瑚缺口、方形 Freax 启动按钮 + 星芒、骨白活动应用胶囊、珊瑚/青色/灰色指示条、无边框 Wi-Fi/音量图标、紧凑输入法芯片、右对齐时间/日期与星芒。
+- **Stardust Launchpad 开始菜单**：珊瑚脊柱 + 墨色标题带；已固定磁贴改为与壁纸呼应的色块马赛克（骨白/墨/深青/陶土/板岩/沙金）+ 右上星芒印章 + 珊瑚选中环；右下新增实时 **Stardust Pulse** 卡片（`FX_sysinfo` 读取 CPU 数、内存占用与运行时间）；快速访问/电源列表重绘。修复开始菜单关闭后未整屏重绘导致菜单残留的问题（`start_close`/`start_activate` 触发全屏重绘）。
+- **窗口与面板**：内置窗口与 FX11/X11 客户端统一为 18px 圆角、18px 墨色标题带、左侧珊瑚脊柱与三枚圆形按钮（关闭为珊瑚红）；右键菜单、图标/任务栏菜单增加珊瑚脊柱与圆角高亮；快速设置、运行框、任务概览与启动浮层统一配色与圆角。
+- **Demo 同步**：`demo/desktop-1.1.0/index.html` 更新为 Stardust Bar / Launchpad 色块磁贴 / 圆角按钮 / 实时 Pulse 页脚与 Freax 标志壁纸，并刷新实机截图。
+- **验证**：`desktop_cleanup` PASS、`icons_ui` PASS（desktop=1 files=1 start=1 calc=1）、`desktop_hover` PASS（0.70s menu=0.01s cursor=1 close=1）、`desktop_brand` PASS、`desktop_menu` PASS、`minimize_anim` PASS、`error_sound` PASS、`desktop_recovery` PASS、`boot_chime` PASS、`desktop_render_flood` PASS、`desktop_style` PASS；实机截图 `artifacts/stardust-shell/*.png`。
+- 镜像：`freax.img` MD5 `7aed9aa8` / SHA-256 `e1939201e1eaf3c84e80b9a04ee60e47369922c95394ddbf966426f95b361399`；`freax-tty.img` MD5 `c7b93265` / SHA-256 `df9743b59d530df23757b0b956348ac01983ac923f57454d36d7a5e41ab52fae`。
