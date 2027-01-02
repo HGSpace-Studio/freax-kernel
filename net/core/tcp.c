@@ -257,10 +257,17 @@ void tcp_input(struct netdev *dev, u32 src, const void *data, usize len)
             u32 drop = c->rcv_nxt - seq;
 
             if (drop < plen) {
-                memcpy(c->rx + c->rx_len, (const u8 *)data + hlen + drop,
-                       plen - drop);
-                c->rx_len += (u32)(plen - drop);
-                c->rcv_nxt += (u32)(plen - drop);
+                usize append = plen - drop;
+                usize space = TCP_RX_MAX - c->rx_len;
+
+                if (append > space)
+                    append = space;
+                if (append) {
+                    memcpy(c->rx + c->rx_len,
+                           (const u8 *)data + hlen + drop, append);
+                    c->rx_len += (u32)append;
+                    c->rcv_nxt += (u32)append;
+                }
             }
         }
         tcp_emit(c, TCP_F_ACK, NULL, 0);
