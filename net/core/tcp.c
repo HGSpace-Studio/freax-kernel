@@ -170,6 +170,7 @@ void tcp_input(struct netdev *dev, u32 src, const void *data, usize len)
     u16 dport;
     u16 hlen;
     usize plen;
+    bool payload_complete;
     u32 seq;
     u32 ack;
     u8 flags;
@@ -189,6 +190,7 @@ void tcp_input(struct netdev *dev, u32 src, const void *data, usize len)
     ack = net_ntohl(tcp->ack);
     flags = tcp->flags;
     plen = len - hlen;
+    payload_complete = plen == 0;
     c = conn_find(src, dport, sport);
     if (!c) {
         struct tcp_conn *l;
@@ -245,14 +247,20 @@ void tcp_input(struct netdev *dev, u32 src, const void *data, usize len)
             c->state = TCP_CLOSED;
     }
     if (plen > 0) {
+        usize received = 0;
+
         if (seq == c->rcv_nxt) {
             usize space = TCP_RX_MAX - c->rx_len;
 
-            if (plen > space)
-                plen = space;
-            memcpy(c->rx + c->rx_len, (const u8 *)data + hlen, plen);
-            c->rx_len += (u32)plen;
-            c->rcv_nxt += (u32)plen;
+            received = plen < space ? plen : space;
+            if (received == plen)
+                payload_complete = true;
+            if (received) {
+                memcpy(c->rx + c->rx_len, (const u8 *)data + hlen,
+                       received);
+                c->rx_len += (u32)received;
+                c->rcv_nxt += (u32)received;
+            }
         } else if (SEQ_LT(seq, c->rcv_nxt)) {
             u32 drop = c->rcv_nxt - seq;
 
@@ -260,24 +268,35 @@ void tcp_input(struct netdev *dev, u32 src, const void *data, usize len)
                 usize append = plen - drop;
                 usize space = TCP_RX_MAX - c->rx_len;
 
-                if (append > space)
-                    append = space;
-                if (append) {
+                received = append < space ? append : space;
+                if (received) {
                     memcpy(c->rx + c->rx_len,
-                           (const u8 *)data + hlen + drop, append);
-                    c->rx_len += (u32)append;
-                    c->rcv_nxt += (u32)append;
+                           (const u8 *)data + hlen + drop, received);
+                    c->rx_len += (u32)received;
+                    c->rcv_nxt += (u32)received;
                 }
+                if (received == append)
+                    payload_complete = true;
+            } else {
+                payload_complete = true;
             }
+        } else {
+            payload_complete = false;
         }
-        tcp_emit(c, TCP_F_ACK, NULL, 0);
+        /* ACK only the contiguous payload retained by the receive buffer. */
+        if (!(flags & TCP_F_FIN))
+            tcp_emit(c, TCP_F_ACK, NULL, 0);
+    } else {
+        payload_complete = true;
     }
     if (flags & TCP_F_FIN) {
-        c->rcv_nxt = seq + plen + 1;
-        c->fin_seen = true;
+        if (payload_complete && seq + (u32)plen == c->rcv_nxt) {
+            c->rcv_nxt++;
+            c->fin_seen = true;
+            if (c->state == TCP_ESTABLISHED)
+                c->state = TCP_CLOSE_WAIT;
+        }
         tcp_emit(c, TCP_F_ACK, NULL, 0);
-        if (c->state == TCP_ESTABLISHED)
-            c->state = TCP_CLOSE_WAIT;
     }
 }
 
