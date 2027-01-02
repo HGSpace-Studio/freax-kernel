@@ -130,3 +130,10 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
 - **交互 Demo**：`demo/desktop-1.1.0/index.html` 同步顶栏开始/九点全部应用下拉、默认隐藏半透明任务栏（贴近底部滑出、仅显示打开应用）、曲线最小化与右键玻璃美化；实机截图刷新到 `artifacts/shell-v3/` 与 `demo/desktop-1.1.0/screenshots/`。
 - **验证**：新增 `tests/desktop_top_shell.py` PASS（top=1 drawer=1 autohide=1 dock=1 menu=1）；`desktop_cleanup`、`icons_ui`、`desktop_mouse_gui`、`desktop_hover`、`desktop_brand`、`desktop_resize`、`minimize_anim`、`desktop_menu`、`desktop_render_flood`、`desktop_desktop_fs`、`desktop_wifi_flyout`、`fxnotes_mouse`、`desktop_x11`、`linux_x11`、`render_smooth`、`error_sound` PASS。
 - **镜像**：`freax.img` MD5 `3bbb5d1c` / SHA-256 `419eb620a6bec5239d8fd4f65a1fda45414774af47a0f95dc0b27c2a437f660d`；`freax-tty.img` MD5 `fe09af2f` / SHA-256 `85e4e6385df1d7e67c85680c4f5527dfab46e9f3af09703253da8f2b936415f2`。
+
+## 2027-01-02：窗口控制键改回 Windows 三大金刚键
+
+- 取消左置红黄绿交通灯，内置窗口与 FX11/X11 客户端统一改为右上角 Windows 风格最小化（—）/最大化（□）/关闭（✕）三键：36×30 圆角透明按钮，悬停白色高亮/蓝色图标，关闭悬停红底白字；标题栏图标与标题回到左侧并带按钮区裁剪，保留浅色玻璃标题栏、18px 圆角与蓝色焦点边。
+- Demo 与实机截图同步更新。
+- 验证：`minimize_anim`、`desktop_mouse_gui`、`desktop_top_shell`、`desktop_resize`、`desktop_x11`、`linux_x11`、`render_smooth` PASS；新增 `tests/desktop_top_shell.py` 门禁保留。
+- 镜像：`freax.img` MD5 `b89304ab` / SHA-256 `d2e6e7bf7a7c8864f9d18f42a2e60186abbc9dffdc40677d0b0657023ab306f7`；`freax-tty.img` MD5 `af430a54` / SHA-256 `071c0179f8a91baa7a2b7e26d60ac80bc38622a166a09e09242634b6cd55de5a`。
