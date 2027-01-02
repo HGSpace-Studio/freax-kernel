@@ -65,3 +65,11 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
   的架构、驱动、桌面、Linux 兼容、无线、虚拟化与可验证性，列出缺陷与后续路线。
 - **最终镜像**：`freax.img 3a013323` / `freax-tty.img cc24abf5`；回归
   `desktop_cleanup`、`icons_ui`、`virgl_3d`、`wifi_hw`、`tlb_shootdown`（240 次 shootdown/4 CPU）PASS。
+
+## 2027-01-02：Freax 1.1.0 发布视频
+
+- 成片：`video/freax-1.1.0-release/freax-1.1.0-release-1080p30.mp4`（1920×1080 / 30fps / H.264 + AAC / 4:37.9），封面 `out/cover.png`。
+- 内容：全部录屏来自 Freax 1.1.0 镜像（QEMU/KVM 1920×1200 逐帧采集；VirtualBox 7.2 实测截图），覆盖新桌面与开始菜单、Files/Settings/Store、Office DOCX/XLSX、PDF/Photos/SVG、Calculator/Chess、Wonder、代码规模、FINUX ABI、VirGL 3D 与 Minecraft 26.1（边录屏边跑 66–82 fps）、VirtualBox 修复、TLB 稳定性加固、fastfetch、硬件与无线。
+- 配音：zh-CN-XiaoxiaoNeural（中文神经语音，EQ/压缩）；中英双语硬字幕；配乐 TheFatRat, NEFFEX – Back One Day (Outro Song)。
+- 发布：B站 BV1B3mMz9EGp；`dist/freax-1.1.0-release-1080p30.mp4`、`dist/freax-1.1.0-release-cover.png`、`dist/freax-1.1.0-release-publish.txt`。
+- 全片只介绍 Freax，不包含其他系统或工作室。
