@@ -120,3 +120,13 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
 - **Demo 同步**：`demo/desktop-1.1.0/index.html` 更新顶部菜单栏、斜切程序坞、浅色开始菜单与三色窗口按钮；实机截图刷新至 `artifacts/shell-1.1.0/` 与 `demo/desktop-1.1.0/screenshots/`。
 - **验证**：`desktop_cleanup`、`icons_ui`、`desktop_mouse_gui`、`desktop_hover`、`desktop_brand`、`desktop_menu`、`minimize_anim`、`error_sound`、`desktop_recovery`、`desktop_render_flood`、`desktop_style`、`desktop_files_ui`、`desktop_resize`、`desktop_desktop_fs`、`desktop_wifi_flyout`、`fxnotes_mouse`、`terminal_ime`、`desktop_x11`、`linux_x11`、`render_smooth` PASS。
 - **镜像**：`freax.img` MD5 `da5376d1` / SHA-256 `e20aec299999a9f41d9400c1217c17caffe8c23636de42b6ba139479d975dc8b`；`freax-tty.img` MD5 `6533dbec` / SHA-256 `3fc99c797f04a3dcbf854f3ab8442f316077592a1e8849519483451412d399cf`。
+
+## 2027-01-02：顶部控制中心、自动隐藏任务栏、九点全部应用与右键美化
+
+- **顶部玻璃控制栏**：Freax 标志改为开始按钮（开始菜单从顶栏向下展开）；新增九点“全部应用”按钮，点击弹出四列下拉面板列出 `run_apps` 全部 46 个已安装应用（图标+本地化名称，点击直接启动）；保留文件/设置/终端/进程/关于菜单，并把 Wi-Fi/音量胶囊、输入法芯片与实时 CPU 核数/MEM%/NET/时钟集中到右侧。
+- **自动隐藏半透明任务栏**：底部默认隐藏（`dock_vis=0`），鼠标移到屏幕底部热区后平滑滑出；全宽半透明淡紫玻璃条 + 顶部高光，只显示当前已打开应用的 LOGO（不再固定文件/编辑/终端）；点击聚焦中应用触发最小化，点击最小化/后台应用恢复并聚焦；保留右键最小化/恢复/关闭菜单与蓝色/绿色/灰色状态条。
+- **最小化动画**：目标改为新任务栏居中应用槽位（隐藏时同样收缩到底部对应位置），采用曲线加速下落 + 平滑缩小 + 末段渐隐，类似现代 Linux 桌面的收缩效果。
+- **右键菜单美化**：桌面/图标/文件/编辑器/任务栏菜单统一多层阴影、白色描边、顶部玻璃高光、珊瑚脊柱、圆角图标芯片与蓝色悬停条；危险操作保持红色。
+- **交互 Demo**：`demo/desktop-1.1.0/index.html` 同步顶栏开始/九点全部应用下拉、默认隐藏半透明任务栏（贴近底部滑出、仅显示打开应用）、曲线最小化与右键玻璃美化；实机截图刷新到 `artifacts/shell-v3/` 与 `demo/desktop-1.1.0/screenshots/`。
+- **验证**：新增 `tests/desktop_top_shell.py` PASS（top=1 drawer=1 autohide=1 dock=1 menu=1）；`desktop_cleanup`、`icons_ui`、`desktop_mouse_gui`、`desktop_hover`、`desktop_brand`、`desktop_resize`、`minimize_anim`、`desktop_menu`、`desktop_render_flood`、`desktop_desktop_fs`、`desktop_wifi_flyout`、`fxnotes_mouse`、`desktop_x11`、`linux_x11`、`render_smooth`、`error_sound` PASS。
+- **镜像**：`freax.img` MD5 `3bbb5d1c` / SHA-256 `419eb620a6bec5239d8fd4f65a1fda45414774af47a0f95dc0b27c2a437f660d`；`freax-tty.img` MD5 `fe09af2f` / SHA-256 `85e4e6385df1d7e67c85680c4f5527dfab46e9f3af09703253da8f2b936415f2`。
