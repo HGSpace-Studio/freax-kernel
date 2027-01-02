@@ -951,7 +951,8 @@ def main():
             sources += ["usr/lib/fr2d.c", "usr/lib/fr2d_aa.c",
                         "usr/lib/fxcomp.c"]
         if tool == "desktop":
-            sources += ["usr/lib/sounds.c", "usr/lib/pinyin.c"]
+            sources += ["usr/lib/sounds.c", "usr/lib/sounds_error.c",
+                        "usr/lib/pinyin.c"]
         if tool in ("fxsudoku", "fxmemory", "fxconvert", "fx2048", "fxtimer", "fxmines", "fxchess", "fxarchive", "fxcalc", "fxnotes", "fxgallery", "fxsettings", "fxstore_ui",
                     "fxinstaller", "fxview", "fxplayer", "fxvideo", "fxglcube", "fxpaint",
                     "fxclock", "fxcharmap", "fxpdf", "fxbrowser", "fxvk",

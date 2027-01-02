@@ -86,3 +86,10 @@ Freax 1.1.0 聚焦 UI 细节打磨、内核稳定性与自动恢复，FX ABI 保
   `tests/desktop_hover.py` PASS（launch=0.74s menu=0.01s cursor=1 close=1）；实机截屏
   `artifacts/desktop-clean/desktop.png`。
 - 镜像：`freax.img` MD5 `2379e853` / SHA-256 `13b15e58…`；`freax-tty.img` MD5 `69db5485` / SHA-256 `e76f483e…`。
+
+## 2027-01-02：最小化动画与系统错误提示音
+
+- **最小化动画**：标题栏最小化、任务栏点击/菜单、键盘最小化与“显示桌面”先用当前桌面画面快照窗口，再在 260 ms 内以缓动曲线向对应任务栏按钮缩放并渐隐；内置 Files/CMD 与 FX11/X11 客户端统一；纯 2D 最近邻采样，结束后重绘完整桌面。`demo/desktop-1.1.0/index.html` 同步 260 ms 缩小渐隐动画。
+- **错误提示音**：新增原创下行双音钟声（E5→C5，16-bit 立体声 22.05 kHz，0.72 s，约 0.46 FS 峰值），由 `tools/gen_error_sound.py` 生成 `usr/lib/sounds_error.c`，不复制任何厂商录音；应用崩溃、黑屏恢复屏与联网失败提示时经短生命周期子进程异步提交音频队列（900 ms 去抖），启动/关机提示音保持不变。
+- **验证**：`tests/minimize_anim.py` PASS（files=1 calc=1 animated=1，含中间缩放帧与最终桌面差分）；`tests/error_sound.py` PASS（markers=1 t=2.62s dur=0.69s peak=15072 E5/C5=4127/4015）；`desktop_recovery`、`boot_chime`、`desktop_cleanup`、`desktop_hover`、`icons_ui`、`desktop_render_flood` PASS。
+- 镜像：`freax.img` MD5 `66574602` / SHA-256 `ebf6d0d53a5c7753e044bdb7866fd4475de814553dd50ca21a2c2357b887e93c`；`freax-tty.img` MD5 `761693ee` / SHA-256 `057bb46c64ed47dfafc602df5f785b3244565b7f505d2a7cd4cf2cdc6c2c7455`。
