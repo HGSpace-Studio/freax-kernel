@@ -4,6 +4,7 @@
 /other/
 /.ninja_deps
 /.ninja_log
+/.xmake/
 /build.ninja
 /include/generated/
 /bootloader/build/
